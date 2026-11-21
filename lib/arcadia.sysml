@@ -90,6 +90,49 @@ library package Arcadia {
 		end location : Component;
 	}
 
+	port def PhysicalPort :> ArcadiaElement {
+		private doc /* A generic Arcadia Physical Port: a point of connection of a hosting component (a Node Component, or the system
+		 * and the actors before the Physical Architecture) with its environment. A Physical Port is not oriented.
+		 * The Component Ports of the hosted components that are accessible through it are allocated to it
+		 * with ComponentPortAllocation usages. */
+	}
+
+	allocation def ComponentPortAllocation :> ArcadiaElement {
+		private doc /* A generic Arcadia allocation of a component port to a physical port: the Component Port of a hosted component
+		 * is accessible through this Physical Port of its hosting component.
+		 * It is owned by the component that owns the physical port, as a port cannot own an allocation, and is written
+		 * 'allocation : ComponentPortAllocation allocate <hosted component>.<component port> to <physical port>;'.
+		 * The component ports allocated to a physical port are derived by tooling from these allocations. */
+		end componentPort : ComponentPort;
+		end physicalPort : PhysicalPort;
+	}
+
+	interface def PhysicalLink :> ArcadiaElement {
+		private doc /* A generic Arcadia Physical Link: a means of communication, transport or routing between two hosting components,
+		 * used as a support for Component Exchanges. It connects two Physical Ports.
+		 * Component Exchanges are allocated to a Physical Link with ComponentExchangeAllocation usages. */
+		end pp1 : PhysicalPort;
+		end pp2 : PhysicalPort;
+	}
+
+	item def PhysicalPath :> ArcadiaElement {
+		private doc /* A generic Arcadia Physical Path: an ordered set of references to Physical Links, defining a continuous path
+		 * that routes Component Exchanges between components that are not linked by a single Physical Link.
+		 * A Physical Path can reuse other Physical Paths: involvedLinksAndPaths references Physical Links and Physical
+		 * Paths, in the order of the path.
+		 * Component Exchanges are allocated to a Physical Path with ComponentExchangeAllocation usages. */
+		ref involvedLinksAndPaths: ArcadiaElement [*] ordered;
+	}
+
+	allocation def ComponentExchangeAllocation :> ArcadiaElement {
+		private doc /* A generic Arcadia Component Exchange Allocation: a Component Exchange is carried by a Physical Link or by a
+		 * Physical Path (physicalSupport).
+		 * It is owned by the Physical Link or the Physical Path, and is written
+		 * 'allocation : ComponentExchangeAllocation allocate <component exchange> to self;'. */
+		end componentExchange : ComponentExchange;
+		end physicalSupport : ArcadiaElement;
+	}
+
     port def ComponentPort :> ArcadiaElement {
 		private doc /* A generic Arcadia Component Port, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
 		 * The direction of the port is given by its directed features. A port has one directed feature for each Exchange Item
