@@ -1,6 +1,6 @@
 # Interface
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Views](21-Views.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Views](21-Views.md) | Next: [Physical Ports, Links and Paths](23-PhysicalLinksAndPaths.md)
 
 ## Library definition
 
@@ -72,7 +72,7 @@ From [`examples/concepts/interface.sysml`](../../examples/concepts/interface.sys
 - Not retained: an interface as a port definition, with the providing port typed by it and the requiring port typed by its conjugate (`~`). It is the usual SysML v2 pattern, but a port then has a single interface unless nested ports are used, the role of the port would fix the direction of the exchange items whereas in Arcadia the role is not deduced from the direction, and a definition cannot be realized with `Realization`, which links usages.
 - The exchange items of an interface are typed subsets of its `exchangeItems` list ([IF-02](#if-02)): exchange items are definitions (see [EI-01](16-ExchangeItem.md#ei-01)), and a list of values cannot designate them. The Arcadia interface has no SysML v2 counterpart: its list is declared in the library.
 - Interfaces are placed in the `Interfaces` package of the engineering perspective (see [STRUCT-06](03-DefaultModelStructure.md#struct-06)).
-- An interface is provided or required by a component port, as in Arcadia. Interfaces on physical ports, which would describe hardware interfaces, are not covered yet: they are recorded with the open point on physical ports (see [OP-PHYS](../ArcadiaLibraryMapping.md#op-phys)).
+- An interface is provided or required by a component port, as in Arcadia. Interfaces on physical ports, which would describe hardware interfaces, are not covered yet (see [PHYS-14](23-PhysicalLinksAndPaths.md#phys-14) and [OP-HW-INTERFACE](../ArcadiaLibraryMapping.md#op-hw-interface)).
 
 ## Tooling requirements
 
@@ -86,4 +86,4 @@ None.
 
 ## Open points
 
-[OP-PHYS](../ArcadiaLibraryMapping.md#op-phys) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-HW-INTERFACE](../ArcadiaLibraryMapping.md#op-hw-interface) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
