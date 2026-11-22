@@ -43,9 +43,9 @@ From [`examples/concepts/capability.sysml`](../../examples/concepts/capability.s
 				ref part :>> involvedComponents = (system.'Optical Sensor Unit', system.'Mouse Controller');
 				// CAP-03: a chain owned by the capability is involved by construction
 				action 'read movement' : FunctionalChain {
-					ref :>> involvedFunctionalExchanges = ('Root Function'.'Optical Data');
-					perform 'Root Function'.'Capture Movement' :> involvedFunctions;
-					perform 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
+					perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
 				}
 				// CAP-03: a chain owned elsewhere is referenced
 				ref action :>> involvedFunctionalChains = ('Root Function'.'diagnostic chain');
@@ -61,6 +61,8 @@ From [`examples/concepts/capability.sysml`](../../examples/concepts/capability.s
 - **Functional chains owned by a capability.** In Capella a functional chain (or an operational process) is owned either by a function or by a capability. The same structure is kept: a `FunctionalChain` action usage can be owned by a `Function` or by a `Capability` occurrence usage (an occurrence usage can own action usages). Nothing is added to the library for this.
 - **Stored once.** A chain owned by the capability is involved by construction. `involvedFunctionalChains` only references the chains owned elsewhere, in a function or in another capability.
 - **Capella involvements.** A functional chain owned by a capability becomes an action usage owned by the capability. The Capella involvement from that capability to its own chain is not translated: it is implied by the ownership. An involvement to a chain owned elsewhere becomes an entry of `involvedFunctionalChains`.
+- **Involved elements are listed, not performed.** A capability lists the functions, the chains and the components it involves with the reference features of the library (`ref action :>> involvedFunctions = (...)`). It does not perform them: a `perform` would state that the capability executes the function, which Arcadia does not say. A Functional Chain, which is a behavior, uses `perform ... references` for each appearance of a function (see the [Functional Chain](10-FunctionalChain.md#decisions) section).
+- **Migration.** A functional chain owned by a capability becomes an action usage owned by the capability. The Capella involvement from that capability to its own chain is not migrated: it is implied by the ownership. An involvement to a chain owned elsewhere becomes an entry of `involvedFunctionalChains`.
 - Capabilities of the Logical and Physical Architectures are generally the same as those of the System Analysis. They are supported, because a model does not always have an Operational Analysis and a System Analysis.
 
 ## Tooling requirements
