@@ -26,7 +26,7 @@
 | <a id="ce-04"></a>CE-04 | Conveyed exchange items | `modellingcore::AbstractInformationFlow.convoyedInformations` | Native | one flow for each exchange item, owned by the component exchange, between the features of its two ports ([CP-03](13-ComponentPort.md#cp-03)): `flow of <exchange item> from cp1.<feature> to cp2.<feature>;` | The exchange items conveyed by the component exchange | P1: flows owned by an interface are the standard way to say what goes through a connection between two ports |
 | <a id="ce-05"></a>CE-05 | Allocated functional exchanges | derived `fa::ComponentExchange.allocatedFunctionalExchanges` | Derived | the `ExchangeAllocation` usages owned by the component exchange (see the EA section) | The functional exchanges allocated to the component exchange | The link is stored once, as an allocation, as in Capella |
 | <a id="ce-06"></a>CE-06 | Kind (Assembly, Delegation, Flow) | `fa::ComponentExchange.kind` | Not translated – legacy | none | Kind of the component exchange, inherited from the UML connector kinds | Arcadia has behavioral exchanges and delegation links, not kinds of exchanges. A delegation is expressed by [CE-08](#ce-08); the distinction between Assembly and Flow is not reproduced (see Decisions) |
-| <a id="ce-07"></a>CE-07 | Component exchange categories | `fa::ComponentExchangeCategory` (derived: `fa::ComponentExchange.categories`) | Deferred – [OP-CATEGORIES](../ArcadiaLibraryMapping.md#op-categories) | none | A named group of component exchanges, used to simplify diagrams | Not decided yet |
+| <a id="ce-07"></a>CE-07 | Component exchange categories | `fa::ComponentExchangeCategory` (derived: `fa::ComponentExchange.categories`) | Library | `ExchangeCategory`, the definition used for functional exchanges ([FE-05](11-FunctionalExchange.md#fe-05)): `metadata x : ExchangeCategory about <exchange>, <exchange>;`, owned by the `Structure` package of the engineering perspective | A named group of component exchanges, shown as a single link in synthetic views | P3: one definition for all the categories |
 | <a id="ce-08"></a>CE-08 | Delegation | `fa::ComponentExchange` with `kind = DELEGATION` (derived: `fa::ComponentPort.delegatedComponentPorts`, `delegatingComponentPorts`) | Native | one binding for each exchange item of the port: `bind <port of the component>.<feature> = <sub-component>.<port>.<feature>;`, owned by the component. Between two ports that carry no exchange item yet: `bind <port of the component> = <sub-component>.<port>;` | A port of a component is delegated to a port of one of its sub-components | P1: a binding connector is the standard way to delegate a port, as in the Annex A model of the specification. Nothing is added to the library |
 
 ## Example
@@ -43,6 +43,9 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 				// EA-01: the functional exchange allocated to the component exchange
 				allocation : ExchangeAllocation allocate 'Root Function'.'Optical Data' to self;
 			}
+		}
+		// CE-07: the same definition groups component exchanges
+		metadata 'Cables' : ExchangeCategory about system::cable;
 ```
 
 ```
@@ -96,6 +99,7 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 
 - [CE-04](#ce-04): tooling can propose the exchange items of the allocated functional exchanges, and report the differences.
 - [CE-05](#ce-05): the allocated functional exchanges of a component exchange are computed from the allocations.
+- [CE-07](#ce-07): category links between components follow the rules given for functions ([FE-05](11-FunctionalExchange.md#fe-05)).
 - [CE-08](#ce-08): the bindings between a port of a component and a port of one of its sub-components are displayed as one delegation link. Tooling replaces a binding between two ports by bindings between their features when exchange items are added to them. It reports a delegation between two features that do not have the same direction, a port that carries no exchange item and is delegated to several ports, and an exchange item of a port that is delegated to several ports.
 
 ## SysML v2 limitations
@@ -105,4 +109,4 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 
 ## Open points
 
-[OP-CATEGORIES](../ArcadiaLibraryMapping.md#op-categories), [OP-PHYS](../ArcadiaLibraryMapping.md#op-phys) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-CE-KIND](../ArcadiaLibraryMapping.md#op-ce-kind), [OP-CATEGORIES](../ArcadiaLibraryMapping.md#op-categories), [OP-PHYS](../ArcadiaLibraryMapping.md#op-phys) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
