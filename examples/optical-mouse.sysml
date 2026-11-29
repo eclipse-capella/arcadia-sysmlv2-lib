@@ -9,6 +9,7 @@
  *
  * Contributors:
  *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - example evolutions since the initial implementation
  */
 occurrence def <SE> OpticalMouseModel {
 	metadata ArcadiaPackage {engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering;}

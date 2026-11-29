@@ -9,6 +9,7 @@
  *
  * Contributors:
  *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - library evolutions since the initial implementation
  */
 
 library package Arcadia {

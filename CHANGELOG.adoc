@@ -16,6 +16,7 @@
 
 === Improvements
 
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/89[#89] Align license headers and CONTRIBUTING with who wrote the files
 - [releng] Update version to 0.1.0 according to semantic versioning
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/3[#3] Add PR template, and CONTRIBUTING content
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/57[#57] Restructure the mapping document

@@ -8,7 +8,7 @@
  * SPDX-License-Identifier: EPL-2.0
  *
  * Contributors:
- *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - mapping example for ArcadiaPackage
  */
 // PKGM-01, PKGM-07: the top-level element of the model
 occurrence def <MOUSE> 'Optical Mouse' {
