@@ -12,7 +12,7 @@
  */
 
 library package Arcadia {
-    private doc /* Version 0.1.0 */
+    private doc /* Version 0.2.0 */
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
 	private import KerML::FeatureDirectionKind;
