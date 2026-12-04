@@ -7,6 +7,7 @@
 - [How to read this document](#how-to-read-this-document)
 - [Design principles](#design-principles)
 - [Open points register](#open-points-register)
+- [Candidates for an evolution of the method](#candidates-for-an-evolution-of-the-method)
 - Concepts and mappings, with the prefix of their row identifiers
   1. [ArcadiaElement](mapping/01-ArcadiaElement.md) (`ELEM`) – example: [arcadia-element.sysml](../examples/concepts/arcadia-element.sysml)
   2. [ArcadiaPackage](mapping/02-ArcadiaPackage.md) (`PKGM`) – example: [arcadia-package.sysml](../examples/concepts/arcadia-package.sysml)
@@ -36,7 +37,9 @@ Arcadia is a model-based systems engineering (MBSE) method. It guides engineers 
 
 The Arcadia SysML v2 library provides an implementation of the Arcadia method in SysML v2. It captures the core Arcadia concepts, such as components, functions, exchanges and capabilities, in line with the SysML v2 language and its reuse mechanisms. Used with appropriate tooling, it brings to SysML v2 the abstraction, the simplification and the methodological guidance of Arcadia.
 
-This document is aligned with Arcadia SysML v2 library version 0.1.0.
+The definitions of the Arcadia concepts are those of the [Arcadia reference documents](https://mbse-capella.org/arcadia-reference.html) published on mbse-capella.org. When Capella differs from the method, the section of the concept says so.
+
+This document is aligned with Arcadia SysML v2 library version 0.2.0.
 
 ## Purpose and audience
 
@@ -115,20 +118,12 @@ All the points that are not decided or not covered yet are listed here, and only
 | ID | Subject | Section | Owner | Issue |
 | --- | --- | --- | --- | --- |
 | <a id="op-epbs"></a>[OP-EPBS](mapping/03-DefaultModelStructure.md#open-points) | EPBS perspective: only its place in the default model structure exists | [Default model structure](mapping/03-DefaultModelStructure.md#open-points) | SLA | — |
-| <a id="op-id"></a>[OP-ID](mapping/01-ArcadiaElement.md#open-points) | Identifiers of Capella elements (`id`, `sid`): kept, for example for the traceability of a migration, or not translated? | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points) | SLA | — |
-| <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards of transitions, scenarios) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points) | SLA | — |
-| <a id="op-pkg-fields"></a>[OP-PKG-FIELDS](mapping/04-Packages.md#open-points) | Are the description and status fields of Capella packages really used? | [Packages](mapping/04-Packages.md#open-points) | SLA, with TGS | — |
-| <a id="op-pkg-in-component"></a>[OP-PKG-IN-COMPONENT](mapping/04-Packages.md#open-points) | Interface, data and capability packages owned by a component: allowed by the Capella metamodel, not described here. What tells such a package from a component package, and what can it contain? | [Packages](mapping/04-Packages.md#open-points) | SLA | — |
-| <a id="op-pv-enum"></a>[OP-PV-ENUM](mapping/20-PropertyValues.md#open-points) | Enumeration property values (a value chosen in a user-defined list) | [Property values](mapping/20-PropertyValues.md#open-points) | SLA | — |
+| <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards of transitions, scenarios, pre and post conditions of capabilities) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
 | <a id="op-pv-shared"></a>[OP-PV-SHARED](mapping/04-Packages.md#open-points) | Shared property values: values defined in a Property Value Pkg and applied to elements by reference | [Packages](mapping/04-Packages.md#open-points), [Property values](mapping/20-PropertyValues.md#open-points) | SLA | — |
-| <a id="op-kind"></a>[OP-KIND](mapping/05-Component.md#open-points) | Kind of a Physical Component: not translated, or an optional attribute? | [Component](mapping/05-Component.md#open-points) | SLA | — |
-| <a id="op-rec"></a>[OP-REC](mapping/05-Component.md#open-points) | Reuse of elements (REC/RPL, definitions and usages), abstract and generalized components | [Component](mapping/05-Component.md#open-points) | SLA | — |
-| <a id="op-subparts"></a>[OP-SUBPARTS](mapping/05-Component.md#open-points) | Restrict `subparts` to components (`ref part subparts[*] : Component :>> subparts;`). It would also give tools an indication to leave the views out of the sub-components | [Component](mapping/05-Component.md#open-points), [Views](mapping/21-Views.md#open-points) | SLA, with TWE | — |
-| <a id="op-deploy-other"></a>[OP-DEPLOY-OTHER](mapping/07-Deployment.md#open-points) | Other deployment classes of the Capella metamodel (`InstanceDeploymentLink`, `TypeDeploymentLink`, `DeploymentAspect`, `DeploymentConfiguration`): to be translated or not? | [Deployment](mapping/07-Deployment.md#open-points) | SLA | — |
+| <a id="op-rec"></a>[OP-REC](mapping/05-Component.md#open-points) | Reuse of elements (REC/RPL, definitions and usages), abstract and generalized components, generalization between capabilities | [Component](mapping/05-Component.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
 | <a id="op-phys"></a>[OP-PHYS](mapping/06-NodeAndBehaviorComponents.md#open-points) | Physical Links and Physical Ports of Node Components, Physical Paths | [Node and Behavior Components](mapping/06-NodeAndBehaviorComponents.md#open-points) | SLA | — |
 | <a id="op-scenarios"></a>[OP-SCENARIOS](mapping/08-Function.md#open-points) | Scenarios, and their relationship with Functional Chains (keep separate, merge or unify?) | [Function](mapping/08-Function.md#open-points) | SLA | — |
 | <a id="op-routing"></a>[OP-ROUTING](mapping/08-Function.md#open-points) | Routing functions (Duplicate, Split, Gather, Route, Select) translated to control nodes: the syntax is accepted by the pilot implementation, but (1) the ends of a `FunctionalExchange` are typed `Function` and a control node is not a `Function`, and (2) there is no obvious place for the condition of a Route or Select function when the node only routes data flows. Alternative: keep them as ordinary functions | [Function](mapping/08-Function.md#open-points) | SLA | — |
-| <a id="op-inout"></a>[OP-INOUT](mapping/09-FunctionPort.md#open-points) | Should `inout` parameters be allowed on functions? | [Function Port](mapping/09-FunctionPort.md#open-points) | SLA | — |
 | <a id="op-fc-junction"></a>[OP-FC-JUNCTION](mapping/10-FunctionalChain.md#open-points) | A link between two involvements of the same Function gives no succession: to be validated | [Functional Chain](mapping/10-FunctionalChain.md#open-points) | SLA, with TWE | — |
 | <a id="op-fc-repeat"></a>[OP-FC-REPEAT](mapping/10-FunctionalChain.md#open-points) | A chain that references the same chain several times is not handled | [Functional Chain](mapping/10-FunctionalChain.md#open-points) | SLA | — |
 | <a id="op-fc-trace"></a>[OP-FC-TRACE](mapping/10-FunctionalChain.md#open-points) | Capella trace objects of Functional Chains (control flow): is the solution based on successions sufficient? | [Functional Chain](mapping/10-FunctionalChain.md#open-points) | SLA | — |
@@ -144,3 +139,11 @@ All the points that are not decided or not covered yet are listed here, and only
 | <a id="op-cap"></a>[OP-CAP](mapping/18-Capability.md#open-points) | Capabilities: pre and post conditions, inheritance, extends and includes | [Capability](mapping/18-Capability.md#open-points) | SLA | [#35](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35) |
 | <a id="op-mission"></a>[OP-MISSION](mapping/19-Mission.md#open-points) | Missions: only in System Analysis? | [Mission](mapping/19-Mission.md#open-points) | SLA | — |
 | <a id="op-modes"></a>OP-MODES | Modes and States | (no section yet) | SLA | — |
+
+## Candidates for an evolution of the method
+
+SysML v2 sometimes allows more than Arcadia does. The library follows Arcadia strictly. The cases below are recorded for a future discussion on the evolution of the method; until then, the Arcadia rule applies.
+
+| ID | Subject | In Arcadia | In SysML v2 | Section | Owner |
+| --- | --- | --- | --- | --- | --- |
+| <a id="me-inout"></a>[ME-INOUT](mapping/09-FunctionPort.md#decisions) | `inout` parameters on functions | A function port is either an input port or an output port | A parameter of an action can be `in`, `out` or `inout` | [Function Port](mapping/09-FunctionPort.md#decisions) | SLA |
