@@ -13,10 +13,9 @@
  */
 
 library package Arcadia {
-    private doc /* Version 0.3.0 */
+    private doc /* Version 0.4.0 */
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
-	private import KerML::FeatureDirectionKind;
 	private import StandardViewDefinitions::*;
 
 	abstract occurrence def ArcadiaElement {
@@ -70,9 +69,14 @@ library package Arcadia {
 	}
 
     port def ComponentPort :> ArcadiaElement {
-		private doc /* A generic Arcadia Component Port, used across all Arcadia engineering perspectives. */
-        attribute portDirection : FeatureDirectionKind;
+		private doc /* A generic Arcadia Component Port, used across all Arcadia engineering perspectives.
+		 * The direction of the port is given by its directed features. A port has one directed feature for each Exchange Item
+		 * that goes through it: 'out item <name> : <exchange item> [0..*];' or 'in item <name> : <exchange item> [0..*];'.
+		 * A port that carries no Exchange Item yet has 'out [0..*] : ExchangeItem;' for an output port,
+		 * 'in [0..*] : ExchangeItem;' for an input port, both for a bidirectional port. */
 		ref item allocatedFunctionPorts: ExchangeItem [*];
+		ref item providedInterfaces: Interface [*];
+		ref item requiredInterfaces: Interface [*];
     }
 
     interface def ComponentExchange :> ArcadiaElement {
@@ -125,6 +129,12 @@ library package Arcadia {
 		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives.
 		 * An Exchange Item of a model is an item definition that specializes ExchangeItem:
 		 * 'item def <name> :> ExchangeItem;'. */
+	}
+
+	item def Interface :> ArcadiaElement {
+		private doc /* A generic Arcadia Interface, used across all Arcadia engineering perspectives: a set of Exchange Items
+		 * that Component Ports provide or require (see providedInterfaces and requiredInterfaces of ComponentPort). */
+		ref item exchangeItems: ExchangeItem [*];
 	}
 
 	occurrence def Capability :> ArcadiaElement {
