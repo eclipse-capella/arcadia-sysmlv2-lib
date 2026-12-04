@@ -20,7 +20,6 @@ occurrence def <SE> OpticalMouseModel {
 	private import SI::W;
 	private import ModelingMetadata::*;
 	private import RequirementDerivation::*;
-	private import KerML::FeatureDirectionKind;
 
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {engineeringPerspective = ArcadiaEngineeringPerspective::OperationalAnalysis;}
@@ -192,7 +191,13 @@ occurrence def <SE> OpticalMouseModel {
 		}
 		// A Capella Interface Package
 		package Interfaces {
+			private import Data::*;
 			package 'User Interfaces';
+			// An Interface: a set of Exchange Items that Component Ports provide or require
+			item 'Optical Data' : Interface {
+				ref item :> exchangeItems : 'Raw Optical Data X' [0..*];
+				ref item :> exchangeItems : 'Raw Optical Data Y' [0..*];
+			}
 		}
 		package Data {
    	    	// A Capella Exchange Item: an item definition that specializes ExchangeItem
@@ -230,8 +235,8 @@ occurrence def <SE> OpticalMouseModel {
 		               	// One directed feature for each Exchange Item that goes through the port
 		               	out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	:>> portDirection = FeatureDirectionKind::'out';
 		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.FOP1);
+		               	ref item :>> providedInterfaces = (Interfaces::'Optical Data');
 	                }
 			 	}
 
@@ -247,8 +252,8 @@ occurrence def <SE> OpticalMouseModel {
 	                port 'Cable Connector' : ComponentPort {
 		               	in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	:>> portDirection = FeatureDirectionKind::'in';
 		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.FIP2);
+		               	ref item :>> requiredInterfaces = (Interfaces::'Optical Data');
 	                }
 			 	}
 
