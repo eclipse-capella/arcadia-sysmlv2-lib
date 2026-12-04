@@ -8,7 +8,7 @@
  * SPDX-License-Identifier: EPL-2.0
  *
  * Contributors:
- *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - mapping example for property values
  */
 package PropertyValuesConceptExample {
 	private import Arcadia::*;
@@ -25,6 +25,17 @@ package PropertyValuesConceptExample {
 		// PV-03: a property value group
 		attribute 'Budget' {
 			attribute 'Power' = 2.5 [W];
+		}
+		// PV-05: an enumeration property value, typed by an enumeration definition
+		attribute 'Criticality' : 'Property Types'::'Criticality Level' = 'Property Types'::'Criticality Level'::high;
+	}
+
+	package 'Property Types' {
+		// PV-05: the enumeration type
+		enum def 'Criticality Level' {
+			enum low;
+			enum medium;
+			enum high;
 		}
 	}
 }

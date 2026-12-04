@@ -8,12 +8,13 @@
  *
  * Contributors:
  *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - library evolutions since the initial implementation
  */
 
 // The root functions and root components are created with the Realization allocations that Capella creates by default
 // between consecutive perspectives (see doc/ArcadiaLibraryMapping.md).
 occurrence def <My_Model_Short_Name> 'My Model Name' {
-    private doc /* Version 0.1.0 */
+    private doc /* Version 0.2.0 */
 	metadata ArcadiaPackage {
 		engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering;
 	}

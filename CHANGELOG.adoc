@@ -13,12 +13,19 @@
 === New Features
 
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/39[#39] ExchangeItem isAbstract mapping
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35[#35] Capabilities: new `includedCapabilities` reference on `Capability`; a `Mission` can contain sub-missions
 
 === Improvements
 
-- [releng] Update version to 0.1.0 according to semantic versioning
+- [releng] Update version to 0.1.0 according to semantic versioning
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/15[#15] Validate the library, the default structure and the examples with the SysML v2 pilot implementation in CI
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/3[#3] Add PR template, and CONTRIBUTING content
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/57[#57] Restructure the mapping document
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/38[#38] Harmonize "not translated" concepts in the mapping document
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/36[#36] Clarify Capability Mappings
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/77[#77] Edition of `isActor` and `isHuman`, and decomposition rules of actors and humans
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/61[#61] Close the mapping open points settled by the Arcadia method (`inout` function ports, missions), correct the rule on the realization by Node Components and add the candidates for an evolution of the method
+- [releng] Update version to 0.2.0 according to semantic versioning
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/75[#75] Close mapping open points about little-used Capella concepts: kind of Physical Components, other deployment classes, enumeration property values, fields of packages, interface, data and capability packages owned by a component, restriction of `subparts` to components
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/79[#79] Mapping of the Capella transition traces (not translated) and of the element identifiers (kept in `aliasIds` by a migration; `sid` not translated); the open point OP-ID is closed
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/89[#89] Align license headers and CONTRIBUTING with who wrote the files

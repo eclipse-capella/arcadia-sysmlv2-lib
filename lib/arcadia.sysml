@@ -9,10 +9,11 @@
  *
  * Contributors:
  *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - library evolutions since the initial implementation
  */
 
 library package Arcadia {
-    private doc /* Version 0.1.0 */
+    private doc /* Version 0.2.0 */
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
 	private import KerML::FeatureDirectionKind;
@@ -128,6 +129,7 @@ library package Arcadia {
 		ref action involvedFunctions: Function[*];
 		ref action involvedFunctionalChains: FunctionalChain[*];
 		ref part involvedComponents: Component[*];
+		ref occurrence includedCapabilities: Capability[*];
 	}
 
  	occurrence def Mission :> ArcadiaElement {

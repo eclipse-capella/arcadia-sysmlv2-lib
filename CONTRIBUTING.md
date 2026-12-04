@@ -24,6 +24,12 @@ md files are to be edited using simple markdown compatible tools such as Visual 
 
 SysMLv2 files are to be edited using the [SysMLv2 pilot implementation](https://github.com/Systems-Modeling/SysML-v2-Release/releases).
 
+### SysMLv2 validation
+
+The SysMLv2 files of the `lib` and `examples` folders are validated with the SysMLv2 pilot implementation on every pull request, by the [validate workflow](.github/workflows/validate.yml).
+A file with an error, a warning or an exception of the pilot implementation fails the validation, except for the warnings listed in [ci/known-warnings.txt](ci/known-warnings.txt): a known warning is identified by its message and by the metaclass of the element it is reported on, so the same message on another kind of element still fails.
+The same validation can be run locally with [ci/Validate.java](ci/Validate.java): the commands are the ones of the workflow.
+
 ## Versioning rules
 
 This repository contains the definition for the SysMLv2 Arcadia library and its mapping with current Capella desktop (v7.1.0) implementation.
@@ -71,6 +77,12 @@ maintained by the team.
 This ensures your contribution fits well with the existing content and established best practices.
 
 Make sure you keep the EPL-2.0 license headers and SPDX identifiers consistent with existing files.
+
+#### Headers and attribution
+
+- A new file gets the standard header (Eclipse copyright, EPL-2.0 and SPDX lines) and one contributor line: `Obeo - <short description of the file>`. Name the organization, not individuals.
+- Never copy the `initial implementation` line to a new file. It describes the initial contribution only, and stays in the files that still contain it.
+- A contributor who substantially changes an existing file adds their own contributor line (for example `Obeo - library evolutions since the initial implementation`).
 
 Refer to the [development setup instructions](#development-setup) to configure your IDE with the appropriate resources (
 checkstyle, code templates, etc).
