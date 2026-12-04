@@ -8,7 +8,7 @@
  * SPDX-License-Identifier: EPL-2.0
  *
  * Contributors:
- *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - mapping example for ExchangeItem
  */
 package ExchangeItemConceptExample {
 	private import Arcadia::*;

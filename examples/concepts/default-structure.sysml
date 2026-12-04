@@ -8,7 +8,7 @@
  * SPDX-License-Identifier: EPL-2.0
  *
  * Contributors:
- *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - mapping example for default structure
  */
 // STRUCT-01: the top-level element of the model, with a name and a short name
 occurrence def <MOUSE> 'Optical Mouse' {

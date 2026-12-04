@@ -8,6 +8,7 @@
  *
  * Contributors:
  *     Obeo and Thales Global Services - initial implementation
+ *     Obeo - library evolutions since the initial implementation
  */
 
 // The root functions and root components are created with the Realization allocations that Capella creates by default
