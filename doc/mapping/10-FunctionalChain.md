@@ -26,7 +26,7 @@
 | <a id="fc-07"></a>FC-07 | Kind (Simple, Composite, Fragment) | `fa::FunctionalChain.kind` | Deferred – [OP-FC-KIND](../ArcadiaLibraryMapping.md#op-fc-kind) | none | Kind of the chain, entered by the user | Not decided yet |
 | <a id="fc-08"></a>FC-08 | Exchange Context of an involvement link | `fa::FunctionalChainInvolvementLink.exchangeContext` | Deferred – [OP-FC-CONTEXT](../ArcadiaLibraryMapping.md#op-fc-context) | none | A constraint on the exchange in the context of the chain | Not decided yet |
 | <a id="fc-09"></a>FC-09 | Enacted functional blocks | derived `fa::FunctionalChain.enactedFunctionalBlocks` | Deferred – [OP-FC-COMPONENTS](../ArcadiaLibraryMapping.md#op-fc-components) | none | The components that perform the functions of the chain | Not decided yet |
-| <a id="fc-10"></a>FC-10 | Available in modes and states | `fa::FunctionalChain.availableInStates` | Deferred – [OP-MODES](../ArcadiaLibraryMapping.md#op-modes) | none | The modes and states in which the chain is available | Modes and states are not covered yet |
+| <a id="fc-10"></a>FC-10 | Available in modes and states | `fa::FunctionalChain.availableInStates` | Native | `perform <chain> [0..*];`, written in the mode or state (see [MS-14](25-ModesAndStates.md#ms-14)) | The modes and states in which the chain is available | No new concept (P1) |
 
 ## Example
 
@@ -99,4 +99,4 @@ From [`examples/concepts/functional-chain.sysml`](../../examples/concepts/functi
 
 ## Open points
 
-[OP-FC-JUNCTION](../ArcadiaLibraryMapping.md#op-fc-junction), [OP-FC-REPEAT](../ArcadiaLibraryMapping.md#op-fc-repeat), [OP-FC-TRACE](../ArcadiaLibraryMapping.md#op-fc-trace), [OP-FC-CONTEXT](../ArcadiaLibraryMapping.md#op-fc-context), [OP-FC-KIND](../ArcadiaLibraryMapping.md#op-fc-kind), [OP-FC-COMPONENTS](../ArcadiaLibraryMapping.md#op-fc-components), [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios), [OP-MODES](../ArcadiaLibraryMapping.md#op-modes) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-FC-JUNCTION](../ArcadiaLibraryMapping.md#op-fc-junction), [OP-FC-REPEAT](../ArcadiaLibraryMapping.md#op-fc-repeat), [OP-FC-TRACE](../ArcadiaLibraryMapping.md#op-fc-trace), [OP-FC-CONTEXT](../ArcadiaLibraryMapping.md#op-fc-context), [OP-FC-KIND](../ArcadiaLibraryMapping.md#op-fc-kind), [OP-FC-COMPONENTS](../ArcadiaLibraryMapping.md#op-fc-components), [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).

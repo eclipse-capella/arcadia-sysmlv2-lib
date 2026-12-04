@@ -13,7 +13,7 @@
  */
 
 library package Arcadia {
-    private doc /* Version 0.3.0 */
+    private doc /* Version 0.4.0 */
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
 	private import KerML::FeatureDirectionKind;
@@ -116,10 +116,27 @@ library package Arcadia {
 	     * Arcadia elements: an element (realizing) realizes an element of the previous engineering perspective (realized).
 	     * A Realization is owned by the realizing element, and is written
 	     * 'allocation : Realization allocate <realized element> to self;'.
-	     * The 'realizes' and 'is realized by' navigations are derived by tooling and are not stored. */
-        end realized : ArcadiaElement;
-        end realizing : ArcadiaElement;
+	     * The 'realizes' and 'is realized by' navigations are derived by tooling and are not stored.
+	     * The ends are not typed: a Realization also links elements that are not Arcadia elements of the library, such as
+	     * the modes and states of a machine (see the MS section of the mapping). Checking that the two ends are of the
+	     * same kind is left to tooling. */
+        end realized;
+        end realizing;
     }
+
+	metadata def <modes> ModeMachine {
+		private doc /* Marks a machine of modes: the states of the machine are Arcadia modes, behaviors expected and chosen by the system
+		 * (the transitions are triggered by a decision). Written '#modes exhibit state <name> { ... }'.
+		 * A machine holds modes only, or states only, never both. */
+		:> annotatedElement : SysML::StateUsage;
+	}
+
+	metadata def <undergoneStates> StateMachine {
+		private doc /* Marks a machine of states: the states of the machine are Arcadia states, behaviors undergone by the system
+		 * (imposed by the environment, or by a change of the system itself). Written '#undergoneStates exhibit state <name> { ... }'.
+		 * A machine holds states only, or modes only, never both. */
+		:> annotatedElement : SysML::StateUsage;
+	}
 
 	item def ExchangeItem :> ArcadiaElement{
 		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives.
