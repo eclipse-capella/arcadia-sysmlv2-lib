@@ -18,7 +18,7 @@
 | <a id="func-02"></a>FUNC-02 | Sub-functions | `fa::AbstractFunction.ownedFunctions` (derived: `subFunctions`) | Native | action usages typed by `Function`, nested in the function | The functions directly contained in a function (one level) | P1: native containment. No alias is defined (see Decisions) |
 | <a id="func-03"></a>FUNC-03 | Kind: Duplicate, Gather, Route, Select, Split | `fa::AbstractFunction.kind` (enum `FunctionKind`) | Native | control nodes: Duplicate and Split give a fork, Gather a join, Route a decision, Select a merge | Functions that only route flows | P1: SysML v2 has dedicated control nodes |
 | <a id="func-04"></a>FUNC-04 | Condition of a Route or Select function | `fa::AbstractFunction.condition` | Deferred – [OP-ROUTING](../ArcadiaLibraryMapping.md#op-routing) | none | The condition that selects the flow | Not decided yet: the condition has no obvious place on a control node that only routes data flows |
-| <a id="func-05"></a>FUNC-05 | Available in modes and states | `fa::AbstractFunction.availableInStates` | Deferred – [OP-MODES](../ArcadiaLibraryMapping.md#op-modes) | none | The modes and states in which the function is available | Modes and states are not covered yet |
+| <a id="func-05"></a>FUNC-05 | Available in modes and states | `fa::AbstractFunction.availableInStates` | Native | `perform <function> [0..*];`, written in the mode or state (see [MS-14](22-ModesAndStates.md#ms-14)) | The modes and states in which the function is available | No new concept (P1) |
 
 Function ports are described in the FPORT section, the allocation of a function to a component in [COMP-08](05-Component.md#comp-08), and realizations in the REAL section.
 
@@ -56,4 +56,4 @@ From [`examples/concepts/function.sysml`](../../examples/concepts/function.sysml
 
 ## Open points
 
-[OP-ROUTING](../ArcadiaLibraryMapping.md#op-routing), [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios), [OP-MODES](../ArcadiaLibraryMapping.md#op-modes) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-ROUTING](../ArcadiaLibraryMapping.md#op-routing), [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).

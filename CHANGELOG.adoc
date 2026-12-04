@@ -8,10 +8,13 @@
 
 === Breaking changes
 
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82[#82] `Realization`: the ends `realized` and `realizing` are no longer typed by `ArcadiaElement`, so that a `Realization` can link modes, states and transitions, which are plain SysML v2 states and transitions. Models that wrote `allocation : Realization allocate <element> to self;` are not affected. A tool that relied on the typing of the ends must now check that the ends are of the same kind (rules REAL-02 and REAL-03 of the mapping)
+
 === Bug fixes
 
 === New Features
 
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82[#82] Modes and States: new mapping section (`MS`), new metadata `ModeMachine` (`#modes`) and `StateMachine` (`#undergoneStates`) in the library, new example `examples/concepts/modes-states.sysml`; "available in modes and states" now mapped: by `perform` in the mode or state for functions and chains (FUNC-05, FC-10), by `allocate` for capabilities (CAP-09)
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/39[#39] ExchangeItem isAbstract mapping
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35[#35] Capabilities: new `includedCapabilities` reference on `Capability`; a `Mission` can contain sub-missions
 
