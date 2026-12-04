@@ -39,7 +39,7 @@ The Arcadia SysML v2 library provides an implementation of the Arcadia method in
 
 The definitions of the Arcadia concepts are those of the [Arcadia reference documents](https://mbse-capella.org/arcadia-reference.html) published on mbse-capella.org. When Capella differs from the method, the section of the concept says so.
 
-This document is aligned with Arcadia SysML v2 library version 0.2.0.
+This document is aligned with Arcadia SysML v2 library version 0.3.0.
 
 ## Purpose and audience
 
@@ -124,6 +124,7 @@ All the points that are not decided or not covered yet are listed here, and only
 | <a id="op-phys"></a>[OP-PHYS](mapping/06-NodeAndBehaviorComponents.md#open-points) | Physical Links and Physical Ports of Node Components, Physical Paths | [Node and Behavior Components](mapping/06-NodeAndBehaviorComponents.md#open-points) | SLA | — |
 | <a id="op-scenarios"></a>[OP-SCENARIOS](mapping/08-Function.md#open-points) | Scenarios, and their relationship with Functional Chains (keep separate, merge or unify?) | [Function](mapping/08-Function.md#open-points) | SLA | — |
 | <a id="op-routing"></a>[OP-ROUTING](mapping/08-Function.md#open-points) | Routing functions (Duplicate, Split, Gather, Route, Select) translated to control nodes: the syntax is accepted by the pilot implementation, but (1) the ends of a `FunctionalExchange` are typed `Function` and a control node is not a `Function`, and (2) there is no obvious place for the condition of a Route or Select function when the node only routes data flows. Alternative: keep them as ordinary functions | [Function](mapping/08-Function.md#open-points) | SLA | — |
+| <a id="op-items"></a>[OP-ITEMS](mapping/09-FunctionPort.md#open-points) | One exchange item for each functional exchange is the rule for new models; several exchange items are kept for migrated models only ([FE-06](mapping/11-FunctionalExchange.md#fe-06)). To be confirmed: can this writing be removed, a migration then splitting such an exchange into one exchange for each exchange item? And should a function port also carry a single exchange item ([FPORT-04](mapping/09-FunctionPort.md#fport-04))? See [ME-ITEMS](#me-items) | [Function Port](mapping/09-FunctionPort.md#open-points), [Functional Exchange](mapping/11-FunctionalExchange.md#open-points) | SLA, with TGS | — |
 | <a id="op-fc-junction"></a>[OP-FC-JUNCTION](mapping/10-FunctionalChain.md#open-points) | A link between two involvements of the same Function gives no succession: to be validated | [Functional Chain](mapping/10-FunctionalChain.md#open-points) | SLA, with TWE | — |
 | <a id="op-fc-repeat"></a>[OP-FC-REPEAT](mapping/10-FunctionalChain.md#open-points) | A chain that references the same chain several times is not handled | [Functional Chain](mapping/10-FunctionalChain.md#open-points) | SLA | — |
 | <a id="op-fc-trace"></a>[OP-FC-TRACE](mapping/10-FunctionalChain.md#open-points) | Capella trace objects of Functional Chains (control flow): is the solution based on successions sufficient? | [Functional Chain](mapping/10-FunctionalChain.md#open-points) | SLA | — |
@@ -135,15 +136,16 @@ All the points that are not decided or not covered yet are listed here, and only
 | <a id="op-port-dir"></a>[OP-PORT-DIR](mapping/13-ComponentPort.md#open-points) | Direction of a Component Port: stored, computed or used as a check? | [Component Port](mapping/13-ComponentPort.md#open-points) | SLA | — |
 | <a id="op-port-alloc-type"></a>[OP-PORT-ALLOC-TYPE](mapping/13-ComponentPort.md#open-points) | `allocatedFunctionPorts` of `ComponentPort` is typed by `ExchangeItem`: its name says function ports, its type says exchange items. Rename it, retype it, or keep it? | [Component Port](mapping/13-ComponentPort.md#open-points) | SLA | — |
 | <a id="op-interfaces"></a>[OP-INTERFACES](mapping/13-ComponentPort.md#open-points) | Interfaces, provided and required interfaces, and their impact on Component Ports | [Component Port](mapping/13-ComponentPort.md#open-points) | SLA | — |
-| <a id="op-data"></a>[OP-DATA](mapping/16-ExchangeItem.md#open-points) | Data modeling and the fields of Exchange Items (exchange mechanism, exchange item elements), and the "Predefined Types" package created by default in Data | [Exchange Item](mapping/16-ExchangeItem.md#open-points) | SLA | — |
+| <a id="op-data"></a>[OP-DATA](mapping/16-ExchangeItem.md#open-points) | Data modeling, the fields of Exchange Items (exchange mechanism, exchange item elements), the realization of Exchange Items and of the other data elements, and the "Predefined Types" package created by default in Data | [Exchange Item](mapping/16-ExchangeItem.md#open-points) | SLA | — |
 | <a id="op-cap"></a>[OP-CAP](mapping/18-Capability.md#open-points) | Capabilities: pre and post conditions, inheritance, extends and includes | [Capability](mapping/18-Capability.md#open-points) | SLA | [#35](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35) |
 | <a id="op-mission"></a>[OP-MISSION](mapping/19-Mission.md#open-points) | Missions: only in System Analysis? | [Mission](mapping/19-Mission.md#open-points) | SLA | — |
 | <a id="op-modes"></a>OP-MODES | Modes and States | (no section yet) | SLA | — |
 
 ## Candidates for an evolution of the method
 
-SysML v2 sometimes allows more than Arcadia does. The library follows Arcadia strictly. The cases below are recorded for a future discussion on the evolution of the method; until then, the Arcadia rule applies.
+SysML v2 sometimes allows more than Arcadia does, and sometimes less. The library follows Arcadia strictly. The cases below are recorded for a future discussion on the evolution of the method; until then, the Arcadia rule applies.
 
 | ID | Subject | In Arcadia | In SysML v2 | Section | Owner |
 | --- | --- | --- | --- | --- | --- |
 | <a id="me-inout"></a>[ME-INOUT](mapping/09-FunctionPort.md#decisions) | `inout` parameters on functions | A function port is either an input port or an output port | A parameter of an action can be `in`, `out` or `inout` | [Function Port](mapping/09-FunctionPort.md#decisions) | SLA |
+| <a id="me-items"></a>[ME-ITEMS](mapping/09-FunctionPort.md#decisions) | One exchange item for each function port and for each functional exchange | A function port can carry several exchange items, which may go through, not necessarily together. A single exchange item is recommended on each functional exchange; Capella allows several | An action parameter has a single type and a flow declares a single payload type: several exchange items are written with a convention of this mapping ([FPORT-04](mapping/09-FunctionPort.md#fport-04), [FE-06](mapping/11-FunctionalExchange.md#fe-06)). With one exchange item for each function port and for each functional exchange, the models would be standard SysML v2, read by any tool; one port of Capella would become several ports, and one exchange several exchanges. This mapping already makes one exchange item for each functional exchange the rule for new models | [Function Port](mapping/09-FunctionPort.md#decisions), [Functional Exchange](mapping/11-FunctionalExchange.md#decisions) | SLA |

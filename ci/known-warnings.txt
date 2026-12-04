@@ -11,3 +11,13 @@
 # in a model that does not use it. There is no warning when the requirement is not nested, or when the satisfy is owned
 # by a package or by an action.
 SatisfyRequirementUsage | Duplicate of inherited member name 'this' from ownedPerformances, subperformances
+
+# Allocation of a functional exchange that declares its exchange item with "of" (FE-02, EA-01):
+#     flow x : FunctionalExchange of <exchange item> from ... to ...;
+#     allocation : ExchangeAllocation allocate x to self;
+# The end 'functionalExchange' of the allocation is typed by FunctionalExchange and references the exchange: it inherits
+# two features named 'payload', the one of FunctionalExchange and the one declared by "of". The payload declared by "of"
+# redefines Transfers::Transfer::payload, not the payload of the flow definition. This comes from the language, not from
+# the Arcadia library: the same warning is reported with a plain flow definition (see OMG issues SYSML2_-363 and
+# SYSML21-237). See the SysML v2 limitations of the Exchange Allocation section of the mapping.
+ReferenceUsage | Duplicate of inherited member name 'payload'
