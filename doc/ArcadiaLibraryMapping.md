@@ -30,6 +30,7 @@
   19. [Mission](mapping/19-Mission.md) (`MIS`) – example: [capability.sysml](../examples/concepts/capability.sysml)
   20. [Property values](mapping/20-PropertyValues.md) (`PV`) – example: [property-values.sysml](../examples/concepts/property-values.sysml)
   21. [Views](mapping/21-Views.md) (`VIEW`) – example: [views.sysml](../examples/concepts/views.sysml)
+  22. [Modes and States](mapping/22-ModesAndStates.md) (`MS`) – example: [modes-states.sysml](../examples/concepts/modes-states.sysml)
 
 ## Introduction
 
@@ -119,7 +120,7 @@ All the points that are not decided or not covered yet are listed here, and only
 | --- | --- | --- | --- | --- |
 | <a id="op-epbs"></a>[OP-EPBS](mapping/03-DefaultModelStructure.md#open-points) | EPBS perspective: only its place in the default model structure exists | [Default model structure](mapping/03-DefaultModelStructure.md#open-points) | SLA | — |
 | <a id="op-id"></a>[OP-ID](mapping/01-ArcadiaElement.md#open-points) | Identifiers of Capella elements (`id`, `sid`): kept, for example for the traceability of a migration, or not translated? | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points) | SLA | — |
-| <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards of transitions, scenarios, pre and post conditions of capabilities) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
+| <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards of transitions, scenarios, pre and post conditions of capabilities) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points), [Capability](mapping/18-Capability.md#open-points), [Modes and States](mapping/22-ModesAndStates.md#open-points) | SLA | — |
 | <a id="op-pkg-fields"></a>[OP-PKG-FIELDS](mapping/04-Packages.md#open-points) | Are the description and status fields of Capella packages really used? | [Packages](mapping/04-Packages.md#open-points) | SLA, with TGS | — |
 | <a id="op-pkg-in-component"></a>[OP-PKG-IN-COMPONENT](mapping/04-Packages.md#open-points) | Interface, data and capability packages owned by a component: allowed by the Capella metamodel, not described here. What tells such a package from a component package, and what can it contain? | [Packages](mapping/04-Packages.md#open-points) | SLA | — |
 | <a id="op-pv-enum"></a>[OP-PV-ENUM](mapping/20-PropertyValues.md#open-points) | Enumeration property values (a value chosen in a user-defined list) | [Property values](mapping/20-PropertyValues.md#open-points) | SLA | — |
@@ -145,7 +146,8 @@ All the points that are not decided or not covered yet are listed here, and only
 | <a id="op-data"></a>[OP-DATA](mapping/16-ExchangeItem.md#open-points) | Data modeling and the fields of Exchange Items (exchange mechanism, exchange item elements), and the "Predefined Types" package created by default in Data | [Exchange Item](mapping/16-ExchangeItem.md#open-points) | SLA | — |
 | <a id="op-cap"></a>[OP-CAP](mapping/18-Capability.md#open-points) | Capabilities: pre and post conditions, inheritance, extends and includes | [Capability](mapping/18-Capability.md#open-points) | SLA | [#35](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35) |
 | <a id="op-mission"></a>[OP-MISSION](mapping/19-Mission.md#open-points) | Missions: only in System Analysis? | [Mission](mapping/19-Mission.md#open-points) | SLA | — |
-| <a id="op-modes"></a>OP-MODES | Modes and States | (no section yet) | SLA | — |
+| <a id="op-ms-nature"></a>[OP-MS-NATURE](mapping/22-ModesAndStates.md#open-points) | Where the nature (mode or state) is stored: on the machine, as now, or on each state? Arcadia says that a machine holds modes only or states only, not how this is stored | [Modes and States](mapping/22-ModesAndStates.md#open-points) | SLA, with TGS | [#82](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82) |
+| <a id="op-ms-item"></a>[OP-MS-ITEM](mapping/22-ModesAndStates.md#open-points) | Trigger functional exchanges without exchange item (most of them in Capella models) and trigger functions: create an item named after the exchange or the function, or leave the trigger to the modeler? Depends on the data modeling ([OP-DATA](mapping/16-ExchangeItem.md#open-points)) | [Modes and States](mapping/22-ModesAndStates.md#open-points) | SLA, with TWE | [#82](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82) |
 
 ## Candidates for an evolution of the method
 
