@@ -224,6 +224,45 @@ library package Arcadia {
 		ref item exchangeItems: ExchangeItem [*];
 	}
 
+	abstract flow def ExchangeMechanism :> Flows::Flow {
+		private doc /* The exchange mechanism of an exchange: the way it conveys its Exchange Item.
+		 * A Functional Exchange, or a flow owned by a Component Exchange, states its exchange mechanism with a second type,
+		 * one of the four definitions below:
+		 * 'flow <name> : FunctionalExchange, EventMechanism from <port> to <port> { ref item :>> payload : <exchange item> [*]; }'.
+		 * An exchange that is typed by none of them has no exchange mechanism.
+		 * The settings of a mechanism are not a complete specification of the communication protocol. */
+	}
+
+	flow def FlowMechanism :> ExchangeMechanism {
+		private doc /* The Flow exchange mechanism: in the method, a continuous supply of the Exchange Item.
+		 * The transfer is not instantaneous: it may take time. */
+		attribute :>> isInstant = false;
+	}
+
+	flow def EventMechanism :> ExchangeMechanism {
+		private doc /* The Event exchange mechanism: in the method, asynchronous information that is taken into account rapidly.
+		 * The transfer is instantaneous; this says nothing of the time the target takes to process the Exchange Item. */
+		attribute :>> isInstant = true;
+	}
+
+	flow def OperationMechanism :> ExchangeMechanism {
+		private doc /* The Operation exchange mechanism: a sporadic supply of data, with returned data.
+		 * The elements of the Exchange Item are parameters, with a direction. The exchange goes from the caller to the
+		 * component or function that executes the operation; the returned data is not carried by this transfer.
+		 * The transfer is not instantaneous: it may take time. */
+		attribute :>> isInstant = false;
+	}
+
+	flow def SharedDataMechanism :> ExchangeMechanism {
+		private doc /* The Shared Data exchange mechanism: data that is read or written without regard to its producers
+		 * and consumers, in the method. The transfer does not remove the Exchange Item from the source, and it may start
+		 * after the Exchange Item is available at the source. These settings specify neither an independent copy nor a
+		 * complete read and write protocol. The transfer is not instantaneous. */
+		attribute :>> isInstant = false;
+		attribute :>> isMove = false;
+		attribute :>> isPush = false;
+	}
+
 	occurrence def Capability :> ArcadiaElement {
 	    private doc /* A generic Arcadia Capability, used across all Arcadia engineering perspectives. */
 		ref action involvedFunctions: Function[*];

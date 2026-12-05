@@ -31,6 +31,7 @@
 | <a id="fe-04"></a>FE-04 | Target | derived `fa::FunctionalExchange.targetFunctionInputPort` | Library | `end target : Function`; the usage ends on an `in` parameter ([FPORT-01](09-FunctionPort.md#fport-01)) | The function, and its input port, where the exchange ends | P1 |
 | <a id="fe-05"></a>FE-05 | Exchange categories | `fa::ExchangeCategory` (derived: `fa::FunctionalExchange.categories`) | Library | `metadata def ExchangeCategory`, used as a named annotation that lists its exchanges: `metadata x : ExchangeCategory about <exchange>, <exchange>;`. Its description and its progress status are written in its body: `metadata x : ExchangeCategory about <exchange> { doc description /* ... */ }`. The categories of an exchange are derived | A named group of exchanges, shown as a single link in synthetic views | P1: a category is an information about the model, used to build views, and not an element of the system; metadata is the standard SysML v2 mechanism for this. P3: a category only stores what cannot be computed, its name and its exchanges |
 | <a id="fe-06"></a>FE-06 | Several exchanged items (migrated models only) | same as [FE-02](#fe-02) | Library | one typed subset of the payload for each exchange item, in the body of the flow: `ref item :> payload : <exchange item> [0..*];` | The exchange items that an exchange migrated from Capella may carry, not necessarily together | P5: a flow declares a single payload type; the exchange of Capella is kept as one flow. Not used in new models (see Decisions and [OP-ITEMS](../ArcadiaLibraryMapping.md#op-items)) |
+| <a id="fe-07"></a>FE-07 | Exchange mechanism | `information::ExchangeItem.exchangeMechanism` of the exchanged item | Library | a second type of the flow, one of the mechanism definitions of the library: `flow x : FunctionalExchange, <mechanism> from <output port> to <input port> { ref item :>> payload : <exchange item> [*]; }` (see [EI-02](16-ExchangeItem.md#ei-02)) | The communication mechanism used to convey the exchange item | P1, P2: see the Decisions of the [EI section](16-ExchangeItem.md#decisions) |
 
 The allocation of a functional exchange to a component exchange is described in the EA section, its involvement in a functional chain in [FC-03](10-FunctionalChain.md#fc-03), and realizations in the REAL section.
 
@@ -58,6 +59,19 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 			doc description /* The exchanges that carry optical data. */
 		}
 ```
+From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-item.sysml), validated with the SysML v2 pilot implementation.
+
+```
+			// EI-02: the exchange mechanism, stated by the functional exchange
+			flow 'Position Report' : FunctionalExchange, EventMechanism
+				from 'Track Position'.FOP1 to 'Display Position'.FIP3 {
+				ref item :>> payload : 'Status Report' [*];
+			}
+			flow 'Position Query' : FunctionalExchange, OperationMechanism
+				from 'Display Position'.FOP4 to 'Track Position'.FIP2 {
+				ref item :>> payload : 'Position Request' [*];
+			}
+```
 
 ## Decisions
 
@@ -67,6 +81,7 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 - Not retained for [FE-02](#fe-02): `flow x : FunctionalExchange of <exchange item> from … to …;`. `of` redefines the payload of `Transfers::Transfer`, not the payload of `FunctionalExchange`: what the flow definition declares about its payload no longer applies, so a type that is not an exchange item is accepted, and an allocated exchange inherits two features named `payload` (warning of the SysML v2 pilot implementation, see the EA section). `of` stays the writing of the flows that have no flow definition of their own, such as the flows owned by a component exchange ([CE-04](12-ComponentExchange.md#ce-04)).
 - **Several exchange items: migrated models only.** Capella allows a functional exchange to list several exchange items, which it may carry, not necessarily together. A SysML v2 flow declares a single payload type. A migration keeps such an exchange as one flow, and each exchange item is a typed subset of its payload ([FE-06](#fe-06)). Whether this writing can be removed, a migration then splitting such an exchange, is an open point (see [OP-ITEMS](../ArcadiaLibraryMapping.md#op-items)). The subsets declare the exchange items that are expected; they do not forbid the others. This writing is a convention of this mapping: a tool that does not know it reads a payload typed by `ExchangeItem`.
 - Not retained for [FE-06](#fe-06): one flow for each exchange item (standard, but one exchange of Capella becomes several exchanges, with their functional chain involvements, categories and allocations; recorded as a candidate for an evolution of the method, see [ME-ITEMS](../ArcadiaLibraryMapping.md#me-items)); flows nested in the flow, between features nested in the parameters (see [FPORT-04](09-FunctionPort.md#fport-04)); and an item definition that groups the exchange items (it states that they go together).
+- **Exchange mechanism.** A functional exchange states the exchange mechanism of the exchange item that it carries with a second type, one of the mechanism definitions of the library ([FE-07](#fe-07)): `FlowMechanism`, `EventMechanism`, `OperationMechanism` or `SharedDataMechanism`. An exchange with no second type has no exchange mechanism. The reasons, and the settings of each mechanism, are in the Decisions of the [EI section](16-ExchangeItem.md#decisions).
 - In the library, `payload` is redefined (`:>>`), not subset: with a plain subsetting it would stay typed by `Anything`.
 - In the Operational Analysis, an Arcadia interaction links two activities directly, without ports. In SysML v2 a flow links an output to an input: the two parameters exist in the model, and tooling may hide them in the Operational Analysis.
 - **Exchange categories** ([FE-05](#fe-05)). In Arcadia, exchanges are meant to connect leaf functions only, and synthetic views are computed: functions are grouped in parent functions, and exchanges in categories. A category is what stands for several exchanges in such a view. It is a name and a list of exchanges, and nothing else: the synthetic links are not model elements.
@@ -80,7 +95,7 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 
 ## Tooling requirements
 
-- An exchange is displayed as an edge between two function ports; its exchange item is shown in its properties.
+- An exchange is displayed as an edge between two function ports; its exchange item and its exchange mechanism ([FE-07](#fe-07)) are shown in its properties.
 - Tooling allows one exchange item at most on a functional exchange. It reports the functional exchanges that carry several exchange items ([FE-06](#fe-06)): they only come from a migration.
 - [FE-05](#fe-05): the categories of an exchange are computed from the categories that list it.
 - [FE-05](#fe-05): a diagram can show the exchanges of the selected categories as category links: the exchanges of a category that have the same source and the same target among the displayed functions (a function that is not displayed is represented by its closest displayed ancestor) are replaced by a single link, named after the category. No link is shown between a function and one of its ancestors. Which categories are shown is a setting of the diagram.
@@ -97,4 +112,4 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 
 ## Open points
 
-[OP-ITEMS](../ArcadiaLibraryMapping.md#op-items) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-ITEMS](../ArcadiaLibraryMapping.md#op-items), [OP-MECHANISM](../ArcadiaLibraryMapping.md#op-mechanism) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
