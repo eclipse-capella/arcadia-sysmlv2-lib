@@ -78,15 +78,39 @@ library package Arcadia {
     interface def ComponentExchange :> ArcadiaElement {
     	private doc /* A generic Component Exchange, used across all Arcadia engineering perspectives.
     	 * Functional Exchanges are allocated to a Component Exchange with ExchangeAllocation usages
-    	 * (see ExchangeAllocation); the list of allocated Functional Exchanges is derived by tooling. */
+    	 * (see ExchangeAllocation); the list of allocated Functional Exchanges is derived by tooling.
+    	 * The Exchange Items conveyed by a Component Exchange are given by the flows it owns, one for each Exchange Item,
+    	 * between the directed features of its two ports: 'flow of <exchange item> from cp1.<feature> to cp2.<feature>;'. */
         end cp1 : ComponentPort;
         end cp2 : ComponentPort;
-        ref item allocatedExchangeItems: ExchangeItem[*];
     }
 
 	action def Function :> ArcadiaElement {
 	    private doc /* A  generic Arcadia Function, used across all Arcadia engineering perspectives. */
     }
+
+	// Dataflow control functions: functions whose only role is to govern how exchange items are routed between
+	// source functions and destination functions. A function that processes or modifies exchange items is a plain Function.
+
+	action def DuplicateFunction :> Function {
+		private doc /* Sends the exchange items received from one source to all its destinations, at the same time. */
+	}
+
+	action def SplitFunction :> Function {
+		private doc /* Sends a different part of the exchange items received from one source to each of its destinations, at the same time. */
+	}
+
+	action def RouteFunction :> Function {
+		private doc /* Sends the exchange items received from one source, or a part of them, to one destination chosen among several, usually according to a condition. */
+	}
+
+	action def GatherFunction :> Function {
+		private doc /* Combines the exchange items received from several sources into a single exchange item, sent to its destination. */
+	}
+
+	action def SelectFunction :> Function {
+		private doc /* Forwards to its destination the exchange items of one source chosen among several, usually according to a condition. */
+	}
 
     action def FunctionalChain :> ArcadiaElement  {
         private doc /*  A  generic Arcadia Functional Chain, used across all Arcadia engineering perspectives. */
@@ -121,7 +145,9 @@ library package Arcadia {
     }
 
 	item def ExchangeItem :> ArcadiaElement{
-		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives. */
+		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives.
+		 * An Exchange Item of a model is an item definition that specializes ExchangeItem:
+		 * 'item def <name> :> ExchangeItem;'. */
 	}
 
 	occurrence def Capability :> ArcadiaElement {

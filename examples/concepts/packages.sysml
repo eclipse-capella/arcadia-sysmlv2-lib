@@ -29,7 +29,7 @@ package PackagesConceptExample {
 	package Data {
 		// PKG-04: a data package
 		package 'Status Data' {
-			item batteryLevel : ExchangeItem;
+			item def 'Battery Level' :> ExchangeItem;
 		}
 	}
 
