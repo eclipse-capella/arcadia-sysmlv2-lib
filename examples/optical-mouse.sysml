@@ -82,8 +82,10 @@ occurrence def <SE> OpticalMouseModel {
 	            	@StatusInfo {status = StatusKind::tbd;}
 	   	    		//Corresponds to the description field in Capella
 	        		doc description /*Interpret raw optical data into motion vectors.*/
-	            	//Correspond to a Capella Function Output Port and the allocated Exchange Item(s) (binding rawOpticalData)
-	            	out FOP1 [0..*] : ExchangeItem = (rawOpticalDataX, rawOpticalDataY);
+	            	//Corresponds to a Capella Function Output Port that carries several Exchange Items: a generic port and one typed subset for each Exchange Item
+	            	out FOP1 [0..*] : ExchangeItem;
+	            	ref item :> FOP1 : 'Raw Optical Data X' [0..*];
+	            	ref item :> FOP1 : 'Raw Optical Data Y' [0..*];
 	            	// Corresponds to a Capella Function Realization: this Logical Function realizes the System Function 'Move Cursor'.
 	            	// The Realization is owned by the realizing element, which is designated by 'self'.
 	            	allocation : Realization allocate SA::Functions::'Root Function'.'Move Cursor' to self;
@@ -95,25 +97,29 @@ occurrence def <SE> OpticalMouseModel {
 	        	}
 
 	   	    	action 'Transform Raw Optical Data' : Function {
-	   	    		in FIP2 [0..*] : ExchangeItem = (rawOpticalDataX, rawOpticalDataY);
+	   	    		in FIP2 [0..*] : ExchangeItem;
+	   	    		ref item :> FIP2 : 'Raw Optical Data X' [0..*];
+	   	    		ref item :> FIP2 : 'Raw Optical Data Y' [0..*];
 	   	    		// This Logical Function also realizes the System Function 'Move Cursor' (a System Function can be realized by several Logical Functions).
 	   	    		allocation : Realization allocate SA::Functions::'Root Function'.'Move Cursor' to self;
-	   	    		out FOP3 [0..*] : ExchangeItem = (motionVector);
+	   	    		// A Function Output Port that carries one Exchange Item is typed by it
+	   	    		out FOP3 : 'Motion Vector';
 	   	    	}
 
 	   	    	action 'Update Pointer Position' : Function {
-	   	    		in FIP4 [0..*] : ExchangeItem = (motionVector);
+	   	    		in FIP4 : 'Motion Vector';
 	   	    	}
 
-	   	    	// A Functional Exchange. Its payload is the Exchange Item(s) allocated to the exchange in Capella.
-	   	    	flow 'Optical Data' : FunctionalExchange of :>> payload = (rawOpticalDataX, rawOpticalDataY)
-	   	    		from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
+	   	    	// A Functional Exchange that carries several Exchange Items: one typed subset of its payload for each Exchange Item.
+	   	    	flow 'Optical Data' : FunctionalExchange
+	   	    		from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2 {
+	   	    		ref item :> payload : 'Raw Optical Data X' [0..*];
+	   	    		ref item :> payload : 'Raw Optical Data Y' [0..*];
+	   	    	}
 
-	   	    	flow 'Motion Data' : FunctionalExchange
+	   	    	// A Functional Exchange that carries one Exchange Item declares it as its payload.
+	   	    	flow 'Motion Data' : FunctionalExchange of 'Motion Vector'
 	   	    		from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
-
-	   	    	// Binding the Exchange Item(s) to the flow
-	   	    	//bind 'Optical Data'.payload = (rawOpticalDataX, rawOpticalDataY);
 
 
 	   	    	// An empty Functional Chain: no involvement (a placeholder, to be refined later)
@@ -124,16 +130,12 @@ occurrence def <SE> OpticalMouseModel {
 	   	    		action 'Filter Noise' : Function;
 				}
 				
-	   	    	// A composite Functional Chain: it references the chain 'read movement' owned by the Capability 'Move Cursor on Screen' as a step of its sequence, and is assembled with
+	   	    	// A composite Functional Chain: it references the chain 'read movement' owned by the Capability 'Move Cursor on Screen', and is assembled with
 	   	    	// 'Update Pointer Position' by the exchange 'Motion Data', which starts from a function inside the referenced chain
 	   	    	action 'move pointer' : FunctionalChain {
-	   	    		ref :>> involvedFunctionalExchanges = ('Motion Data');
-	   	    		perform Capabilities::'Move Cursor on Screen'.'read movement' :> referencedFunctionalChains;
-	   	    		perform 'Root Function'.'Update Pointer Position' :> involvedFunctions;
-
-	   	    		succession first start then Capabilities::'Move Cursor on Screen'.'read movement';
-	   	    		succession first Capabilities::'Move Cursor on Screen'.'read movement'.'Transform Raw Optical Data' then 'Root Function'.'Update Pointer Position';
-	   	    		succession first 'Root Function'.'Update Pointer Position' then done;
+	   	    		perform action 'read movement' references Capabilities::'Move Cursor on Screen'.'read movement' :> referencedFunctionalChains;
+	   	    		perform action 'Update Pointer Position' references 'Root Function'.'Update Pointer Position' :> involvedFunctions;
+	   	    		flow :> 'Motion Data', involvedFunctionalExchanges of 'Motion Vector' from 'read movement'.'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
 	   	    	}
 
 	   	    	// A Capella Logical Data Flow Blank diagram: a view usage typed by the Arcadia view definition LDFB (short name of
@@ -166,13 +168,9 @@ occurrence def <SE> OpticalMouseModel {
 				// by a Function or by a Capability). A chain owned by the Capability is involved by construction:
 				// involvedFunctionalChains only lists the chains owned elsewhere.
 				action 'read movement' : FunctionalChain {
-					ref :>> involvedFunctionalExchanges = ('Root Function'.'Optical Data');
-					perform 'Root Function'.'Capture Movement' :> involvedFunctions;
-					perform 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
-
-					succession first start then 'Root Function'.'Capture Movement';
-					succession first 'Root Function'.'Capture Movement' then 'Root Function'.'Transform Raw Optical Data';
-					succession first 'Root Function'.'Transform Raw Optical Data' then done;
+					perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
+					perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
 				}
 			}
 
@@ -189,13 +187,14 @@ occurrence def <SE> OpticalMouseModel {
 			package 'User Interfaces';
 		}
 		package Data {
-   	    	item rawOpticalDataX: ExchangeItem;
-   	    	item rawOpticalDataY: ExchangeItem;
+   	    	// A Capella Exchange Item: an item definition that specializes ExchangeItem
+   	    	item def 'Raw Optical Data X' :> ExchangeItem;
+   	    	item def 'Raw Optical Data Y' :> ExchangeItem;
 			// A Capella Data Package
 			package 'Status Data' {
-				item batteryLevel : ExchangeItem;
+				item def 'Battery Level' :> ExchangeItem;
 			}
-   	    	item motionVector: ExchangeItem;
+   	    	item def 'Motion Vector' :> ExchangeItem;
 		}
 		package Structure {
 			private import Functions::*;
@@ -220,7 +219,9 @@ occurrence def <SE> OpticalMouseModel {
 	                :>> isHuman = false;
 	                perform 'Root Function'.'Capture Movement';
 	                port 'Cable Connector' : ComponentPort  {
-		               	out [0..*] : ExchangeItem = (rawOpticalDataX, rawOpticalDataY);
+		               	// One directed feature for each Exchange Item that goes through the port
+		               	out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
+		               	out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 		               	:>> portDirection = FeatureDirectionKind::'out';
 		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.FOP1);
 	                }
@@ -236,7 +237,8 @@ occurrence def <SE> OpticalMouseModel {
 	                :>> isHuman = false;
 	                perform 'Root Function'.'Transform Raw Optical Data';
 	                port 'Cable Connector' : ComponentPort {
-		               	in [0..*] : ExchangeItem = (rawOpticalDataX, rawOpticalDataY);
+		               	in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
+		               	in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 		               	:>> portDirection = FeatureDirectionKind::'in';
 		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.FIP2);
 	                }
@@ -245,7 +247,9 @@ occurrence def <SE> OpticalMouseModel {
 				// An interface between 2 components Ports
 				interface cable : ComponentExchange
 					connect 'Optical Sensor Unit'.'Cable Connector' to 'Mouse Controller'.'Cable Connector' {
-			        ref item :>> allocatedExchangeItems = (rawOpticalDataX, rawOpticalDataY);
+			        // The Exchange Items conveyed by this Component Exchange: one flow for each Exchange Item
+			        flow of 'Raw Optical Data X' from cp1.rawOpticalDataX to cp2.rawOpticalDataX;
+			        flow of 'Raw Optical Data Y' from cp1.rawOpticalDataY to cp2.rawOpticalDataY;
 	        		// A Functional Exchange allocated to this Component Exchange (Capella: ComponentExchangeFunctionalExchangeAllocation).
 	        		// The allocation is owned by the Component Exchange, which is designated by 'self'.
 	        		allocation : ExchangeAllocation allocate 'Root Function'.'Optical Data' to self;

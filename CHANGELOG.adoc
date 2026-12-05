@@ -8,6 +8,10 @@
 
 === Breaking changes
 
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/92[#92] Exchange items are item definitions that specialize `ExchangeItem` (`item def <name> :> ExchangeItem;`), no longer item usages (`item <name> : ExchangeItem;`). Function ports, functional exchanges, component ports and component exchanges are typed by them instead of listing them by value (`= (item1, item2)`): see the FPORT, FE, CP, CE and EI sections of the mapping. A functional exchange carries one exchange item; several exchange items on a functional exchange are kept for migrated models only
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/92[#92] The `allocatedExchangeItems` reference of `ComponentExchange` is removed: the exchange items conveyed by a component exchange are given by the flows it owns (`flow of <exchange item> from cp1.<feature> to cp2.<feature>;`)
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/68[#68] Functional Chains, change of mapping rules (the library is not changed): a functional exchange involved in a chain is a flow usage that specializes the exchange between two named references (`flow :> <exchange>, involvedFunctionalExchanges from <reference>.<port> to <reference>.<port>;`) instead of an entry of `ref :>> involvedFunctionalExchanges = (...)`; each involved function or referenced chain is a named reference (`perform action <name> references <function> :> involvedFunctions;`); successions are only written for sequence links, no longer for the links that carry a functional exchange
+
 === Bug fixes
 
 === New Features
