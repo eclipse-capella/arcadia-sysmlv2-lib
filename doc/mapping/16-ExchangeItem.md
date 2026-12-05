@@ -58,13 +58,17 @@
 From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-item.sysml), validated with the SysML v2 pilot implementation.
 
 ```
-		// EI-01: an exchange item
-		item def 'Raw Optical Data' :> ExchangeItem;
-
-		// types of the elements below
+	package Data {
+		// types of the elements of the exchange items below
 		item def Position;
 		item def Seat;
 		item def Request;
+	}
+
+	package Interfaces {
+		private import Data::*;
+		// EI-01: an exchange item
+		item def 'Raw Optical Data' :> ExchangeItem;
 
 		item def 'Status Report' :> ExchangeItem {
 			// EI-03: the elements of an exchange item, with their type and their multiplicity
@@ -97,7 +101,8 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 ## Decisions
 
 - **An exchange item is a definition.** In Arcadia an exchange item is a type, like a data class: it is declared once and it types what goes through ports and exchanges. It is an item definition that specializes `ExchangeItem`, so that tooling recognizes it as an Arcadia exchange item. This is also what the triggers of state transitions and the messages of scenarios need: they accept or send something of a given type.
-- Exchange items are defined in the `Data` package of each engineering perspective. They type function ports ([FPORT-03](09-FunctionPort.md#fport-03), [FPORT-04](09-FunctionPort.md#fport-04)), the payload of functional exchanges ([FE-02](11-FunctionalExchange.md#fe-02), [FE-06](11-FunctionalExchange.md#fe-06)), the features of component ports ([CP-03](13-ComponentPort.md#cp-03)) and the flows of component exchanges ([CE-04](12-ComponentExchange.md#ce-04)).
+- **Exchange items are defined in the `Interfaces` package or in the `Data` package** of an engineering perspective, or in one of their sub-packages ([STRUCT-06](03-DefaultModelStructure.md#struct-06), [STRUCT-07](03-DefaultModelStructure.md#struct-07), [PKG-03](04-Packages.md#pkg-03), [PKG-04](04-Packages.md#pkg-04)). Capella allows both and the Arcadia method sets no rule. For a new model, the `Interfaces` package is recommended: an exchange item says what goes through ports and exchanges, and Capella puts it in an interface package when it is created from an interface; the `Data` package is then left to the classes and the types. A migration keeps each exchange item where it is: the one of an Interface Pkg goes to `Interfaces`, the one of a Data Pkg goes to `Data`. The recommended place is to be confirmed: see [OP-EI-PLACEMENT](../ArcadiaLibraryMapping.md#op-ei-placement).
+- Exchange items type function ports ([FPORT-03](09-FunctionPort.md#fport-03), [FPORT-04](09-FunctionPort.md#fport-04)), the payload of functional exchanges ([FE-02](11-FunctionalExchange.md#fe-02), [FE-06](11-FunctionalExchange.md#fe-06)), the features of component ports ([CP-03](13-ComponentPort.md#cp-03)) and the flows of component exchanges ([CE-04](12-ComponentExchange.md#ce-04)).
 - Not retained for [EI-01](#ei-01): an exchange item as an item usage (`item <name> : ExchangeItem;`) listed by value by the ports and the exchanges that carry it (`= (item1, item2)`). It kept one list for one or several exchange items, but it is not how SysML v2 says what flows: a flow and a parameter are typed, they do not list values, and a transition cannot be triggered by a usage.
 - **The elements of an exchange item are the features of its definition** ([EI-03](#ei-03)), in the order of the exchange item. The keyword of the feature (`item` in the examples) follows the type of the element: how classes and data types are written is not decided yet ([OP-DATA](../ArcadiaLibraryMapping.md#op-data)).
 - An element that the exchange item does not contain is a reference ([EI-06](#ei-06)), and the direction of an element is the direction of its feature ([EI-07](#ei-07)): both are standard SysML v2. In Capella a direction can only be set when the exchange mechanism is Operation; here it is a check left to tooling. The Return and Exception directions of Capella are not reproduced.
@@ -111,6 +116,7 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 ## Tooling requirements
 
 - An exchange item is shown in data diagrams, and in the properties of the elements that reference it.
+- Tooling lets the user create an exchange item in the `Interfaces` package, in the `Data` package and in their sub-packages. Wherever an exchange item is chosen (function port, functional exchange, component port, component exchange), tooling offers the exchange items of both packages.
 - [EI-02](#ei-02): tooling shows the exchange mechanism of an exchange and lets the user choose it: none, or one of the four mechanism definitions.
 - [EI-02](#ei-02): tooling reports the exchanges that carry the same exchange item with different exchange mechanisms: in Arcadia the mechanism is the same wherever the exchange item is carried.
 - [EI-07](#ei-07): tooling reports an exchange item that has directed elements and is carried by an exchange whose mechanism is not Operation.
@@ -122,4 +128,4 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 
 ## Open points
 
-[OP-DATA](../ArcadiaLibraryMapping.md#op-data), [OP-MECHANISM](../ArcadiaLibraryMapping.md#op-mechanism) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-DATA](../ArcadiaLibraryMapping.md#op-data), [OP-MECHANISM](../ArcadiaLibraryMapping.md#op-mechanism), [OP-EI-PLACEMENT](../ArcadiaLibraryMapping.md#op-ei-placement) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).

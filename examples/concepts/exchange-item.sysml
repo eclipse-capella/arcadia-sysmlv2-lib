@@ -13,13 +13,16 @@
 package ExchangeItemConceptExample {
 	private import Arcadia::*;
 	package Data {
-		// EI-01: an exchange item
-		item def 'Raw Optical Data' :> ExchangeItem;
-
-		// types of the elements below
+		// types of the elements of the exchange items below
 		item def Position;
 		item def Seat;
 		item def Request;
+	}
+
+	package Interfaces {
+		private import Data::*;
+		// EI-01: an exchange item
+		item def 'Raw Optical Data' :> ExchangeItem;
 
 		item def 'Status Report' :> ExchangeItem {
 			// EI-03: the elements of an exchange item, with their type and their multiplicity
@@ -37,7 +40,7 @@ package ExchangeItemConceptExample {
 	}
 
 	package Functions {
-		private import Data::*;
+		private import Interfaces::*;
 		action 'Root Function' : Function {
 			action 'Track Position' : Function {
 				out FOP1 : 'Status Report';
@@ -56,7 +59,7 @@ package ExchangeItemConceptExample {
 	}
 
 	package Structure {
-		private import Data::*;
+		private import Interfaces::*;
 		part system : Component {
 			part 'Tracking Unit' : Component {
 				port 'Data Link' : ComponentPort {
