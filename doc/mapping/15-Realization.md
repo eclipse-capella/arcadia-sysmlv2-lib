@@ -61,6 +61,7 @@ From [`examples/concepts/realization.sysml`](../../examples/concepts/realization
 - **Realization between architectures.** Capella also creates realization links between the architectures themselves (`ctx::OperationalAnalysisRealization`, `la::SystemAnalysisRealization`, `pa::LogicalArchitectureRealization`, `epbs::PhysicalArchitectureRealization`). They are not translated: a `Realization` links Arcadia elements, not packages, and the order of the engineering perspectives already gives this information.
 - **Transition traces.** A Capella transition sets a realization on the elements that have a realization class, and a generic trace (`TransfoLink`) on all the other elements it creates, to find them again when the transition is run again. These traces are not translated ([REAL-05](#real-05)): Arcadia relates the elements of two perspectives by realization links, and a transition trace is a technical element, hidden from the user by default in Capella. It is not a `Realization` either: it would relate elements that are not Arcadia elements and would appear in the realized and realizing elements. Most of these traces can be computed from the `Realization` of the elements they relate (an allocation of a function to a component, from the realizations of the function and of the component), and the others stay available in the Capella model through the identifiers kept by a migration (see [ELEM-10](01-ArcadiaElement.md#elem-10)). A migration reports them as out of its scope, with the key values they own.
 - The allocation of function ports to component ports is not a `Realization`: it stays a reference (see [CP-04](13-ComponentPort.md#cp-04)).
+- **Ports.** A component port and a physical port are port usages, which cannot own an allocation: their realization is not covered yet (see [OP-PORT-REAL](../ArcadiaLibraryMapping.md#op-port-real)).
 - Nested allocations (the allocation of a parent function containing the allocations of its children) are accepted by the pilot implementation but are not used: their semantics has not been verified.
 
 ## Tooling requirements
@@ -76,4 +77,4 @@ From [`examples/concepts/realization.sysml`](../../examples/concepts/realization
 
 ## Open points
 
-None.
+[OP-PORT-REAL](../ArcadiaLibraryMapping.md#op-port-real) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).

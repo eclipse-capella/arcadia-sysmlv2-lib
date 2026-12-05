@@ -14,6 +14,6 @@ package ExchangeItemConceptExample {
 	private import Arcadia::*;
 	package Data {
 		// EI-01: an exchange item
-		item rawOpticalData : ExchangeItem;
+		item def 'Raw Optical Data' :> ExchangeItem;
 	}
 }

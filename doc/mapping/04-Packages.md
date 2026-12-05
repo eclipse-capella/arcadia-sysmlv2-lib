@@ -44,7 +44,7 @@ From [`examples/concepts/packages.sysml`](../../examples/concepts/packages.sysml
 	package Data {
 		// PKG-04: a data package
 		package 'Status Data' {
-			item batteryLevel : ExchangeItem;
+			item def 'Battery Level' :> ExchangeItem;
 		}
 	}
 

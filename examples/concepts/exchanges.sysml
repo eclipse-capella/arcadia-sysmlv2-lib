@@ -12,26 +12,41 @@
  */
 package ExchangesConceptExample {
 	private import Arcadia::*;
-	private import KerML::FeatureDirectionKind;
 
 	package Data {
-		item rawOpticalDataX : ExchangeItem;
-		item rawOpticalDataY : ExchangeItem;
+		item def 'Raw Optical Data X' :> ExchangeItem;
+		item def 'Raw Optical Data Y' :> ExchangeItem;
+		item def 'Motion Vector' :> ExchangeItem;
 	}
 
 	package Functions {
 		private import Data::*;
 		action 'Root Function' : Function {
 			action 'Capture Movement' : Function {
-				out FOP1 [0..*] : ExchangeItem = (rawOpticalDataX, rawOpticalDataY);
+				// FPORT-04: a function port that carries several exchange items
+				out FOP1 [0..*] : ExchangeItem;
+				ref item :> FOP1 : 'Raw Optical Data X' [0..*];
+				ref item :> FOP1 : 'Raw Optical Data Y' [0..*];
 			}
 			action 'Transform Raw Optical Data' : Function {
-				in FIP2 [0..*] : ExchangeItem = (rawOpticalDataX, rawOpticalDataY);
+				in FIP2 [0..*] : ExchangeItem;
+				ref item :> FIP2 : 'Raw Optical Data X' [0..*];
+				ref item :> FIP2 : 'Raw Optical Data Y' [0..*];
+				out FOP3 : 'Motion Vector';
+			}
+			action 'Update Pointer Position' : Function {
+				in FIP4 : 'Motion Vector';
 			}
 			// FE-01: a functional exchange between two function ports (FE-03, FE-04)
-			// FE-02: the exchange items it carries
-			flow 'Optical Data' : FunctionalExchange of :>> payload = (rawOpticalDataX, rawOpticalDataY)
-				from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
+			// FE-02: the exchange item it carries
+			flow 'Motion Data' : FunctionalExchange of 'Motion Vector'
+				from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+			// FE-06: a functional exchange that carries several exchange items
+			flow 'Optical Data' : FunctionalExchange
+				from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2 {
+				ref item :> payload : 'Raw Optical Data X' [0..*];
+				ref item :> payload : 'Raw Optical Data Y' [0..*];
+			}
 		}
 	}
 
@@ -40,30 +55,56 @@ package ExchangesConceptExample {
 		private import Data::*;
 		part system : Component {
 			part 'Optical Sensor Unit' : Component {
-				perform 'Root Function'.'Capture Movement';
 				// CP-01: a component port
 				port 'Cable Connector' : ComponentPort {
-					// CP-03: the exchange items that go through the port
-					out [0..*] : ExchangeItem = (rawOpticalDataX, rawOpticalDataY);
-					// CP-02: direction of the port
-					:>> portDirection = FeatureDirectionKind::'out';
-					// CP-04: function ports allocated to the component port
-					ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.FOP1);
+					// CP-02: an output port; CP-03: one directed feature for each exchange item that goes through the port
+					out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
+					out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 				}
+				part 'Image Sensor' : Component {
+					perform 'Root Function'.'Capture Movement';
+					port 'Sensor Output' : ComponentPort {
+						out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
+						out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
+						// CP-04: function ports allocated to the component port
+						ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.FOP1);
+					}
+				}
+				// CE-08: the port of the component is delegated to a port of its sub-component, exchange item by exchange item
+				bind 'Cable Connector'.rawOpticalDataX = 'Image Sensor'.'Sensor Output'.rawOpticalDataX;
+				bind 'Cable Connector'.rawOpticalDataY = 'Image Sensor'.'Sensor Output'.rawOpticalDataY;
 			}
 			part 'Mouse Controller' : Component {
 				perform 'Root Function'.'Transform Raw Optical Data';
+				// CP-02: an input port
 				port 'Cable Connector' : ComponentPort {
-					in [0..*] : ExchangeItem = (rawOpticalDataX, rawOpticalDataY);
-					:>> portDirection = FeatureDirectionKind::'in';
+					in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
+					in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 					ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.FIP2);
 				}
+				// CP-02: an output port that carries no exchange item yet
+				port 'Status Output' : ComponentPort {
+					out [0..*] : ExchangeItem;
+				}
+				// CP-02: a bidirectional port
+				port 'Debug Link' : ComponentPort {
+					in [0..*] : ExchangeItem;
+					out [0..*] : ExchangeItem;
+				}
+				part 'Status Monitor' : Component {
+					port 'Status Output' : ComponentPort {
+						out [0..*] : ExchangeItem;
+					}
+				}
+				// CE-08: a delegation between two ports that carry no exchange item yet
+				bind 'Status Output' = 'Status Monitor'.'Status Output';
 			}
 			// CE-01: a component exchange between two component ports (CE-02, CE-03)
 			interface cable : ComponentExchange
 				connect 'Optical Sensor Unit'.'Cable Connector' to 'Mouse Controller'.'Cable Connector' {
-				// CE-04: exchange items conveyed by the component exchange
-				ref item :>> allocatedExchangeItems = (rawOpticalDataX, rawOpticalDataY);
+				// CE-04: exchange items conveyed by the component exchange: one flow for each exchange item
+				flow of 'Raw Optical Data X' from cp1.rawOpticalDataX to cp2.rawOpticalDataX;
+				flow of 'Raw Optical Data Y' from cp1.rawOpticalDataY to cp2.rawOpticalDataY;
 				// EA-01: the functional exchange allocated to the component exchange
 				allocation : ExchangeAllocation allocate 'Root Function'.'Optical Data' to self;
 			}
