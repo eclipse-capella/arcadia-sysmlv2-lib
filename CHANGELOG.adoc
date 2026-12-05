@@ -8,11 +8,15 @@
 
 === Breaking changes
 
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/92[#92] Exchange items are item definitions that specialize `ExchangeItem` (`item def <name> :> ExchangeItem;`), no longer item usages (`item <name> : ExchangeItem;`). Function ports, functional exchanges, component ports and component exchanges are typed by them instead of listing them by value (`= (item1, item2)`): see the FPORT, FE, CP, CE and EI sections of the mapping. A functional exchange carries one exchange item; several exchange items on a functional exchange are kept for migrated models only
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/92[#92] The `allocatedExchangeItems` reference of `ComponentExchange` is removed: the exchange items conveyed by a component exchange are given by the flows it owns (`flow of <exchange item> from cp1.<feature> to cp2.<feature>;`)
+
 === Bug fixes
 
 === New Features
 
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/39[#39] ExchangeItem isAbstract mapping
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/94[#94] Structure of an exchange item: its elements are the features of its definition, with their type, multiplicity and direction (`item`, `ref item`, `in`, `out`, `inout`). New `ExchangeMechanism` flow definitions (`FlowMechanism`, `EventMechanism`, `OperationMechanism`, `SharedDataMechanism`): a functional exchange, or a flow of a component exchange, states its exchange mechanism with one of them (`flow x : FunctionalExchange, EventMechanism of <exchange item> from ... to ...;`): see the EI section of the mapping
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35[#35] Capabilities: new `includedCapabilities` reference on `Capability`; a `Mission` can contain sub-missions
 
 === Improvements
@@ -29,3 +33,4 @@
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/75[#75] Close mapping open points about little-used Capella concepts: kind of Physical Components, other deployment classes, enumeration property values, fields of packages, interface, data and capability packages owned by a component, restriction of `subparts` to components
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/79[#79] Mapping of the Capella transition traces (not translated) and of the element identifiers (kept in `aliasIds` by a migration; `sid` not translated); the open point OP-ID is closed
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/89[#89] Align license headers and CONTRIBUTING with who wrote the files
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/97[#97] Exchange items can be defined in the `Interfaces` package or in the `Data` package of an engineering perspective, and in their sub-packages; the `Interfaces` package is recommended for a new model. The mapping stated `Interfaces` in some sections and `Data` in others: see the STRUCT, PKG and EI sections. The recommended place is a new open point (OP-EI-PLACEMENT)

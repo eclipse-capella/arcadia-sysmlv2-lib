@@ -26,10 +26,17 @@ package PackagesConceptExample {
 		}
 	}
 
+	package Interfaces {
+		// PKG-03: an interface package, the recommended place of the exchange items of a new model
+		package 'Status Interfaces' {
+			item def 'Battery Level' :> ExchangeItem;
+		}
+	}
+
 	package Data {
-		// PKG-04: a data package
+		// PKG-04: a data package, which can also contain exchange items
 		package 'Status Data' {
-			item batteryLevel : ExchangeItem;
+			item def 'Battery Alert' :> ExchangeItem;
 		}
 	}
 
