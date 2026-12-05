@@ -23,7 +23,13 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 
 	// STRUCT-15: the definitions of the Replicable Elements Collections, outside the perspectives
 	package 'Replicable Elements';
-	
+	private import KerML::FeatureDirectionKind;
+	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
+
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {
 			engineeringPerspective = ArcadiaEngineeringPerspective::OperationalAnalysis;

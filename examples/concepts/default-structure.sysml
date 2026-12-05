@@ -14,6 +14,12 @@
 occurrence def <MOUSE> 'Optical Mouse' {
 	private import Arcadia::*;
 	private import ModelingMetadata::*;
+	// the standard types and units that the data model and the property values use
+	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
 	metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering; }
 
 	// STRUCT-15: the definitions of the Replicable Elements Collections, outside the perspectives
