@@ -20,7 +20,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 	}
 	private import Arcadia::*;
 	private import ModelingMetadata::*;
-	
+
 	// STRUCT-15: the definitions of the Replicable Elements Collections, outside the perspectives
 	package 'Replicable Elements';
 	
@@ -35,6 +35,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Activity' : Function;
 		} // package Functions
 		package Capabilities {
@@ -61,6 +62,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate OA::Functions::'Root Activity' to self;
 			}
@@ -90,6 +92,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate SA::Functions::'Root Function' to self;
 			}
@@ -121,6 +124,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate LA::Functions::'Root Function' to self;
 			}

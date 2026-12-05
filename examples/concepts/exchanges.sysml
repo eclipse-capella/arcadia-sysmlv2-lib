@@ -13,14 +13,14 @@
 package ExchangesConceptExample {
 	private import Arcadia::*;
 
-	package Data {
+	package Interfaces {
 		item def 'Raw Optical Data X' :> ExchangeItem;
 		item def 'Raw Optical Data Y' :> ExchangeItem;
 		item def 'Motion Vector' :> ExchangeItem;
 	}
 
 	package Functions {
-		private import Data::*;
+		private import Interfaces::*;
 		action 'Root Function' : Function {
 			action 'Capture Movement' : Function {
 				// FPORT-04: a function port that carries several exchange items
@@ -59,7 +59,7 @@ package ExchangesConceptExample {
 
 	package Structure {
 		private import Functions::*;
-		private import Data::*;
+		private import Interfaces::*;
 		part system : Component {
 			part 'Optical Sensor Unit' : Component {
 				// CP-01: a component port
