@@ -78,10 +78,11 @@ library package Arcadia {
     interface def ComponentExchange :> ArcadiaElement {
     	private doc /* A generic Component Exchange, used across all Arcadia engineering perspectives.
     	 * Functional Exchanges are allocated to a Component Exchange with ExchangeAllocation usages
-    	 * (see ExchangeAllocation); the list of allocated Functional Exchanges is derived by tooling. */
+    	 * (see ExchangeAllocation); the list of allocated Functional Exchanges is derived by tooling.
+    	 * The Exchange Items conveyed by a Component Exchange are given by the flows it owns, one for each Exchange Item,
+    	 * between the directed features of its two ports: 'flow of <exchange item> from cp1.<feature> to cp2.<feature>;'. */
         end cp1 : ComponentPort;
         end cp2 : ComponentPort;
-        ref item allocatedExchangeItems: ExchangeItem[*];
     }
 
 	action def Function :> ArcadiaElement {
@@ -121,7 +122,36 @@ library package Arcadia {
     }
 
 	item def ExchangeItem :> ArcadiaElement{
-		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives. */
+		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives.
+		 * An Exchange Item of a model is an item definition that specializes ExchangeItem:
+		 * 'item def <name> :> ExchangeItem;'. */
+	}
+
+	abstract flow def ExchangeMechanism :> Flows::Flow {
+		private doc /* The exchange mechanism of an exchange: the way it conveys its Exchange Item.
+		 * A Functional Exchange, or a flow owned by a Component Exchange, states its exchange mechanism with a second type,
+		 * one of the four definitions below:
+		 * 'flow <name> : FunctionalExchange, EventMechanism of <exchange item> from <port> to <port>;'.
+		 * An exchange that is typed by none of them has no exchange mechanism. */
+	}
+
+	flow def FlowMechanism :> ExchangeMechanism {
+		private doc /* The Flow exchange mechanism: a continuous supply of the Exchange Item. */
+	}
+
+	flow def EventMechanism :> ExchangeMechanism {
+		private doc /* The Event exchange mechanism: asynchronous information that is taken into account rapidly. */
+	}
+
+	flow def OperationMechanism :> ExchangeMechanism {
+		private doc /* The Operation exchange mechanism: a sporadic supply of data, with returned data.
+		 * The elements of the Exchange Item are parameters, with a direction. */
+	}
+
+	flow def SharedDataMechanism :> ExchangeMechanism {
+		private doc /* The Shared Data exchange mechanism: data that is read or written without regard to its producers
+		 * and consumers. The Exchange Item stays at the source: the target gets a copy. */
+		attribute :>> isMove = false;
 	}
 
 	occurrence def Capability :> ArcadiaElement {

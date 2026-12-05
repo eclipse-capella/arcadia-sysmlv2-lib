@@ -29,7 +29,9 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 ```
 			interface cable : ComponentExchange
 				connect 'Optical Sensor Unit'.'Cable Connector' to 'Mouse Controller'.'Cable Connector' {
-				ref item :>> allocatedExchangeItems = (rawOpticalDataX, rawOpticalDataY);
+				// CE-04: exchange items conveyed by the component exchange: one flow for each exchange item
+				flow of 'Raw Optical Data X' from cp1.rawOpticalDataX to cp2.rawOpticalDataX;
+				flow of 'Raw Optical Data Y' from cp1.rawOpticalDataY to cp2.rawOpticalDataY;
 				// EA-01: the functional exchange allocated to the component exchange
 				allocation : ExchangeAllocation allocate 'Root Function'.'Optical Data' to self;
 			}
