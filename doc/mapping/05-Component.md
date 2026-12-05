@@ -55,6 +55,7 @@ From [`examples/concepts/component.sysml`](../../examples/concepts/component.sys
 - One single type represents the components of all engineering perspectives (P6). Whether a component is Operational, System, Logical or Physical follows from the closest enclosing package annotated with `ArcadiaPackage`.
 - The sub-components of a component are the parts it owns directly plus those owned by its nested packages (see the PKG section). The alias `subComponents` (the native `subparts`) only gives the parts owned directly: the parts of a nested package are not features of the component, so the complete list is computed by tooling.
 - `subparts` is not restricted to components. The alias also gives the parts that are not components, such as the views owned by the component (see [VIEW-05](21-Views.md#view-05)): tooling leaves them out when it computes the sub-components. A redefinition that restricts `subparts` to `Component` was considered and not retained: the pilot implementation does not enforce it, and it would question the views nested in components. No computed feature is added to the library for this either: derived information is computed by tooling.
+- A component can own properties typed by the data model: they are written as attributes of the component (see [DATA-32](24-DataModel.md#data-32)).
 
 ## Tooling requirements
 

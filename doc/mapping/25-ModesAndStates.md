@@ -1,6 +1,6 @@
 # Modes and States
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Views](21-Views.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Data model](24-DataModel.md)
 
 Arcadia distinguishes two concepts. A **mode** is a behavior expected from the system, in conditions it chooses; a **state** is a behavior undergone, imposed by the environment or by a change of the system itself. A machine holds modes only, or states only, never both; an element (system, component, actor, entity) can own several machines, active at the same time.
 
@@ -41,7 +41,7 @@ A machine is written `#modes exhibit state '<name>' { ... }` or `#undergoneState
 | <a id="ms-18"></a>MS-18 | Referenced states, involved states | `referencedStates`, `involvedStates` | `Derived` | none | Bookkeeping of the sub-states | Computed by tooling |
 | <a id="ms-19"></a>MS-19 | Kind of a transition (internal, local, external) | `StateTransition.kind` | `Not translated – rarely used` | none | | Never filled in the Capella models examined (P4) |
 | <a id="ms-20"></a>MS-20 | Trigger: function | `StateTransition.triggers` (`fa::AbstractFunction`) | `Native` | `accept <item>`, the item being created and named after the function | The realization of a function triggers the transition | The trigger of SysML v2 is an item, and Arcadia expects a trigger to be produced by a function and carried by an exchange: same handling as a functional exchange without item (see [OP-MS-ITEM](../ArcadiaLibraryMapping.md#op-ms-item)). No new concept (P1, P3) |
-| <a id="ms-21"></a>MS-21 | Trigger: operation | `StateTransition.triggers` (`information::Operation`) | Deferred – [OP-DATA](../ArcadiaLibraryMapping.md#op-data) | none for now: the name of the operation is kept as `doc` of the transition | The call of an operation triggers the transition | Operations belong to the data modeling, to be decided with [OP-DATA](../ArcadiaLibraryMapping.md#op-data) |
+| <a id="ms-21"></a>MS-21 | Trigger: operation | `StateTransition.triggers` (`information::Operation`) | Deferred – [OP-MS-OPERATION](../ArcadiaLibraryMapping.md#op-ms-operation) | none for now: the name of the operation is kept as `doc` of the transition | The call of an operation triggers the transition | The operations of a class are mapped ([DATA-23](24-DataModel.md#data-23)), but how a transition refers to one is to be decided with [OP-MS-OPERATION](../ArcadiaLibraryMapping.md#op-ms-operation) |
 | <a id="ms-22"></a>MS-22 | Trigger: function port, component exchange, event of a scenario | `StateTransition.triggers` (`fa::FunctionPort`, `fa::ComponentExchange`, `interaction::Event`) | `Not translated – rarely used` | none | | Allowed by the metamodel only: Capella does not offer them when a trigger is chosen, and its validation reports them (MDCHK_StateTransition_Trigger) (P4) |
 
 ## Example
@@ -71,4 +71,4 @@ A machine is written `#modes exhibit state '<name>' { ... }` or `#undergoneState
 
 ## Open points
 
-[OP-MS-NATURE](../ArcadiaLibraryMapping.md#op-ms-nature), [OP-MS-ITEM](../ArcadiaLibraryMapping.md#op-ms-item), [OP-DATA](../ArcadiaLibraryMapping.md#op-data), [OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-MS-NATURE](../ArcadiaLibraryMapping.md#op-ms-nature), [OP-MS-ITEM](../ArcadiaLibraryMapping.md#op-ms-item), [OP-MS-OPERATION](../ArcadiaLibraryMapping.md#op-ms-operation), [OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
