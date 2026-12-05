@@ -10,7 +10,7 @@ None. The default structure is not a library element: it is a model template, gi
 
 | ID | Capella concept | Capella metamodel | Treatment | In SysML v2 | Meaning | Rationale |
 | --- | --- | --- | --- | --- | --- | --- |
-| <a id="struct-01"></a>STRUCT-01 | Project and its System Engineering root | `capellamodeller::Project`, `capellamodeller::SystemEngineering` | Native | `occurrence def <short name> 'name'`, annotated with `ArcadiaPackage` ([PKGM-07](02-ArcadiaPackage.md#pkgm-07)) | The root of the model | P1. An occurrence definition gives a name, a short name and a namespace to the model |
+| <a id="struct-01"></a>STRUCT-01 | Project and its System Engineering root | `capellamodeller::Project`, `capellamodeller::SystemEngineering` | Native | `occurrence def <short name> 'name'`, annotated with `ArcadiaPackage` ([PKGM-07](02-ArcadiaPackage.md#pkgm-07)) | The root of the model. It imports the standard types (`ScalarValues`) and the quantities and units (`ISQ`, `SI`, `MeasurementReferences`, `Quantities`), which the data model, the exchange items and the property values of every package use | P1. An occurrence definition gives a name, a short name and a namespace to the model; the imports at its top are visible in all its packages |
 | <a id="struct-02"></a>STRUCT-02 | The five architectures | `capellacore::AbstractModellingStructure.ownedArchitectures` | Native | one package per perspective, with a fixed short name: `<OA>`, `<SA>`, `<LA>`, `<PA>`, `<EPBS>`, annotated with `ArcadiaPackage` ([PKGM-02](02-ArcadiaPackage.md#pkgm-02) to [PKGM-06](02-ArcadiaPackage.md#pkgm-06)) | The engineering perspectives | P1: perspectives are packages |
 | <a id="struct-03"></a>STRUCT-03 | Operational Activities / System Functions / Logical Functions / Physical Functions | `fa::AbstractFunctionalArchitecture.ownedFunctionPkg` | Native | `package Functions` | Contains the functions of the perspective. The package imports `Data` and `Interfaces` (`private import Data::*; private import Interfaces::*;`), so that functions and their ports find the exchange items and the data types by their simple name | P6: same package name in every perspective |
 | <a id="struct-04"></a>STRUCT-04 | Operational Capabilities / Capabilities | `cs::BlockArchitecture.ownedAbstractCapabilityPkg` | Native | `package Capabilities` | Contains the capabilities of the perspective | P6 |
@@ -33,6 +33,12 @@ From [`examples/concepts/default-structure.sysml`](../../examples/concepts/defau
 // STRUCT-01: the top-level element of the model, with a name and a short name
 occurrence def <MOUSE> 'Optical Mouse' {
 	private import Arcadia::*;
+	// the standard types and units that the data model and the property values use
+	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
 	metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering; }
 
 	// STRUCT-02: one package per engineering perspective (here two of the five)
@@ -83,6 +89,7 @@ The complete template, with the five perspectives, is `lib/ArcadiaDefaultStructu
 - The six second-level packages (`Functions`, `Capabilities`, `Interfaces`, `Data`, `Structure`, `Requirements`) are the same in every perspective, whereas their Capella names depend on the perspective.
 - The short names of the perspectives are fixed (`OA`, `SA`, `LA`, `PA`, `EPBS`). The name and the short name of the top-level element are given by the user when the project is created: a fixed short name would be the same in all models and would create conflicts when a model references another one.
 - Default realizations: the root functions are linked SA→OA, LA→SA and PA→LA; the `system` components are linked LA→SA, PA→LA and EPBS→PA. There is none for `system` in SA, because Capella has no root component in OA. The `'Root Function'` of EPBS has no Capella counterpart and no realization.
+- The "Predefined Types" package that Capella creates in the `Data` package of a new project is not reproduced: the types of the SysML v2 standard library are used instead ([DATA-16](24-DataModel.md#data-16)).
 - Usages (parts, actions…) are owned by packages, as in the SysML v2 reference models. The top-level occurrence definition is kept for the name, the short name, the namespace and the `ArcadiaPackage` annotation it carries.
 
 ## Tooling requirements

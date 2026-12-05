@@ -21,6 +21,11 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 	private import Arcadia::*;
 	private import ModelingMetadata::*;
 	private import KerML::FeatureDirectionKind;
+	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
 	
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {

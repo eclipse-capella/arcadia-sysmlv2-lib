@@ -13,6 +13,12 @@
 // STRUCT-01: the top-level element of the model, with a name and a short name
 occurrence def <MOUSE> 'Optical Mouse' {
 	private import Arcadia::*;
+	// the standard types and units that the data model and the property values use
+	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
 	metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering; }
 
 	// STRUCT-02: one package per engineering perspective (here two of the five)

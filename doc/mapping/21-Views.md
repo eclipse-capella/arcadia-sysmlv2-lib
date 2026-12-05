@@ -1,6 +1,6 @@
 # Views (Capella diagrams)
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Property values](20-PropertyValues.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Property values](20-PropertyValues.md) | Next: [Data model](24-DataModel.md)
 
 ## Library definition
 
