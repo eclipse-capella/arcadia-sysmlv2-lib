@@ -47,7 +47,7 @@
 | <a id="ei-02"></a>EI-02 | Exchange mechanism (Flow, Operation, Event, Shared Data) | `information::ExchangeItem.exchangeMechanism` | Library | a second type of each exchange that carries the exchange item: `FlowMechanism`, `EventMechanism`, `OperationMechanism` or `SharedDataMechanism`. On a functional exchange: `flow x : FunctionalExchange, <mechanism> of <exchange item> from <output port> to <input port>;`. On a flow of a component exchange: `flow : <mechanism> of <exchange item> from cp1.<feature> to cp2.<feature>;`. An exchange with no mechanism (Unset in Capella) is typed by none of them | The communication mechanism used to convey the exchange item. As described by Capella: Flow, a continuous supply of data; Operation, a sporadic supply of data with returned data; Event, asynchronous information that is taken into account rapidly; Shared Data, data that is read or written without regard to its producers and consumers | P1, P2: in SysML v2 the way something is transferred is a property of the flow, not of what is transferred (see Decisions) |
 | <a id="ei-03"></a>EI-03 | Exchange item elements | `information::ExchangeItem.ownedElements` (`information::ExchangeItemElement`, with its name, its type and its minimum and maximum cardinalities) | Native | one feature of the item definition for each element, with its type and its multiplicity. Its keyword follows its type ([DATA-01](24-DataModel.md#data-01) to [DATA-05](24-DataModel.md#data-05)): `attribute <name> : <type> [<multiplicity>];` for a data type or a primitive class, `item <name> : <type> [<multiplicity>];` for a class | The data carried by the exchange item, with reference to the data model: each element has a name, a type and a multiplicity | P1: the content of an item definition is given by its features |
 | <a id="ei-04"></a>EI-04 | Abstract, final | `capellacore::GeneralizableElement.abstract`, `modellingcore::FinalizableElement.final` | Not translated – rarely used | none | Inheritance settings of the exchange item | P4 |
-| <a id="ei-05"></a>EI-05 | Realization of an exchange item | `information::InformationRealization`, owned by the realizing exchange item | Deferred – [OP-DATA](../ArcadiaLibraryMapping.md#op-data) | none | An exchange item realizes an exchange item of the previous engineering perspective | Not decided yet: to be treated with the realization of the other data elements (see Decisions) |
+| <a id="ei-05"></a>EI-05 | Realization of an exchange item | `information::InformationRealization`, owned by the realizing exchange item | Library | `allocation def :> Realization { end realized : <realized exchange item>; end realizing : <realizing exchange item>; }`, without name, written in the realizing exchange item | An exchange item realizes an exchange item of the previous engineering perspective | P1: a standard allocation definition, which specializes the library `Realization` ([REAL-01](15-Realization.md#real-01)) so that the realization keeps its status and its property values. `allocate` links usages, not definitions (see Decisions) |
 | <a id="ei-06"></a>EI-06 | Composite element | `information::ExchangeItemElement.composite` | Native | a composite element is a plain feature ([EI-03](#ei-03)); an element that is not composite is a reference: `ref item <name> : <type>;` | Whether the exchange item contains the element or only refers to it | P1 |
 | <a id="ei-07"></a>EI-07 | Direction of an element (In, Out, Inout) | `information::ExchangeItemElement.direction` | Native | the direction of the feature: `in item <name> : <type>;`, `out item <name> : <type>;` or `inout item <name> : <type>;` | When the exchange goes both ways, the direction in which the element is conveyed: `in` in the direction of the exchange, `out` in the reverse direction | P1: a feature has a direction. The Return and Exception values of Capella are not reproduced (see Decisions) |
 | <a id="ei-08"></a>EI-08 | Kind of an element (Type, Member) | `information::ExchangeItemElement.kind` | Not translated – replaced by the exchange mechanism ([EI-02](#ei-02)) | none | Whether the element is a parameter of the exchange item (Member) or not (Type) | Capella sets this value from the exchange mechanism: Member when the mechanism is Operation, Type otherwise. Its documentation gives a meaning to Type for the other mechanisms: a single element, whose type defines the whole structure of the exchange item. In both cases the element is a feature of the definition ([EI-03](#ei-03)): a migration has nothing more to keep |
@@ -83,6 +83,20 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 			in item request : Request;
 			out item answer : Position;
 		}
+
+		// EI-05: an exchange item realizes the exchange items of the previous engineering perspective:
+		// an allocation definition without name, written in the realizing exchange item
+		item def 'Optical Sample' :> ExchangeItem {
+			allocation def :> Realization {
+				end realized : 'Raw Optical Data';
+				end realizing : 'Optical Sample';
+			}
+			// an exchange item can realize several exchange items
+			allocation def :> Realization {
+				end realized : 'Status Report';
+				end realizing : 'Optical Sample';
+			}
+		}
 ```
 
 ```
@@ -111,7 +125,7 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 - Not retained for [EI-02](#ei-02): an attribute of the exchange item, with an enumeration of the library (it follows the method, but no other tool reads it, and it says nothing in SysML v2 about the transfer); the native settings written on each exchange, without definitions (the Operation mechanism cannot be written, and tooling cannot recognize the mechanism of an exchange); a message, sent and accepted, for the Event mechanism (the exchange would no longer link two function ports, unlike all the other exchanges).
 - A functional exchange migrated with several exchange items ([FE-06](11-FunctionalExchange.md#fe-06)) has one exchange mechanism at most. When its exchange items have different mechanisms, the migration reports it.
 - [EI-08](#ei-08): the kind of an element is not reproduced. Capella sets it from the exchange mechanism, and its standard property sheet does not let the user change it. Whatever its kind, an element is written as a feature of the definition: there is nothing more to keep in a migration.
-- [EI-05](#ei-05): a `Realization` links two usages; it cannot link two definitions. The realization of exchange items is deferred, to be decided together with the realization of classes and of the other data elements ([OP-DATA](../ArcadiaLibraryMapping.md#op-data)). Until then, a migration does not keep the realizations between exchange items.
+- **The realization of an exchange item is an allocation definition** ([EI-05](#ei-05)). `allocate` links usages, and an exchange item is a definition, so the realization is written as an allocation definition that specializes `Realization` ([REAL-01](15-Realization.md#real-01)) and gives its two ends the two exchange items. It has no name, as the Capella realization has none, and it is written in the realizing exchange item, the owner of every Arcadia allocation ([REAL](15-Realization.md#decisions)). An exchange item that realizes two exchange items has two allocation definitions. As `Realization` is an Arcadia element, the realization keeps its status and its property values. This works because an exchange item specializes `ArcadiaElement`; it is not the case of the other data definitions ([DATA-28](24-DataModel.md#data-28)). Not retained: a named allocation definition for each pair of exchange items (a name that Capella does not have, and nothing links it to `Realization`).
 
 ## Tooling requirements
 
@@ -123,9 +137,10 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 
 ## SysML v2 limitations
 
+- No official SysML v2 example shows an allocation between two definitions ([EI-05](#ei-05)). The pilot implementation accepts an allocation definition that specializes `Realization` and whose ends are exchange items, written in an item definition. It refuses a redefinition of the ends with `:>>` ("Redefining feature must be an end feature"). This writing is validated by the pilot implementation only.
 - No official SysML v2 example shows a flow whose payload has directed features ([EI-07](#ei-07)): this writing is validated by the pilot implementation only.
 - The Operation exchange mechanism has no equivalent setting on a SysML v2 flow. No official SysML v2 example uses the `isMove` setting, which `SharedDataMechanism` carries.
 
 ## Open points
 
-[OP-DATA](../ArcadiaLibraryMapping.md#op-data), [OP-DATA-USAGE](../ArcadiaLibraryMapping.md#op-data-usage), [OP-MECHANISM](../ArcadiaLibraryMapping.md#op-mechanism), [OP-EI-PLACEMENT](../ArcadiaLibraryMapping.md#op-ei-placement) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-DATA-USAGE](../ArcadiaLibraryMapping.md#op-data-usage), [OP-MECHANISM](../ArcadiaLibraryMapping.md#op-mechanism), [OP-EI-PLACEMENT](../ArcadiaLibraryMapping.md#op-ei-placement) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
