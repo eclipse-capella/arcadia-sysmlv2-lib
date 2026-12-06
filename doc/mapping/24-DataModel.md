@@ -38,8 +38,8 @@ The data model is defined in the `Data` package of an engineering perspective ([
 | <a id="data-24"></a>DATA-24 | Final | `modellingcore::FinalizableElement.final` on a class, a type or a property | Not translated – rarely used | none. Two cases are covered by SysML v2 itself: an enumeration cannot be specialized, and a value bound with `=` cannot be redefined, unlike a value given with `default` | The element cannot be specialized or redefined | P4: found in neither Capella sample model |
 | <a id="data-25"></a>DATA-25 | Discrete type | `datatype::DataType.discrete` | Typing | the standard type that the type specializes: `Integer` and `Natural` are discrete, `Real` is not | Whether the values of a type are discrete | P1 |
 | <a id="data-26"></a>DATA-26 | Key of a class | `information::Class.keyParts` (`information::KeyPart`), `information::Property.isPartOfKey` | Not translated – rarely used | none | The properties that identify an instance of the class | P4: a database concept. Found in the Capella sample model of an in-flight entertainment system, not in the other one: this is a presumption of rare use, and its real use is to be confirmed ([OP-DATA-USAGE](../ArcadiaLibraryMapping.md#op-data-usage)) |
-| <a id="data-27"></a>DATA-27 | Physical quantities and units | `datatype::PhysicalQuantity`, `information::Unit` | Deferred – [OP-DATA](../ArcadiaLibraryMapping.md#op-data) | none | A numeric type with a unit | Not decided yet |
-| <a id="data-28"></a>DATA-28 | Realization of a class or of a type | `information::InformationRealization` (`Class.realizedClasses`, `DataType.realizedDataTypes`) | Deferred – [OP-DATA](../ArcadiaLibraryMapping.md#op-data) | none | A class or a type realizes one of the previous engineering perspective | Not decided yet: to be treated with the realization of exchange items ([EI-05](16-ExchangeItem.md#ei-05)) |
+| <a id="data-27"></a>DATA-27 | Physical quantities and units | `datatype::PhysicalQuantity` (`unit`), `information::Unit`, `datavalue::NumericValue.unit` | Native | a quantity is an attribute definition that specializes a quantity of the standard library: `attribute def Pressure :> ISQ::PressureValue;`, or `ScalarQuantityValue` when no standard quantity fits. The unit is written on the value: `attribute pressure : Pressure default 1013 [hecto*Pa];`, and in the bounds: `assert constraint { that >= 0 [h] and that <= 23 [h] }`. A unit that is not in the standard libraries is declared in the `Data` package: `attribute <fps> 'frame per second' : MeasurementUnit;` | A numeric type that has a unit, and the units | P1, P2: the quantities and units of the standard library are known by the tools that compute and convert. The unit that a physical quantity fixes in Capella is not kept apart: it is read on the values and on the bounds. A numeric type that is not a physical quantity, but whose bounds have a unit, is translated the same way (see Decisions) |
+| <a id="data-28"></a>DATA-28 | Realization of a class or of a type | `information::InformationRealization` (`Class.realizedClasses`, `DataType.realizedDataTypes`) | Not translated – rarely used | none | A class or a type realizes one of the previous engineering perspective | P3, P4: a judgment of the authors, to be confirmed ([OP-DATA-REALIZATION](../ArcadiaLibraryMapping.md#op-data-realization)); the IFE sample has 20 such realizations (12 classes, 8 types) and Level Crossing none. The Capella documentation recommends to reference the data of a level above instead of transitioning them to the next level. These definitions do not specialize `ArcadiaElement`, so `Realization` cannot type their allocation, and a plain allocation definition would carry no status and no property value. The realization of an exchange item is translated ([EI-05](16-ExchangeItem.md#ei-05)) |
 | <a id="data-29"></a>DATA-29 | Other settings of properties and operations | `capellacore::Feature.isStatic`, `information::Parameter.passingMode`, `information::Service.synchronismKind`, `information::Service.thrownExceptions`, direction EXCEPTION of a parameter | Not translated – rarely used | none | A static property or operation; how a parameter is passed (by value, by reference); whether an operation is synchronous; the exceptions that an operation can raise | P4: found in neither Capella sample model, which have no operation of a class, and the Capella documentation recommends not to use them. SysML v2 has no `static` keyword (checked with the pilot implementation); no equivalent of the other settings was found in the standard library or in the official examples |
 
 ## Example
@@ -55,6 +55,12 @@ From [`examples/concepts/data-model.sysml`](../../examples/concepts/data-model.s
 			// DATA-22: a pattern
 			rep pattern language "regex" /* [A-Z]{2}[0-9]{1,4} */
 		}
+		// DATA-27: quantities and units of the standard libraries
+		attribute def Pressure :> PressureValue;
+		attribute def Hour :> DurationValue { assert constraint { that >= 0 [h] and that <= 23 [h] } }
+		// DATA-27: a unit of the model that is not in the standard libraries
+		attribute <fps> 'frame per second' : MeasurementUnit;
+		attribute def FrameRate :> ScalarQuantityValue;
 		// DATA-15: an enumeration, and an enumeration whose literals have a value
 		enum def FlightPhase { enum taxi; enum climb; enum cruise; enum descent; }
 		enum def Priority :> Natural { enum low = 0; enum normal = 1; enum high = 2; }
@@ -128,6 +134,9 @@ From [`examples/concepts/data-model.sysml`](../../examples/concepts/data-model.s
 			attribute position : Position;
 			attribute phase : FlightPhase;
 			attribute flight : FlightCode;
+			// DATA-27: values with their unit
+			attribute cabinPressure : Pressure default 1013 [hecto*Pa];
+			attribute frameRate : FrameRate default 25 [fps];
 		}
 		item def 'Play Request' :> ExchangeItem {
 			ref item movie : Movie;
@@ -145,13 +154,17 @@ From [`examples/concepts/data-model.sysml`](../../examples/concepts/data-model.s
 - **A collection is a multiplicity** ([DATA-17](#data-17)). A named collection type is only kept by a migration, when it is a collection of values that types several properties; a collection of classes is written as the multiplicity of each property, because a list of items cannot be an attribute definition.
 - Not translated, with their real use to be confirmed ([OP-DATA-USAGE](../ArcadiaLibraryMapping.md#op-data-usage)): unions and variants ([DATA-18](#data-18)), keys ([DATA-26](#data-26)), and the referenced properties of an exchange item element ([EI-09](16-ExchangeItem.md#ei-09)).
 - Not translated, little used: final ([DATA-24](#data-24)) and the other settings of properties and operations ([DATA-29](#data-29)). The migration reports nothing for them. The Capella documentation recommends not to use operations in classes.
-- Physical quantities and units ([DATA-27](#data-27)) and the realization of data elements ([DATA-28](#data-28)) are not decided yet ([OP-DATA](../ArcadiaLibraryMapping.md#op-data)).
+- **Quantities and units follow the SysML v2 standard libraries** ([DATA-27](#data-27)). A new model uses the quantities of `ISQ` and the units of `SI` and `USCustomaryUnits`, and writes the unit on the value and in the bounds. Capella has no standard here: a unit is a name typed by the modeller ("Km/h", "HPa", "Hr", "Mn"), without dimension, and a physical quantity is tied to one unit. A numeric type with bounds in a unit is a quantity even when it is not a physical quantity in Capella.
+- **A migration converts a unit only when its name is exactly the symbol or the name of a unit of the standard libraries, with the same case.** It does not guess: a change of case can change the unit (`mN` and `MN`, `mPa` and `MPa`). Any other unit is kept as it is, declared as a `MeasurementUnit` in the `Data` package, and the type that uses it is a `ScalarQuantityValue`. The unit of a physical quantity that has no value and no bound is written in the `doc` of the quantity. The conversion of the units that are kept to standard units (for example "Hr" to `h`) is left to the modeller, or to a tool that suggests it.
+- **The migration report lists each unit that has no match** (name, types and values that use it), so that the modeller can review them.
+- **The realization of classes and types is not translated** ([DATA-28](#data-28)): a class, a primitive class, a type or an enumeration is a plain item, attribute or enumeration definition, and the realization of an exchange item is translated ([EI-05](16-ExchangeItem.md#ei-05)). The migration report lists each realization that it does not keep (realizing and realized elements), so that nothing is lost silently ([OP-DATA-REALIZATION](../ArcadiaLibraryMapping.md#op-data-realization)).
 
 ## Tooling requirements
 
 - Tooling shows classes, types and their relations in data diagrams. A composition and a reference are drawn between the two definitions from the feature alone; an association kept by a migration ([DATA-06](#data-06)) gives its name to the link.
 - [DATA-16](#data-16): tooling offers the types of the standard library where a type is chosen.
 - [DATA-13](#data-13), [DATA-20](#data-20): bounds are written as constraints; tooling can offer a simpler way to enter them.
+- [DATA-27](#data-27): tooling offers the quantities and the units of the standard libraries where a type or a value is entered. A unit of another quantity is not detected by the SysML v2 pilot implementation (`5 [m]` is accepted for a pressure): tooling can check the dimension.
 
 ## SysML v2 limitations
 
@@ -160,4 +173,4 @@ From [`examples/concepts/data-model.sysml`](../../examples/concepts/data-model.s
 
 ## Open points
 
-[OP-DATA](../ArcadiaLibraryMapping.md#op-data), [OP-DATA-USAGE](../ArcadiaLibraryMapping.md#op-data-usage) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-DATA-REALIZATION](../ArcadiaLibraryMapping.md#op-data-realization), [OP-DATA-USAGE](../ArcadiaLibraryMapping.md#op-data-usage), [OP-DATA-UNITS](../ArcadiaLibraryMapping.md#op-data-units) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).

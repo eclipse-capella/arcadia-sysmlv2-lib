@@ -13,6 +13,10 @@
 package DataModelConceptExample {
 	private import Arcadia::*;
 	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
 
 	package Data {
 		// DATA-13: a numeric type and a string type, with their bounds
@@ -24,6 +28,12 @@ package DataModelConceptExample {
 			// DATA-22: a pattern
 			rep pattern language "regex" /* [A-Z]{2}[0-9]{1,4} */
 		}
+		// DATA-27: quantities and units of the standard libraries
+		attribute def Pressure :> PressureValue;
+		attribute def Hour :> DurationValue { assert constraint { that >= 0 [h] and that <= 23 [h] } }
+		// DATA-27: a unit of the model that is not in the standard libraries
+		attribute <fps> 'frame per second' : MeasurementUnit;
+		attribute def FrameRate :> ScalarQuantityValue;
 		// DATA-15: an enumeration, and an enumeration whose literals have a value
 		enum def FlightPhase { enum taxi; enum climb; enum cruise; enum descent; }
 		enum def Priority :> Natural { enum low = 0; enum normal = 1; enum high = 2; }
@@ -100,6 +110,9 @@ package DataModelConceptExample {
 			attribute position : Position;
 			attribute phase : FlightPhase;
 			attribute flight : FlightCode;
+			// DATA-27: values with their unit
+			attribute cabinPressure : Pressure default 1013 [hecto*Pa];
+			attribute frameRate : FrameRate default 25 [fps];
 		}
 		item def 'Play Request' :> ExchangeItem {
 			ref item movie : Movie;
