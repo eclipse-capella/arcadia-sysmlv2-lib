@@ -38,6 +38,20 @@ package ExchangeItemConceptExample {
 			out item answer : Position;
 			inout item context : Position;
 		}
+
+		// EI-05: an exchange item realizes the exchange items of the previous engineering perspective:
+		// an allocation definition without name, written in the realizing exchange item
+		item def 'Optical Sample' :> ExchangeItem {
+			allocation def :> Realization {
+				end realized : 'Raw Optical Data';
+				end realizing : 'Optical Sample';
+			}
+			// an exchange item can realize several exchange items
+			allocation def :> Realization {
+				end realized : 'Status Report';
+				end realizing : 'Optical Sample';
+			}
+		}
 	}
 
 	package Functions {
