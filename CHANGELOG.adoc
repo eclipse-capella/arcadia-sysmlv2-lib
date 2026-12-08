@@ -33,3 +33,4 @@
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/79[#79] Mapping of the Capella transition traces (not translated) and of the element identifiers (kept in `aliasIds` by a migration; `sid` not translated); the open point OP-ID is closed
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/89[#89] Align license headers and CONTRIBUTING with who wrote the files
 - [releng] Update version to 0.3.0 according to semantic versioning
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/73[#73] The nature of an actor of the Physical Architecture is set from the component that contains it when the actor is created: an actor created in a Behavior Component is a `BehaviorComponent` (NODE-01, NODE-02). A Physical Component of nature UNSET other than the root component is migrated as a `BehaviorComponent` (or a `NodeComponent` for an actor or a component that contains Node components)
