@@ -13,12 +13,12 @@
 package FunctionConceptExample {
 	private import Arcadia::*;
 
-	package Data {
+	package Interfaces {
 		item def 'Raw Optical Data' :> ExchangeItem;
 	}
 
 	package Functions {
-		private import Data::*;
+		private import Interfaces::*;
 		// FUNC-01: a function
 		action 'Root Function' : Function {
 			// FUNC-02: sub-functions are nested action usages typed by Function

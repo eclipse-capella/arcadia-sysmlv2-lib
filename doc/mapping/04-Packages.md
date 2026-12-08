@@ -13,7 +13,7 @@ None. A Capella package is a plain SysML v2 package, wherever it sits in Capella
 | <a id="pkg-01"></a>PKG-01 | Function packages (Operational Activity Pkg, System Function Pkg, Logical Function Pkg, Physical Function Pkg) | `oa::OperationalActivityPkg`, `ctx::SystemFunctionPkg`, `la::LogicalFunctionPkg`, `pa::PhysicalFunctionPkg` (all `fa::FunctionPkg`); owned by a package or by a function (`ownedOperationalActivityPkgs`, `ownedSystemFunctionPkgs`, `ownedLogicalFunctionPkgs`, `ownedPhysicalFunctionPkgs`) | Native | `package`, nested in a package or in the body of an action | Organizes functions | P1: a Capella package is a pure organizational element, like a SysML v2 package |
 | <a id="pkg-02"></a>PKG-02 | Capability and mission packages (Operational Capability Pkg, Capability Pkg, Capability Realization Pkg, Mission Pkg) | `oa::OperationalCapabilityPkg`, `ctx::CapabilityPkg`, `la::CapabilityRealizationPkg`, `ctx::MissionPkg` | Native | `package` | Organizes capabilities and missions | P1 |
 | <a id="pkg-03"></a>PKG-03 | Interface Pkg | `cs::InterfacePkg` | Native | `package` | Organizes interfaces and exchange items | P1 |
-| <a id="pkg-04"></a>PKG-04 | Data Pkg | `information::DataPkg` | Native | `package` | Organizes classes, data types, collections, units, signals and messages | P1 |
+| <a id="pkg-04"></a>PKG-04 | Data Pkg | `information::DataPkg` | Native | `package` | Organizes classes, data types, collections, units, signals, messages and exchange items | P1 |
 | <a id="pkg-05"></a>PKG-05 | Component packages (Entity Pkg, System Component Pkg, Logical Component Pkg, Physical Component Pkg) | `oa::EntityPkg`, `ctx::SystemComponentPkg`, `la::LogicalComponentPkg`, `pa::PhysicalComponentPkg` (all `cs::ComponentPkg`); owned by a package or by a component (`ownedSystemComponentPkgs`, `ownedLogicalComponentPkgs`, `ownedPhysicalComponentPkgs`) | Native | `package`, nested in a package or in the body of a part | Organizes components and actors | P1 |
 | <a id="pkg-06"></a>PKG-06 | Description, status and other fields of a package | features inherited from `capellacore::CapellaElement` (see the ELEM section) | Native | `doc description /* ... */` and `@StatusInfo` on the package, when needed | Same as for any element | P1: the same writing as for any other element. Rarely used on packages |
 | <a id="pkg-07"></a>PKG-07 | Role Pkg | `oa::RolePkg` | Not translated – replaced by definition/usage | none | Organizes roles | Roles are not translated (see [COMP-10](05-Component.md#comp-10)) |
@@ -41,10 +41,17 @@ From [`examples/concepts/packages.sysml`](../../examples/concepts/packages.sysml
 		}
 	}
 
-	package Data {
-		// PKG-04: a data package
-		package 'Status Data' {
+	package Interfaces {
+		// PKG-03: an interface package, the recommended place of the exchange items of a new model
+		package 'Status Interfaces' {
 			item def 'Battery Level' :> ExchangeItem;
+		}
+	}
+
+	package Data {
+		// PKG-04: a data package, which can also contain exchange items
+		package 'Status Data' {
+			item def 'Battery Alert' :> ExchangeItem;
 		}
 	}
 
