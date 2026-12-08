@@ -29,7 +29,9 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 ```
 			interface cable : ComponentExchange
 				connect 'Optical Sensor Unit'.'Cable Connector' to 'Mouse Controller'.'Cable Connector' {
-				ref item :>> allocatedExchangeItems = (rawOpticalDataX, rawOpticalDataY);
+				// CE-04: exchange items conveyed by the component exchange: one flow for each exchange item
+				flow of 'Raw Optical Data X' from cp1.rawOpticalDataX to cp2.rawOpticalDataX;
+				flow of 'Raw Optical Data Y' from cp1.rawOpticalDataY to cp2.rawOpticalDataY;
 				// EA-01: the functional exchange allocated to the component exchange
 				allocation : ExchangeAllocation allocate 'Root Function'.'Optical Data' to self;
 			}
@@ -49,6 +51,7 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 ## SysML v2 limitations
 
 - Not verified: whether a derived list can be expressed natively in SysML v2. It is computed by tooling here.
+- A functional exchange that declares its exchange item with `of` ([FE-02](11-FunctionalExchange.md#fe-02)) gives the pilot implementation the warning "Duplicate of inherited member name 'payload'" when it is allocated (EA-01). The `payload` declared by `of` redefines `Transfers::Transfer::payload`, not the `payload` of the flow definition, so the end `functionalExchange` of the allocation, typed by `FunctionalExchange` and referencing the exchange, inherits two features with that name. This comes from the language, not from the library (the same warning is reported with a plain flow definition; see the OMG issues SYSML2_-363, SYSML21-237 and KERML11-197). The warning is accepted in `ci/known-warnings.txt`. It is not reported for an exchange written with several exchange items (FE-06) or without exchange item.
 
 ## Open points
 

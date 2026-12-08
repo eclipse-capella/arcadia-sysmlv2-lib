@@ -13,7 +13,7 @@
  */
 
 library package Arcadia {
-    private doc /* Version 0.2.0 */
+    private doc /* Version 0.3.0 */
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
 	private import KerML::FeatureDirectionKind;
@@ -78,10 +78,11 @@ library package Arcadia {
     interface def ComponentExchange :> ArcadiaElement {
     	private doc /* A generic Component Exchange, used across all Arcadia engineering perspectives.
     	 * Functional Exchanges are allocated to a Component Exchange with ExchangeAllocation usages
-    	 * (see ExchangeAllocation); the list of allocated Functional Exchanges is derived by tooling. */
+    	 * (see ExchangeAllocation); the list of allocated Functional Exchanges is derived by tooling.
+    	 * The Exchange Items conveyed by a Component Exchange are given by the flows it owns, one for each Exchange Item,
+    	 * between the directed features of its two ports: 'flow of <exchange item> from cp1.<feature> to cp2.<feature>;'. */
         end cp1 : ComponentPort;
         end cp2 : ComponentPort;
-        ref item allocatedExchangeItems: ExchangeItem[*];
     }
 
 	action def Function :> ArcadiaElement {
@@ -121,7 +122,9 @@ library package Arcadia {
     }
 
 	item def ExchangeItem :> ArcadiaElement{
-		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives. */
+		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives.
+		 * An Exchange Item of a model is an item definition that specializes ExchangeItem:
+		 * 'item def <name> :> ExchangeItem;'. */
 	}
 
 	occurrence def Capability :> ArcadiaElement {
