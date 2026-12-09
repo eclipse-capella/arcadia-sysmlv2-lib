@@ -10,11 +10,14 @@
 
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/92[#92] Exchange items are item definitions that specialize `ExchangeItem` (`item def <name> :> ExchangeItem;`), no longer item usages (`item <name> : ExchangeItem;`). Function ports, functional exchanges, component ports and component exchanges are typed by them instead of listing them by value (`= (item1, item2)`): see the FPORT, FE, CP, CE and EI sections of the mapping. A functional exchange carries one exchange item; several exchange items on a functional exchange are kept for migrated models only. An allocated functional exchange written with `of` gives the SysML v2 pilot implementation the warning "Duplicate of inherited member name 'payload'" on the allocation: it comes from the language, not from the library, and is accepted in `ci/known-warnings.txt` (see the SysML v2 limitations of the Exchange Allocation section)
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/92[#92] The `allocatedExchangeItems` reference of `ComponentExchange` is removed: the exchange items conveyed by a component exchange are given by the flows it owns (`flow of <exchange item> from cp1.<feature> to cp2.<feature>;`)
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/63[#63] The `portDirection` attribute of `ComponentPort` is removed: the direction of a component port is given by its directed features. A port delegation is expressed by binding connectors, and the kind of a component exchange is not translated (https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/34[#34]) The library version goes from 0.3.0 to 0.4.0.
 
 === Bug fixes
 
 === New Features
 
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/65[#65] Physical ports, physical links and physical paths: new `PhysicalPort`, `PhysicalLink`, `PhysicalPath` and `ComponentExchangeAllocation` definitions; the open point OP-PORT-REAL now covers the realization of function ports too (REAL-07)
+- https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/63[#63] Interfaces: new `Interface` definition, and `providedInterfaces` and `requiredInterfaces` on `ComponentPort`
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/39[#39] ExchangeItem isAbstract mapping
 - https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35[#35] Capabilities: new `includedCapabilities` reference on `Capability`; a `Mission` can contain sub-missions
 

@@ -26,6 +26,7 @@
 | <a id="real-04"></a>REAL-04 | Realized and realizing elements of an element | derived references of each class (`realizedXxx`, `realizingXxx`) | Derived | computed from the `Realization` allocations | Navigation in both directions | The link is stored once, as in Capella |
 | <a id="real-05"></a>REAL-05 | Transition trace | `capellacommon::TransfoLink` | Not translated – out of library scope | none | Technical trace set by the Capella transition tools on a created element that has no realization class of its own (allocation, involvement, part, region, property, content of a scenario…), and read when a transition is run again | Not a link of the method: a trace of a tool. P3 |
 | <a id="real-06"></a>REAL-06 | Identifier of the transition | `capellacore::KeyValue` with the key `TransfoUID`, owned by a transition trace | Not translated – legacy | none | Identifier of the transformation that created the trace | No longer written nor read by the current versions of Capella |
+| <a id="real-07"></a>REAL-07 | Realization of a function port | `information::PortRealization`, owned by the function port | Deferred – [OP-PORT-REAL](../ArcadiaLibraryMapping.md#op-port-real) | none | A function port realizes a function port of the previous engineering perspective. A transition creates the link, and it can be edited | A function port is a parameter of the action. A `Realization` owned by the parameter and ending on `self` designates the exchanged item, not the parameter. A `Realization` owned by the function and ending on the parameter is accepted by the pilot implementation, but no official example uses it. Whether the method keeps the port realization links is asked to the owner of the method |
 
 ## Example
 
@@ -61,6 +62,7 @@ From [`examples/concepts/realization.sysml`](../../examples/concepts/realization
 - **Realization between architectures.** Capella also creates realization links between the architectures themselves (`ctx::OperationalAnalysisRealization`, `la::SystemAnalysisRealization`, `pa::LogicalArchitectureRealization`, `epbs::PhysicalArchitectureRealization`). They are not translated: a `Realization` links Arcadia elements, not packages, and the order of the engineering perspectives already gives this information.
 - **Transition traces.** A Capella transition sets a realization on the elements that have a realization class, and a generic trace (`TransfoLink`) on all the other elements it creates, to find them again when the transition is run again. These traces are not translated ([REAL-05](#real-05)): Arcadia relates the elements of two perspectives by realization links, and a transition trace is a technical element, hidden from the user by default in Capella. It is not a `Realization` either: it would relate elements that are not Arcadia elements and would appear in the realized and realizing elements. Most of these traces can be computed from the `Realization` of the elements they relate (an allocation of a function to a component, from the realizations of the function and of the component), and the others stay available in the Capella model through the identifiers kept by a migration (see [ELEM-10](01-ArcadiaElement.md#elem-10)). A migration reports them as out of its scope, with the key values they own.
 - The allocation of function ports to component ports is not a `Realization`: it stays a reference (see [CP-04](13-ComponentPort.md#cp-04)).
+- **Ports.** A component port and a physical port are port usages, which cannot own an allocation. A function port is a parameter, and `self` in a parameter designates the exchanged item. The realization of the three kinds of ports is not covered yet (see [REAL-07](#real-07) and [OP-PORT-REAL](../ArcadiaLibraryMapping.md#op-port-real)).
 - Nested allocations (the allocation of a parent function containing the allocations of its children) are accepted by the pilot implementation but are not used: their semantics has not been verified.
 
 ## Tooling requirements
@@ -76,4 +78,4 @@ From [`examples/concepts/realization.sysml`](../../examples/concepts/realization
 
 ## Open points
 
-None.
+[OP-PORT-REAL](../ArcadiaLibraryMapping.md#op-port-real) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
