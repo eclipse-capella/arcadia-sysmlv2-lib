@@ -30,6 +30,7 @@
   19. [Mission](mapping/19-Mission.md) (`MIS`) – example: [capability.sysml](../examples/concepts/capability.sysml)
   20. [Property values](mapping/20-PropertyValues.md) (`PV`) – example: [property-values.sysml](../examples/concepts/property-values.sysml)
   21. [Views](mapping/21-Views.md) (`VIEW`) – example: [views.sysml](../examples/concepts/views.sysml)
+  22. [Interface](mapping/22-Interface.md) (`IF`) – example: [interface.sysml](../examples/concepts/interface.sysml)
 
 ## Introduction
 
@@ -39,7 +40,7 @@ The Arcadia SysML v2 library provides an implementation of the Arcadia method in
 
 The definitions of the Arcadia concepts are those of the [Arcadia reference documents](https://mbse-capella.org/arcadia-reference.html) published on mbse-capella.org. When Capella differs from the method, the section of the concept says so.
 
-This document is aligned with Arcadia SysML v2 library version 0.3.0.
+This document is aligned with Arcadia SysML v2 library version 0.4.0.
 
 ## Purpose and audience
 
@@ -121,7 +122,7 @@ All the points that are not decided or not covered yet are listed here, and only
 | <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards of transitions, scenarios, pre and post conditions of capabilities) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
 | <a id="op-pv-shared"></a>[OP-PV-SHARED](mapping/04-Packages.md#open-points) | Shared property values: values defined in a Property Value Pkg and applied to elements by reference | [Packages](mapping/04-Packages.md#open-points), [Property values](mapping/20-PropertyValues.md#open-points) | SLA | — |
 | <a id="op-rec"></a>[OP-REC](mapping/05-Component.md#open-points) | Reuse of elements (REC/RPL, definitions and usages), abstract and generalized components, generalization between capabilities | [Component](mapping/05-Component.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
-| <a id="op-phys"></a>[OP-PHYS](mapping/06-NodeAndBehaviorComponents.md#open-points) | Physical Links and Physical Ports of Node Components, Physical Paths | [Node and Behavior Components](mapping/06-NodeAndBehaviorComponents.md#open-points) | SLA | — |
+| <a id="op-phys"></a>[OP-PHYS](mapping/06-NodeAndBehaviorComponents.md#open-points) | Physical Links and Physical Ports of Node Components, Physical Paths; interfaces on physical ports (hardware interfaces), not covered yet | [Node and Behavior Components](mapping/06-NodeAndBehaviorComponents.md#open-points), [Interface](mapping/22-Interface.md#open-points) | SLA | — |
 | <a id="op-scenarios"></a>[OP-SCENARIOS](mapping/08-Function.md#open-points) | Scenarios, and their relationship with Functional Chains (keep separate, merge or unify?) | [Function](mapping/08-Function.md#open-points) | SLA | — |
 | <a id="op-routing"></a>[OP-ROUTING](mapping/08-Function.md#open-points) | Routing functions (Duplicate, Split, Gather, Route, Select) translated to control nodes: the syntax is accepted by the pilot implementation, but (1) the ends of a `FunctionalExchange` are typed `Function` and a control node is not a `Function`, and (2) there is no obvious place for the condition of a Route or Select function when the node only routes data flows. Alternative: keep them as ordinary functions | [Function](mapping/08-Function.md#open-points) | SLA | — |
 | <a id="op-items"></a>[OP-ITEMS](mapping/09-FunctionPort.md#open-points) | One exchange item for each functional exchange is the rule for new models; several exchange items are kept for migrated models only ([FE-06](mapping/11-FunctionalExchange.md#fe-06)). To be confirmed: can this writing be removed, a migration then splitting such an exchange into one exchange for each exchange item? And should a function port also carry a single exchange item ([FPORT-04](mapping/09-FunctionPort.md#fport-04))? See [ME-ITEMS](#me-items) | [Function Port](mapping/09-FunctionPort.md#open-points), [Functional Exchange](mapping/11-FunctionalExchange.md#open-points) | SLA, with TGS | — |
@@ -132,10 +133,6 @@ All the points that are not decided or not covered yet are listed here, and only
 | <a id="op-fc-kind"></a>[OP-FC-KIND](mapping/10-FunctionalChain.md#open-points) | Kind field of Functional Chains (SIMPLE, COMPOSITE, FRAGMENT): probably rarely used, to be confirmed | [Functional Chain](mapping/10-FunctionalChain.md#open-points) | SLA | — |
 | <a id="op-fc-components"></a>[OP-FC-COMPONENTS](mapping/10-FunctionalChain.md#open-points) | Derived relationship giving the components involved in a Functional Chain | [Functional Chain](mapping/10-FunctionalChain.md#open-points) | SLA | — |
 | <a id="op-categories"></a>[OP-CATEGORIES](mapping/11-FunctionalExchange.md#open-points) | Exchange categories (functional and component exchanges) | [Functional Exchange](mapping/11-FunctionalExchange.md#open-points), [Component Exchange](mapping/12-ComponentExchange.md#open-points) | SLA | [#33](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/33) |
-| <a id="op-ce-kind"></a>[OP-CE-KIND](mapping/12-ComponentExchange.md#open-points) | Kind of a Component Exchange (ASSEMBLY, DELEGATION, FLOW) and delegation | [Component Exchange](mapping/12-ComponentExchange.md#open-points) | SLA | [#34](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/34) |
-| <a id="op-port-dir"></a>[OP-PORT-DIR](mapping/13-ComponentPort.md#open-points) | Direction of a Component Port: stored, computed or used as a check? | [Component Port](mapping/13-ComponentPort.md#open-points) | SLA | — |
-| <a id="op-port-alloc-type"></a>[OP-PORT-ALLOC-TYPE](mapping/13-ComponentPort.md#open-points) | `allocatedFunctionPorts` of `ComponentPort` is typed by `ExchangeItem`: its name says function ports, its type says exchange items. Rename it, retype it, or keep it? | [Component Port](mapping/13-ComponentPort.md#open-points) | SLA | — |
-| <a id="op-interfaces"></a>[OP-INTERFACES](mapping/13-ComponentPort.md#open-points) | Interfaces, provided and required interfaces, and their impact on Component Ports | [Component Port](mapping/13-ComponentPort.md#open-points) | SLA | — |
 | <a id="op-data"></a>[OP-DATA](mapping/16-ExchangeItem.md#open-points) | Data modeling, the fields of Exchange Items (exchange mechanism, exchange item elements), the realization of Exchange Items and of the other data elements, and the "Predefined Types" package created by default in Data | [Exchange Item](mapping/16-ExchangeItem.md#open-points) | SLA | — |
 | <a id="op-cap"></a>[OP-CAP](mapping/18-Capability.md#open-points) | Capabilities: pre and post conditions, inheritance, extends and includes | [Capability](mapping/18-Capability.md#open-points) | SLA | [#35](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35) |
 | <a id="op-mission"></a>[OP-MISSION](mapping/19-Mission.md#open-points) | Missions: only in System Analysis? | [Mission](mapping/19-Mission.md#open-points) | SLA | — |
