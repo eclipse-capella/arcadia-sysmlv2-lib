@@ -75,6 +75,7 @@ occurrence def <SE> OpticalMouseModel {
 		Serves as a bridge between system needs and physical design. */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 
 			action 'Root Function' : Function {
 				allocation : Realization allocate SA::Functions::'Root Function' to self;
@@ -193,20 +194,21 @@ occurrence def <SE> OpticalMouseModel {
 		// A Capella Interface Package
 		package Interfaces {
 			package 'User Interfaces';
-		}
-		package Data {
    	    	// A Capella Exchange Item: an item definition that specializes ExchangeItem
    	    	item def 'Raw Optical Data X' :> ExchangeItem;
    	    	item def 'Raw Optical Data Y' :> ExchangeItem;
-			// A Capella Data Package
+   	    	item def 'Motion Vector' :> ExchangeItem;
+		}
+		package Data {
+			// A Capella Data Package, here with an exchange item
 			package 'Status Data' {
 				item def 'Battery Level' :> ExchangeItem;
 			}
-   	    	item def 'Motion Vector' :> ExchangeItem;
 		}
 		package Structure {
 			private import Functions::*;
 			private import Data::*;
+			private import Interfaces::*;
 			// A Capella Component Package (here for actors)
 			package 'External Actors' {
 				part technician : Component {
