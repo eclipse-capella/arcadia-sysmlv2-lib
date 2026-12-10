@@ -49,6 +49,11 @@ package ExchangesConceptExample {
 				ref item :> payload : 'Raw Optical Data Y' [0..*];
 			}
 		}
+		// FE-05: an exchange category is a named annotation that lists the functional exchanges it groups
+		metadata 'Optical Data Flows' : ExchangeCategory about 'Root Function'::'Optical Data' {
+			// ELEM-03: the description of the category
+			doc description /* The exchanges that carry optical data. */
+		}
 	}
 
 	package Structure {
@@ -90,5 +95,7 @@ package ExchangesConceptExample {
 				allocation : ExchangeAllocation allocate 'Root Function'.'Motion Data' to self;
 			}
 		}
+		// CE-07: the same definition groups component exchanges
+		metadata 'Cables' : ExchangeCategory about system::cable;
 	}
 }

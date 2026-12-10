@@ -14,7 +14,7 @@
 
 | ID | Capella concept | Capella metamodel | Treatment | In SysML v2 | Meaning | Rationale |
 | --- | --- | --- | --- | --- | --- | --- |
-| <a id="elem-01"></a>ELEM-01 | Common ancestor of all model elements | `capellacore::CapellaElement` and its inheritance hierarchy | Library | `abstract occurrence def ArcadiaElement`, specialized by every definition of the library | What all Arcadia elements have in common | P3: one top-level definition shared by all the concepts of the library |
+| <a id="elem-01"></a>ELEM-01 | Common ancestor of all model elements | `capellacore::CapellaElement` and its inheritance hierarchy | Library | `abstract occurrence def ArcadiaElement`, specialized by every definition of the library, except the metadata definitions, the enumeration and the view definitions | What all Arcadia elements have in common | P3: one top-level definition shared by all the concepts of the library |
 | <a id="elem-02"></a>ELEM-02 | Name | `modellingcore::AbstractNamedElement.name` | Native | declared name of the element | Name of the element | P1 |
 | <a id="elem-03"></a>ELEM-03 | Description | `capellacore::CapellaElement.description` | Native | `doc description /* ... */` | Rich text description of the element (HTML in Capella) | P1: a documentation named `description`, so that it is told apart from other `doc` of the element |
 | <a id="elem-04"></a>ELEM-04 | Summary | `capellacore::CapellaElement.summary` | Not translated – rarely used | none | Short description of the element | P4 |
@@ -48,6 +48,7 @@ From [`examples/concepts/arcadia-element.sysml`](../../examples/concepts/arcadia
 ## Decisions
 
 - `ArcadiaElement` is abstract. The other definitions of the library (Component, Function…) are not, so that semantic metadata can be defined on them later. No semantic metadata is defined for now: writing `#component part x` instead of `part x : Component` brings little to the user, and tool support is uncertain.
+- Some definitions of the library do not specialize `ArcadiaElement`: the metadata definitions (`ArcadiaPackage`, `ExchangeCategory`), because a metadata annotation is a part of the model and not an element of the system that the model represents; the enumeration of the engineering perspectives, which is a value; and the view definitions, which are kinds of diagrams.
 - An element can have several `doc`. The one that holds the Capella description is named `description`.
 - Default mapping of the Capella progress status to `StatusKind`: DRAFT = `tbd`, TO BE REVIEWED = `tbr`, TO BE DISCUSSED = `tbc`, REWORK NECESSARY = `open`, UNDER REWORK = `open`, REVIEWED = `done`.
 - The elements realized by an element, and those that realize it, are not properties of the element: they are `Realization` allocations (see the REAL section).
