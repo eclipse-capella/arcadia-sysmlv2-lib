@@ -20,7 +20,6 @@ occurrence def <SE> OpticalMouseModel {
 	private import SI::W;
 	private import ModelingMetadata::*;
 	private import RequirementDerivation::*;
-	private import KerML::FeatureDirectionKind;
 
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {engineeringPerspective = ArcadiaEngineeringPerspective::OperationalAnalysis;}
@@ -180,6 +179,23 @@ occurrence def <SE> OpticalMouseModel {
 					succession first 'Root Function'.'Capture Movement' then 'Root Function'.'Transform Raw Optical Data';
 					succession first 'Root Function'.'Transform Raw Optical Data' then done;
 				}
+
+				// A Scenario owned by the Capability: the Capella scenario of functional exchanges between components (SC-01).
+				// A lifeline is a reference to a component (SC-02); it inherits the functions that the component performs (SC-04).
+				action '[ES] Read movement' : Scenario {
+					ref part 'Optical Sensor Unit' :> system.'Optical Sensor Unit' {
+						perform action :>> 'Root Function'.'Capture Movement';
+					}
+					ref part 'Mouse Controller' :> system.'Mouse Controller' {
+						perform action :>> 'Root Function'.'Transform Raw Optical Data';
+					}
+					// A message that carries a functional exchange is a flow that specializes it (SC-05).
+					flow 'Optical Data' :> 'Root Function'.'Optical Data'
+						from 'Optical Sensor Unit'.'Capture Movement'.FOP1 to 'Mouse Controller'.'Transform Raw Optical Data'.FIP2;
+					// The time axis is one chain of successions (SC-09).
+					succession first 'Optical Sensor Unit'.'Capture Movement' then 'Optical Data';
+					succession first 'Optical Data' then 'Mouse Controller'.'Transform Raw Optical Data';
+				}
 			}
 
 			occurrence 'Provide Interface to User' : Mission  {
@@ -192,7 +208,13 @@ occurrence def <SE> OpticalMouseModel {
 		}
 		// A Capella Interface Package
 		package Interfaces {
+			private import Data::*;
 			package 'User Interfaces';
+			// An Interface: a set of Exchange Items that Component Ports provide or require
+			item 'Optical Data' : Interface {
+				ref item :> exchangeItems : 'Raw Optical Data X' [0..*];
+				ref item :> exchangeItems : 'Raw Optical Data Y' [0..*];
+			}
 		}
 		package Data {
    	    	// A Capella Exchange Item: an item definition that specializes ExchangeItem
@@ -230,8 +252,8 @@ occurrence def <SE> OpticalMouseModel {
 		               	// One directed feature for each Exchange Item that goes through the port
 		               	out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	:>> portDirection = FeatureDirectionKind::'out';
 		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.FOP1);
+		               	ref item :>> providedInterfaces = (Interfaces::'Optical Data');
 	                }
 			 	}
 
@@ -247,8 +269,8 @@ occurrence def <SE> OpticalMouseModel {
 	                port 'Cable Connector' : ComponentPort {
 		               	in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	:>> portDirection = FeatureDirectionKind::'in';
 		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.FIP2);
+		               	ref item :>> requiredInterfaces = (Interfaces::'Optical Data');
 	                }
 			 	}
 
