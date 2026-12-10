@@ -179,6 +179,23 @@ occurrence def <SE> OpticalMouseModel {
 					succession first 'Root Function'.'Capture Movement' then 'Root Function'.'Transform Raw Optical Data';
 					succession first 'Root Function'.'Transform Raw Optical Data' then done;
 				}
+
+				// A Scenario owned by the Capability: the Capella scenario of functional exchanges between components (SC-01).
+				// A lifeline is a reference to a component (SC-02); it inherits the functions that the component performs (SC-04).
+				action '[ES] Read movement' : Scenario {
+					ref part 'Optical Sensor Unit' :> system.'Optical Sensor Unit' {
+						perform action :>> 'Root Function'.'Capture Movement';
+					}
+					ref part 'Mouse Controller' :> system.'Mouse Controller' {
+						perform action :>> 'Root Function'.'Transform Raw Optical Data';
+					}
+					// A message that carries a functional exchange is a flow that specializes it (SC-05).
+					flow 'Optical Data' :> 'Root Function'.'Optical Data'
+						from 'Optical Sensor Unit'.'Capture Movement'.FOP1 to 'Mouse Controller'.'Transform Raw Optical Data'.FIP2;
+					// The time axis is one chain of successions (SC-09).
+					succession first 'Optical Sensor Unit'.'Capture Movement' then 'Optical Data';
+					succession first 'Optical Data' then 'Mouse Controller'.'Transform Raw Optical Data';
+				}
 			}
 
 			occurrence 'Provide Interface to User' : Mission  {

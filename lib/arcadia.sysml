@@ -100,6 +100,13 @@ library package Arcadia {
         perform action referencedFunctionalChains: FunctionalChain[*];
     }
 
+	action def Scenario :> ArcadiaElement {
+		private doc /* A generic Arcadia Scenario, used across all Arcadia engineering perspectives and for all kinds of scenarios
+		 * (functional exchanges or behavioral exchanges between components, interfaces, functions, operational entities,
+		 * operational activities): the time-ordered flow of exchanges between components or between functions,
+		 * in the context of a capability. A scenario is owned by its capability. */
+	}
+
 	flow def FunctionalExchange :> ArcadiaElement{
 	    private doc /* A generic Arcadia Functional Exchange, used across all Arcadia engineering perspectives. */
 		ref item :>> payload : ExchangeItem [*];
