@@ -30,6 +30,7 @@
   19. [Mission](mapping/19-Mission.md) (`MIS`) – example: [capability.sysml](../examples/concepts/capability.sysml)
   20. [Property values](mapping/20-PropertyValues.md) (`PV`) – example: [property-values.sysml](../examples/concepts/property-values.sysml)
   21. [Views](mapping/21-Views.md) (`VIEW`) – example: [views.sysml](../examples/concepts/views.sysml)
+  25. [Modes and States](mapping/25-ModesAndStates.md) (`MS`) – example: [modes-states.sysml](../examples/concepts/modes-states.sysml)
 
 ## Introduction
 
@@ -39,7 +40,7 @@ The Arcadia SysML v2 library provides an implementation of the Arcadia method in
 
 The definitions of the Arcadia concepts are those of the [Arcadia reference documents](https://mbse-capella.org/arcadia-reference.html) published on mbse-capella.org. When Capella differs from the method, the section of the concept says so.
 
-This document is aligned with Arcadia SysML v2 library version 0.3.0.
+This document is aligned with Arcadia SysML v2 library version 0.4.0.
 
 ## Purpose and audience
 
@@ -118,7 +119,7 @@ All the points that are not decided or not covered yet are listed here, and only
 | ID | Subject | Section | Owner | Issue |
 | --- | --- | --- | --- | --- |
 | <a id="op-epbs"></a>[OP-EPBS](mapping/03-DefaultModelStructure.md#open-points) | EPBS perspective: only its place in the default model structure exists | [Default model structure](mapping/03-DefaultModelStructure.md#open-points) | SLA | — |
-| <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards of transitions, scenarios, pre and post conditions of capabilities) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
+| <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards and time or change events of transitions, scenarios, pre and post conditions of capabilities) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points), [Capability](mapping/18-Capability.md#open-points), [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA | — |
 | <a id="op-pv-shared"></a>[OP-PV-SHARED](mapping/04-Packages.md#open-points) | Shared property values: values defined in a Property Value Pkg and applied to elements by reference | [Packages](mapping/04-Packages.md#open-points), [Property values](mapping/20-PropertyValues.md#open-points) | SLA | — |
 | <a id="op-rec"></a>[OP-REC](mapping/05-Component.md#open-points) | Reuse of elements (REC/RPL, definitions and usages), abstract and generalized components, generalization between capabilities | [Component](mapping/05-Component.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
 | <a id="op-phys"></a>[OP-PHYS](mapping/06-NodeAndBehaviorComponents.md#open-points) | Physical Links and Physical Ports of Node Components, Physical Paths | [Node and Behavior Components](mapping/06-NodeAndBehaviorComponents.md#open-points) | SLA | — |
@@ -139,7 +140,8 @@ All the points that are not decided or not covered yet are listed here, and only
 | <a id="op-data"></a>[OP-DATA](mapping/16-ExchangeItem.md#open-points) | Data modeling, the fields of Exchange Items (exchange mechanism, exchange item elements), the realization of Exchange Items and of the other data elements, and the "Predefined Types" package created by default in Data | [Exchange Item](mapping/16-ExchangeItem.md#open-points) | SLA | — |
 | <a id="op-cap"></a>[OP-CAP](mapping/18-Capability.md#open-points) | Capabilities: pre and post conditions, inheritance, extends and includes | [Capability](mapping/18-Capability.md#open-points) | SLA | [#35](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35) |
 | <a id="op-mission"></a>[OP-MISSION](mapping/19-Mission.md#open-points) | Missions: only in System Analysis? | [Mission](mapping/19-Mission.md#open-points) | SLA | — |
-| <a id="op-modes"></a>OP-MODES | Modes and States | (no section yet) | SLA | — |
+| <a id="op-ms-nature"></a>[OP-MS-NATURE](mapping/25-ModesAndStates.md#open-points) | Where the nature (mode or state) is stored: on the machine, as now, or on each state? Arcadia says that a machine holds modes only or states only, not how this is stored | [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA, with TGS | [#82](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82) |
+| <a id="op-ms-item"></a>[OP-MS-ITEM](mapping/25-ModesAndStates.md#open-points) | Trigger functional exchanges without exchange item (most of them in Capella models) and trigger functions: create an item named after the exchange or the function, or leave the trigger to the modeler? Depends on the data modeling ([OP-DATA](mapping/16-ExchangeItem.md#open-points)) | [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA, with TWE | [#82](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82) |
 
 ## Candidates for an evolution of the method
 
