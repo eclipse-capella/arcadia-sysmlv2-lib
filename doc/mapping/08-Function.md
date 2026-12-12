@@ -54,12 +54,12 @@ From [`examples/concepts/function.sysml`](../../examples/concepts/function.sysml
 		action 'Root Function' : Function {
 			// FUNC-02: sub-functions are nested action usages typed by Function
 			action 'Capture Movement' : Function {
-				// FPORT-02: an output port named FOP1; FPORT-03: it carries the exchange item 'Raw Optical Data'
-				out FOP1 : 'Raw Optical Data';
+				// FPORT-02: an output port named 'FOP 1'; FPORT-03: it carries the exchange item 'Raw Optical Data'
+				out 'FOP 1' : 'Raw Optical Data';
 			}
 			action 'Transform Raw Optical Data' : Function {
-				// FPORT-01: an input port named FIP1
-				in FIP1 : 'Raw Optical Data';
+				// FPORT-01: an input port named 'FIP 1'
+				in 'FIP 1' : 'Raw Optical Data';
 			}
 			// FUNC-03: a routing function is a function typed by one of the five routing definitions
 			action 'Duplicate Raw Optical Data' : DuplicateFunction {
@@ -74,6 +74,7 @@ From [`examples/concepts/function.sysml`](../../examples/concepts/function.sysml
 
 - No alias is defined for the sub-functions. The native `subactions` is the list of all the composite actions of an action: it also contains the Functional Chains and the Functional Exchanges owned by the function (a flow usage is an action usage), so it is not the list of sub-functions.
 - The sub-functions of a function are its direct sub-actions typed by `Function`, plus those of its nested packages (see the PKG section).
+- **Functions describe, they do not start by themselves.** A function, a sub-function and the `perform` of an allocated function are action usages without multiplicity, so their multiplicity is `[0..*]`: the model states which functions exist and which component performs them, not how many times or when they are executed. The same holds for the Functional Chains and the Scenarios, which describe possible paths among the functions, in the context of a capability: they are not all performed at the same time. Only the machines of modes and states are written with `[1]`, as the main behavior of their component ([MS-01](25-ModesAndStates.md#ms-01)). A tool that executes the model chooses the chain or the scenario to play, for example with a `perform` of it in the context of the execution.
 - A routing function stays a function ([FUNC-03](#func-03)): it has ports, it is connected by functional exchanges and it can be involved in a Functional Chain like any other function. Control nodes are not used for it: they are kept for the control flow of the Functional Chains.
 - The five definitions:
   - Duplicate: sends the exchange items received from one source to all its destinations, at the same time.

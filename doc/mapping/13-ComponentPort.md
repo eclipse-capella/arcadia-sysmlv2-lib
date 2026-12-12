@@ -56,7 +56,7 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 						out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 					}
 					// CP-04: a function port of a performed function is allocated to the component port; the allocation is owned by the component
-					allocation : FunctionPortAllocation allocate 'Capture Movement'.FOP1 to 'Sensor Output';
+					allocation : FunctionPortAllocation allocate 'Capture Movement'.'FOP 1' to 'Sensor Output';
 				}
 				// CE-08: the port of the component is delegated to a port of its sub-component, exchange item by exchange item
 				bind 'Cable Connector'.rawOpticalDataX = 'Image Sensor'.'Sensor Output'.rawOpticalDataX;

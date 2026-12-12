@@ -28,7 +28,7 @@ occurrence def <MOUSE> 'Optical Mouse' {
 		package Requirements {
 			requirement <'R1'> 'Movement Capture' {
 				doc /* The mouse shall capture its movement */
-				// REQ-05: nesting only organizes the requirements
+				// REQ-05: a nested requirement is a sub-requirement, required by its parent
 				requirement <'R1.1'> Optical {
 					doc /* The mouse shall capture movement using optical detection */
 					// REQ-04: status
@@ -40,6 +40,14 @@ occurrence def <MOUSE> 'Optical Mouse' {
 				end #original ::> SA::Requirements::'Cursor Control';
 				end #derive ::> 'Movement Capture';
 			}
+			// REQ-05: a sub-package organizes the requirements
+			package 'Sensor Requirements' {
+				requirement <'R2'> Resolution {
+					doc /* The mouse shall detect a movement of 0.1 mm */
+				}
+			}
+			// REQ-07: a simple trace between two requirements
+			dependency from 'Sensor Requirements'::Resolution to 'Movement Capture';
 		}
 		package Structure {
 			part system : Component {

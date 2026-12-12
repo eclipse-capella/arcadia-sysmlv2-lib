@@ -13,6 +13,7 @@
 // STRUCT-01: the top-level element of the model, with a name and a short name
 occurrence def <MOUSE> 'Optical Mouse' {
 	private import Arcadia::*;
+	private import ModelingMetadata::*;
 	metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering; }
 
 	// STRUCT-02: one package per engineering perspective (here two of the five)

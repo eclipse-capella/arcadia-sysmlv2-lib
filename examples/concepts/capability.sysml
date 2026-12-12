@@ -15,9 +15,9 @@ occurrence def <MOUSE> 'Optical Mouse' {
 	package <SA> 'System Analysis' {
 		package Functions {
 			action 'Root Function' : Function {
-				action 'Capture Movement' : Function { out FOP1 [0..*] : ExchangeItem; }
-				action 'Transform Raw Optical Data' : Function { in FIP2 [0..*] : ExchangeItem; }
-				flow 'Optical Data' : FunctionalExchange from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
+				action 'Capture Movement' : Function { out 'FOP 1' [0..*] : ExchangeItem; }
+				action 'Transform Raw Optical Data' : Function { in 'FIP 2' [0..*] : ExchangeItem; }
+				flow 'Optical Data' : FunctionalExchange from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
 				// a chain owned by a function
 				action 'diagnostic chain' : FunctionalChain;
 			}

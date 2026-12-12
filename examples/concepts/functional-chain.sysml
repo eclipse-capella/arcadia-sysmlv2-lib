@@ -16,12 +16,12 @@ package FunctionalChainConceptExample {
 
 	package Functions {
 		action 'Root Function' : Function {
-			action 'Capture Movement' : Function { out FOP1 [0..*] : ExchangeItem; }
-			action 'Transform Raw Optical Data' : Function { in FIP2 [0..*] : ExchangeItem; out FOP3 [0..*] : ExchangeItem; }
-			action 'Update Pointer Position' : Function { in FIP4 [0..*] : ExchangeItem; }
+			action 'Capture Movement' : Function { out 'FOP 1' [0..*] : ExchangeItem; }
+			action 'Transform Raw Optical Data' : Function { in 'FIP 2' [0..*] : ExchangeItem; out 'FOP 3' [0..*] : ExchangeItem; }
+			action 'Update Pointer Position' : Function { in 'FIP 4' [0..*] : ExchangeItem; }
 
-			flow 'Optical Data' : FunctionalExchange from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
-			flow 'Motion Data' : FunctionalExchange from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+			flow 'Optical Data' : FunctionalExchange from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
+			flow 'Motion Data' : FunctionalExchange from 'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
 
 			// FC-01: a functional chain, owned by a function
 			action 'read movement' : FunctionalChain {
