@@ -59,6 +59,8 @@ occurrence def <MOUSE> 'Optical Mouse' {
 				perform action 'run self test' :> Functions::'Root Function'.'Run Self Test';
 				// MS-08: the component port through which a trigger is received
 				port 'power button' : ComponentPort { in item powerOn : 'Power On' [0..*]; }
+				attribute 'battery level' : ScalarValues::Real;
+				attribute 'shutdown time' : Time::TimeInstantValue;
 
 				// MS-01, MS-02: a machine of modes (expected, chosen behaviors). The nature is carried by the machine
 				#modes exhibit state 'Operating Modes' [1] {
@@ -84,6 +86,13 @@ occurrence def <MOUSE> 'Optical Mouse' {
 					transition 'power off' first on accept 'Power Off' then off;
 					// MS-07: a transition between two levels, written in their common ancestor, in dotted notation
 					transition 'failure while tracking' first on.tracking accept 'Sensor Failure' then off;
+					// MS-13: a change event, written as a Boolean expression
+					transition 'battery low' first on accept when 'battery level' < 5.0 then off;
+					// MS-13: time events, after a duration and at an instant
+					transition 'idle timeout' first on accept after 600 [SI::s] then off;
+					transition 'planned shutdown' first on accept at 'shutdown time' then off;
+					// MS-10: a guard, written as a Boolean expression
+					transition 'wake up' first off if 'battery level' > 20.0 then on;
 				}
 				// MS-14: a capability available in a mode is allocated to the mode, in the component
 				allocate Capabilities::'Point on Screen' to 'Operating Modes'.on;
