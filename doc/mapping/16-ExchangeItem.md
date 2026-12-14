@@ -6,7 +6,7 @@
 
 ```
 	item def ExchangeItem :> ArcadiaElement{
-		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives.
+		private doc /* A generic Arcadia ExchangeItem, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
 		 * An Exchange Item of a model is an item definition that specializes ExchangeItem:
 		 * 'item def <name> :> ExchangeItem;'. */
 	}

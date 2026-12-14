@@ -6,7 +6,7 @@
 
 ```
     port def ComponentPort :> ArcadiaElement {
-		private doc /* A generic Arcadia Component Port, used across all Arcadia engineering perspectives.
+		private doc /* A generic Arcadia Component Port, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
 		 * The direction of the port is given by its directed features. A port has one directed feature for each Exchange Item
 		 * that goes through it: 'out item <name> : <exchange item> [0..*];' or 'in item <name> : <exchange item> [0..*];'.
 		 * A direction of the port that no Exchange Item covers yet has a generic feature: 'out [0..*] : ExchangeItem;'

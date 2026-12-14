@@ -371,20 +371,27 @@ occurrence def <SE> OpticalMouseModel {
 	package <EPBS> 'EPBS Architecture' {
 		metadata ArcadiaPackage {engineeringPerspective = ArcadiaEngineeringPerspective::EPBS;}
 		doc /* Defines the configuration of the system as delivered to the customer.
-		Describes the breakdown of end products, including deliverable items, versions, and traceability to physical components and requirements.
+		Describes the breakdown of end products into configuration items, and their traceability to physical components.
 		Supports verification, acceptance, and product management. */
-		package Functions {
-			private import Data::*;
-			action 'Root Function' : Function;
-		}
 		package Capabilities;
-		package Interfaces;
-		package Data;
 		package Structure {
-			private import Data::*;
-			private import Functions::*;
-			part system : Component {
+			part system : ConfigurationItem {
+				:>> kind = ConfigurationItemKind::SystemCI;
 				allocation : Realization allocate PA::Structure::system to self;
+				part <'PCBA-01'> 'Electronic Board' : ConfigurationItem {
+					doc description /*The printed circuit board, with its sensor module, delivered as one item.*/
+					:>> kind = ConfigurationItemKind::HWCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse PCB' to self;
+					allocation : Realization allocate PA::Structure::system.'Optical Sensor Module' to self;
+				}
+				part <'FW-01'> Firmware : ConfigurationItem {
+					:>> kind = ConfigurationItemKind::CSCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse Firmware' to self;
+				}
+				part Casing : ConfigurationItem {
+					:>> kind = ConfigurationItemKind::COTSCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse Casing' to self;
+				}
 			}
 		}
 		package Requirements;

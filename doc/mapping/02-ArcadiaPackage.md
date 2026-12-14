@@ -35,7 +35,7 @@ In Capella, the engineering perspective of an element is given by the class of t
 | <a id="pkgm-03"></a>PKGM-03 | System Analysis | `ctx::SystemAnalysis` | Library | `ArcadiaEngineeringPerspective::SystemAnalysis` | The System Analysis perspective | Same as [PKGM-01](#pkgm-01) |
 | <a id="pkgm-04"></a>PKGM-04 | Logical Architecture | `la::LogicalArchitecture` | Library | `ArcadiaEngineeringPerspective::LogicalArchitecture` | The Logical Architecture perspective | Same as [PKGM-01](#pkgm-01) |
 | <a id="pkgm-05"></a>PKGM-05 | Physical Architecture | `pa::PhysicalArchitecture` | Library | `ArcadiaEngineeringPerspective::PhysicalArchitecture` | The Physical Architecture perspective | Same as [PKGM-01](#pkgm-01) |
-| <a id="pkgm-06"></a>PKGM-06 | EPBS Architecture | `epbs::EPBSArchitecture` | Library | `ArcadiaEngineeringPerspective::EPBS` | The EPBS perspective (see [OP-EPBS](../ArcadiaLibraryMapping.md#op-epbs)) | Same as [PKGM-01](#pkgm-01) |
+| <a id="pkgm-06"></a>PKGM-06 | EPBS Architecture | `epbs::EPBSArchitecture` | Library | `ArcadiaEngineeringPerspective::EPBS` | The EPBS perspective (see the [EPBS section](28-EPBS.md)) | Same as [PKGM-01](#pkgm-01) |
 | <a id="pkgm-07"></a>PKGM-07 | System Engineering (root of the model) | `capellamodeller::SystemEngineering` | Library | `ArcadiaEngineeringPerspective::SystemEngineering`, on the top-level element of the model | The root that contains the engineering perspectives | Same as [PKGM-01](#pkgm-01) |
 | <a id="pkgm-08"></a>PKGM-08 | (no Capella counterpart) | none | Library | `ArcadiaEngineeringPerspective::Generic` | A package whose perspective is not specified | Allows models or parts of models outside the five perspectives |
 
@@ -78,4 +78,4 @@ occurrence def <MOUSE> 'Optical Mouse' {
 
 ## Open points
 
-[OP-EPBS](../ArcadiaLibraryMapping.md#op-epbs) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+None.

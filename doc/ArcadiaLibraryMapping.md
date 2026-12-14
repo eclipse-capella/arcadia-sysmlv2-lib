@@ -33,6 +33,7 @@
   22. [Interface](mapping/22-Interface.md) (`IF`) – example: [interface.sysml](../examples/concepts/interface.sysml)
   25. [Modes and States](mapping/25-ModesAndStates.md) (`MS`) – example: [modes-states.sysml](../examples/concepts/modes-states.sysml)
   26. [Scenario](mapping/26-Scenario.md) (`SC`) – example: [scenario.sysml](../examples/concepts/scenario.sysml)
+  28. [EPBS](mapping/28-EPBS.md) (`CI`) – example: [epbs.sysml](../examples/concepts/epbs.sysml)
 
 ## Introduction
 
@@ -120,7 +121,7 @@ All the points that are not decided or not covered yet are listed here, and only
 
 | ID | Subject | Section | Owner | Issue |
 | --- | --- | --- | --- | --- |
-| <a id="op-epbs"></a>[OP-EPBS](mapping/03-DefaultModelStructure.md#open-points) | EPBS perspective: only its place in the default model structure exists | [Default model structure](mapping/03-DefaultModelStructure.md#open-points) | SLA | — |
+| <a id="op-epbs"></a>[OP-EPBS](mapping/28-EPBS.md#open-points) | EPBS: (1) the kinds of configuration items mix the place in the tree, the nature and the acquisition: keep them as one attribute, or separate them? (2) an item used in several places is a definition with one usage for each place, as with the "Reuse Configuration Item" tool of Capella, and an NDI item that refers by its name to an item described elsewhere is replaced by this reuse: does it cover the uses of the EPBS? (3) the realizations belong to the item, as in Capella, so every usage of it realizes the same physical elements: should an installed copy and a spare copy be able to realize different elements? | [EPBS](mapping/28-EPBS.md#open-points) | SLA, with TGS | [#83](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/83) |
 | <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards and time or change events of transitions, scenarios, pre and post conditions of capabilities) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points), [Capability](mapping/18-Capability.md#open-points), [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA | — |
 | <a id="op-pv-shared"></a>[OP-PV-SHARED](mapping/04-Packages.md#open-points) | Shared property values: values defined in a Property Value Pkg and applied to elements by reference | [Packages](mapping/04-Packages.md#open-points), [Property values](mapping/20-PropertyValues.md#open-points) | SLA | — |
 | <a id="op-rec"></a>[OP-REC](mapping/05-Component.md#open-points) | Reuse of elements (REC/RPL, definitions and usages), abstract and generalized components, generalization between capabilities | [Component](mapping/05-Component.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
