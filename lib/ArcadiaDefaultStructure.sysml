@@ -21,6 +21,9 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 	private import Arcadia::*;
 	private import ModelingMetadata::*;
 	
+	// STRUCT-15: the definitions of the Replicable Elements Collections, outside the perspectives
+	package 'Replicable Elements';
+	
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {
 			engineeringPerspective = ArcadiaEngineeringPerspective::OperationalAnalysis;

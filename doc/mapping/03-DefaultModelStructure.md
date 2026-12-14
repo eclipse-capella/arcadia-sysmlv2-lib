@@ -24,6 +24,7 @@ None. The default structure is not a library element: it is a model template, gi
 | <a id="struct-12"></a>STRUCT-12 | System / Logical System / Physical System | the root component of the component package | Library | `part system : Component`; none in OA | The component that represents the system in the perspective | P6. Capella has no root component in Operational Analysis |
 | <a id="struct-13"></a>STRUCT-13 | Default realizations between the root elements of consecutive perspectives | realization objects created with the project (see the REAL section) | Library | `allocation : Realization allocate <root of the previous perspective> to self;` | A new project already links each root function and each root component to the one of the previous perspective | P5: same initial model as in Capella |
 | <a id="struct-14"></a>STRUCT-14 | Operational concepts (Concept, Capability Configuration, Location, Organisational Unit, Community of Interest) and their package | `oa::OperationalAnalysis.ownedConceptPkg`, `oa::ConceptPkg`, `oa::Concept` and related classes | Not translated – rarely used | none | Describes how capabilities are used in an operational context | P4: present in the Capella metamodel, with no known use in Capella models |
+| <a id="struct-15"></a>STRUCT-15 | Catalog of replicable elements | `re::RecCatalog` (extension of the project) | Native | `package 'Replicable Elements'` at the root of the model, next to the perspectives | Contains the definitions of the Replicable Elements Collections (see the [REC section](27-ReplicableElements.md)) | P6: the definitions belong to no perspective, so that a REC can be used in, or span, several perspectives |
 
 ## Example
 
@@ -35,6 +36,9 @@ occurrence def <MOUSE> 'Optical Mouse' {
 	private import Arcadia::*;
 	private import ModelingMetadata::*;
 	metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering; }
+
+	// STRUCT-15: the definitions of the Replicable Elements Collections, outside the perspectives
+	package 'Replicable Elements';
 
 	// STRUCT-02: one package per engineering perspective (here two of the five)
 	package <SA> 'System Analysis' {
@@ -89,6 +93,7 @@ The complete template, with the five perspectives, is `lib/ArcadiaDefaultStructu
 ## Tooling requirements
 
 - [STRUCT-01](#struct-01) to [STRUCT-13](#struct-13): the creation of a project generates this structure, including the `ArcadiaPackage` annotations and the default realizations, so that the initial model is the same as in Capella.
+- [STRUCT-15](#struct-15): the `'Replicable Elements'` package is created with the project, empty.
 - [STRUCT-01](#struct-01): the user gives the name and the short name of the model.
 - [STRUCT-02](#struct-02): the structure can hold other packages next to the perspectives.
 - [STRUCT-11](#struct-11), [STRUCT-12](#struct-12): the names `Root Function`, `Root Activity` and `system` are the names given to the roots of a new project; the user can rename them. A model that is created from another source keeps the names of that source.

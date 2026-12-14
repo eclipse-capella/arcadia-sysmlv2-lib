@@ -16,6 +16,9 @@ occurrence def <MOUSE> 'Optical Mouse' {
 	private import ModelingMetadata::*;
 	metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering; }
 
+	// STRUCT-15: the definitions of the Replicable Elements Collections, outside the perspectives
+	package 'Replicable Elements';
+
 	// STRUCT-02: one package per engineering perspective (here two of the five)
 	package <SA> 'System Analysis' {
 		metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemAnalysis; }
