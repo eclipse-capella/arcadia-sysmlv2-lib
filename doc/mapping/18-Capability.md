@@ -28,7 +28,7 @@
 | <a id="cap-08"></a>CAP-08 | Scenarios of a capability | `interaction::AbstractCapability.ownedScenarios` | Deferred – [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios) | none | The scenarios that describe the capability | Scenarios are not covered yet |
 | <a id="cap-09"></a>CAP-09 | Available in modes and states | `interaction::AbstractCapability.availableInStates` | Native | `allocate <capability> to <mode or state>;`, written in the component (see [MS-14](25-ModesAndStates.md#ms-14)) | The modes and states in which the capability is available | No new concept (P1). A capability is an occurrence and cannot be performed, as functions and chains are (see the decisions of [Modes and States](25-ModesAndStates.md#decisions)) |
 | <a id="cap-10"></a>CAP-10 | Extended capabilities and extension points | `interaction::AbstractCapability.extends`, `abstractCapabilityExtensionPoints` | Not translated – legacy | none | An optional capability that complements another one, at a given extension point | P3: inherited from the UML use case; SysML v2 has no counterpart |
-| <a id="cap-11"></a>CAP-11 | Generalization between capabilities | `interaction::AbstractCapability.superGeneralizations` | Deferred – [OP-REC](../ArcadiaLibraryMapping.md#op-rec) | none | A capability that inherits from another one | A reuse mechanism: to be decided with the reuse of elements |
+| <a id="cap-11"></a>CAP-11 | Generalization between capabilities | `interaction::AbstractCapability.superGeneralizations` | Not translated – replaced by REC/RPL | none | A capability that inherits from another one | P4: absent from the method; reuse is expressed with REC/RPL (see [Replicable Elements](27-ReplicableElements.md)) |
 
 ## Example
 
@@ -76,4 +76,4 @@ None.
 
 ## Open points
 
-[OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints), [OP-REC](../ArcadiaLibraryMapping.md#op-rec), [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints), [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
