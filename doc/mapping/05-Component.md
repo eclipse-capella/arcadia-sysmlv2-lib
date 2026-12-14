@@ -6,7 +6,7 @@
 
 ```
 	part def Component :> ArcadiaElement {
-		private doc /* A generic Arcadia component, used across all Arcadia engineering perspectives. */
+		private doc /* A generic Arcadia component, used across all Arcadia engineering perspectives (in the EPBS, as a ConfigurationItem). */
     	attribute isActor : Boolean default false;
     	attribute isHuman : Boolean default false;
     	alias allocatedFunctions for performedActions;

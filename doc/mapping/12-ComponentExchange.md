@@ -6,7 +6,7 @@
 
 ```
     interface def ComponentExchange :> ArcadiaElement {
-    	private doc /* A generic Component Exchange, used across all Arcadia engineering perspectives.
+    	private doc /* A generic Component Exchange, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
     	 * Functional Exchanges are allocated to a Component Exchange with ExchangeAllocation usages
     	 * (see ExchangeAllocation); the list of allocated Functional Exchanges is derived by tooling.
     	 * The Exchange Items conveyed by a Component Exchange are given by the flows it owns, one for each Exchange Item,

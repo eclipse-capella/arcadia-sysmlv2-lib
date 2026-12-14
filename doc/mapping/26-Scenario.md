@@ -1,6 +1,6 @@
 # Scenario
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Modes and States](25-ModesAndStates.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Modes and States](25-ModesAndStates.md) | Next: [EPBS](28-EPBS.md)
 
 ## Library definition
 

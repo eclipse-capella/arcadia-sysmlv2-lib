@@ -6,7 +6,7 @@
 
 ```
     allocation def ExchangeAllocation :> ArcadiaElement {
-	    private doc /* A generic Arcadia Exchange Allocation, used across all Arcadia engineering perspectives.
+	    private doc /* A generic Arcadia Exchange Allocation, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
 	     * An Exchange Allocation is owned by the Component Exchange it allocates to, and is written
 	     * 'allocation : ExchangeAllocation allocate <functional exchange> to self;'. */
         end functionalExchange : FunctionalExchange;

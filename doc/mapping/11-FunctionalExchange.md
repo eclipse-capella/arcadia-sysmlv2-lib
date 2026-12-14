@@ -6,7 +6,7 @@
 
 ```
 	flow def FunctionalExchange :> ArcadiaElement{
-	    private doc /* A generic Arcadia Functional Exchange, used across all Arcadia engineering perspectives. */
+	    private doc /* A generic Arcadia Functional Exchange, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS). */
 		ref item :>> payload : ExchangeItem [*];
 		end source : Function;
 		end target : Function;

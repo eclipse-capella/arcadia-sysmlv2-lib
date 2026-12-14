@@ -6,7 +6,7 @@
 
 ```
 	action def Function :> ArcadiaElement {
-	    private doc /* A  generic Arcadia Function, used across all Arcadia engineering perspectives. */
+	    private doc /* A  generic Arcadia Function, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS). */
     }
 ```
 

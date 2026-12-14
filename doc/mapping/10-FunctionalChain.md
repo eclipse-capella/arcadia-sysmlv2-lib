@@ -6,7 +6,7 @@
 
 ```
     action def FunctionalChain :> ArcadiaElement  {
-        private doc /*  A  generic Arcadia Functional Chain, used across all Arcadia engineering perspectives. */
+        private doc /*  A  generic Arcadia Functional Chain, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS). */
         ref involvedFunctionalExchanges: FunctionalExchange[*];
         perform action involvedFunctions: Function[*];
         perform action referencedFunctionalChains: FunctionalChain[*];
