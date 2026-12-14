@@ -14,9 +14,9 @@ permissions:
   contents: read
 
 env:
-  PILOT_VERSION: "0.63.1"
-  PILOT_ARCHIVE: jupyter-sysml-kernel-0.63.1-pyhd8ed1ab_0.conda
-  PILOT_SHA256: 8da665d2b2131dcfbde62d32926864d0d03a62393ffdf4598efa64e0bc4b2251
+  PILOT_VERSION: "0.64.0"
+  PILOT_ARCHIVE: jupyter-sysml-kernel-0.64.0-pyhd8ed1ab_0.conda
+  PILOT_SHA256: fd77326f125b48d8698cb5c1a56cf21680878f36d1246304836d4e85979c6e03
 
 jobs:
   validate:
