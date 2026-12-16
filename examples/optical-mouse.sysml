@@ -117,9 +117,11 @@ occurrence def <SE> OpticalMouseModel {
 	   	    		ref item :> payload : 'Raw Optical Data Y' [0..*];
 	   	    	}
 
-	   	    	// A Functional Exchange that carries one Exchange Item declares it as its payload.
-	   	    	flow 'Motion Data' : FunctionalExchange of 'Motion Vector'
-	   	    		from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+	   	    	// A Functional Exchange that carries one Exchange Item redefines its payload.
+	   	    	flow 'Motion Data' : FunctionalExchange
+	   	    		from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4 {
+	   	    		ref item :>> payload : 'Motion Vector' [*];
+	   	    	}
 
 
 	   	    	// An empty Functional Chain: no involvement (a placeholder, to be refined later)
