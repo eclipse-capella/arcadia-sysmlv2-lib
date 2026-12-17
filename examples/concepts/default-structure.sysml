@@ -18,7 +18,7 @@ occurrence def <MOUSE> 'Optical Mouse' {
 	// STRUCT-02: one package per engineering perspective (here two of the five)
 	package <SA> 'System Analysis' {
 		metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemAnalysis; }
-		// STRUCT-03 to STRUCT-09: the same six packages in every perspective
+		// STRUCT-03 to STRUCT-09: the same six packages in every perspective but the EPBS
 		package Functions {
 			// STRUCT-11: root function
 			action 'Root Function' : Function;

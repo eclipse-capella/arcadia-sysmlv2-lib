@@ -16,7 +16,6 @@ library package Arcadia {
     private doc /* Version 0.4.0 */
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
-	private import KerML::FeatureDirectionKind;
 	private import StandardViewDefinitions::*;
 
 	abstract occurrence def ArcadiaElement {
@@ -42,7 +41,7 @@ library package Arcadia {
   	}
 
 	part def Component :> ArcadiaElement {
-		private doc /* A generic Arcadia component, used across all Arcadia engineering perspectives. */
+		private doc /* A generic Arcadia component, used across all Arcadia engineering perspectives (in the EPBS, as a ConfigurationItem). */
     	attribute isActor : Boolean default false;
     	attribute isHuman : Boolean default false;
     	alias allocatedFunctions for performedActions;
@@ -59,6 +58,28 @@ library package Arcadia {
 		 * and is deployed on a Node Component, not contained in it (see Deployment). */
 	}
 
+	part def ConfigurationItem :> Component {
+		private doc /* An EPBS configuration item: a part of the system to acquire, or to design and produce, in as many copies
+		 * as the Physical Architecture requires, and assembled with other items to make each copy of the system.
+		 * The configuration items form the product breakdown: a configuration item contains the usages of its own items,
+		 * with their number of copies as multiplicity. An item used in several places of the tree is a part definition that
+		 * specializes ConfigurationItem, and each place a usage of it. The identifier of a configuration item is its short name.
+		 * A configuration item realizes physical components, physical links and physical ports:
+		 * 'allocation : Realization allocate <physical element> to self;'. */
+		attribute kind : ConfigurationItemKind [0..1];
+	}
+
+	enum def ConfigurationItemKind {
+		private doc /* The kind of a configuration item. */
+		enum SystemCI;
+		enum PrimeItemCI;
+		enum HWCI;
+		enum CSCI;
+		enum InterfaceCI;
+		enum COTSCI;
+		enum NDICI;
+	}
+
 	allocation def Deployment :> ArcadiaElement {
 		private doc /* A generic Arcadia Deployment, used in the Physical Architecture: a component (deployedElement) is deployed on
 		 * another component (location), instead of being contained in it. Typically a Behavior Component or a Node Component
@@ -70,13 +91,27 @@ library package Arcadia {
 	}
 
     port def ComponentPort :> ArcadiaElement {
-		private doc /* A generic Arcadia Component Port, used across all Arcadia engineering perspectives. */
-        attribute portDirection : FeatureDirectionKind;
-		ref item allocatedFunctionPorts: ExchangeItem [*];
+		private doc /* A generic Arcadia Component Port, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
+		 * The direction of the port is given by its directed features. A port has one directed feature for each Exchange Item
+		 * that goes through it: 'out item <name> : <exchange item> [0..*];' or 'in item <name> : <exchange item> [0..*];'.
+		 * A direction of the port that no Exchange Item covers yet has a generic feature: 'out [0..*] : ExchangeItem;'
+		 * for an output port, 'in [0..*] : ExchangeItem;' for an input port, both for a bidirectional port. */
+		ref item providedInterfaces: Interface [*];
+		ref item requiredInterfaces: Interface [*];
     }
 
+	allocation def FunctionPortAllocation :> ArcadiaElement {
+		private doc /* A generic Arcadia allocation of a function port to a component port: what goes through the function port
+		 * of a function performed by a component goes through this port of the component.
+		 * It is owned by the component that owns the component port, as a port cannot own an allocation, and is written
+		 * 'allocation : FunctionPortAllocation allocate <performed function>.<function port> to <component port>;'.
+		 * The function ports allocated to a component port are derived by tooling from these allocations. */
+		end functionPort : ExchangeItem;
+		end componentPort : ComponentPort;
+	}
+
     interface def ComponentExchange :> ArcadiaElement {
-    	private doc /* A generic Component Exchange, used across all Arcadia engineering perspectives.
+    	private doc /* A generic Component Exchange, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
     	 * Functional Exchanges are allocated to a Component Exchange with ExchangeAllocation usages
     	 * (see ExchangeAllocation); the list of allocated Functional Exchanges is derived by tooling.
     	 * The Exchange Items conveyed by a Component Exchange are given by the flows it owns, one for each Exchange Item,
@@ -86,25 +121,32 @@ library package Arcadia {
     }
 
 	action def Function :> ArcadiaElement {
-	    private doc /* A  generic Arcadia Function, used across all Arcadia engineering perspectives. */
+	    private doc /* A  generic Arcadia Function, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS). */
     }
 
     action def FunctionalChain :> ArcadiaElement  {
-        private doc /*  A  generic Arcadia Functional Chain, used across all Arcadia engineering perspectives. */
+        private doc /*  A  generic Arcadia Functional Chain, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS). */
         ref involvedFunctionalExchanges: FunctionalExchange[*];
         perform action involvedFunctions: Function[*];
         perform action referencedFunctionalChains: FunctionalChain[*];
     }
 
+	action def Scenario :> ArcadiaElement {
+		private doc /* A generic Arcadia Scenario, used across all Arcadia engineering perspectives and for all kinds of scenarios
+		 * (functional exchanges or behavioral exchanges between components, interfaces, functions, operational entities,
+		 * operational activities): the time-ordered flow of exchanges between components or between functions,
+		 * in the context of a capability. A scenario is owned by its capability. */
+	}
+
 	flow def FunctionalExchange :> ArcadiaElement{
-	    private doc /* A generic Arcadia Functional Exchange, used across all Arcadia engineering perspectives. */
+	    private doc /* A generic Arcadia Functional Exchange, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS). */
 		ref item :>> payload : ExchangeItem [*];
 		end source : Function;
 		end target : Function;
 	}
 
     allocation def ExchangeAllocation :> ArcadiaElement {
-	    private doc /* A generic Arcadia Exchange Allocation, used across all Arcadia engineering perspectives.
+	    private doc /* A generic Arcadia Exchange Allocation, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
 	     * An Exchange Allocation is owned by the Component Exchange it allocates to, and is written
 	     * 'allocation : ExchangeAllocation allocate <functional exchange> to self;'. */
         end functionalExchange : FunctionalExchange;
@@ -119,29 +161,36 @@ library package Arcadia {
 	     * The 'realizes' and 'is realized by' navigations are derived by tooling and are not stored.
 	     * The ends are not typed: a Realization also links elements that are not Arcadia elements of the library, such as
 	     * the modes and states of a machine (see the MS section of the mapping). Checking that the two ends are of the
-	     * same kind is left to tooling. */
+	     * same kind is left to tooling; a configuration item is the exception: it realizes physical components,
+	     * physical links and physical ports. */
         end realized;
         end realizing;
     }
 
 	metadata def <modes> ModeMachine {
 		private doc /* Marks a machine of modes: the states of the machine are Arcadia modes, behaviors expected and chosen by the system
-		 * (the transitions are triggered by a decision). Written '#modes exhibit state <name> { ... }'.
+		 * (the transitions are triggered by a decision). Written '#modes exhibit state <name> [1] { ... }'.
 		 * A machine holds modes only, or states only, never both. */
 		:> annotatedElement : SysML::StateUsage;
 	}
 
 	metadata def <undergoneStates> StateMachine {
 		private doc /* Marks a machine of states: the states of the machine are Arcadia states, behaviors undergone by the system
-		 * (imposed by the environment, or by a change of the system itself). Written '#undergoneStates exhibit state <name> { ... }'.
+		 * (imposed by the environment, or by a change of the system itself). Written '#undergoneStates exhibit state <name> [1] { ... }'.
 		 * A machine holds states only, or modes only, never both. */
 		:> annotatedElement : SysML::StateUsage;
 	}
 
 	item def ExchangeItem :> ArcadiaElement{
-		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives.
+		private doc /* A generic Arcadia ExchangeItem, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
 		 * An Exchange Item of a model is an item definition that specializes ExchangeItem:
 		 * 'item def <name> :> ExchangeItem;'. */
+	}
+
+	item def Interface :> ArcadiaElement {
+		private doc /* A generic Arcadia Interface, used across all Arcadia engineering perspectives: a set of Exchange Items
+		 * that Component Ports provide or require (see providedInterfaces and requiredInterfaces of ComponentPort). */
+		ref item exchangeItems: ExchangeItem [*];
 	}
 
 	occurrence def Capability :> ArcadiaElement {
@@ -153,7 +202,7 @@ library package Arcadia {
 	}
 
  	occurrence def Mission :> ArcadiaElement {
-	    private doc /* A generic Arcadia Mission, used across all Arcadia engineering perspectives. */
+	    private doc /* A generic Arcadia Mission, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS). */
 		ref part involvedComponents: Component[*];
 		ref occurrence exploitedCapabilities: Capability[*];
 	}

@@ -20,7 +20,6 @@ occurrence def <SE> OpticalMouseModel {
 	private import SI::W;
 	private import ModelingMetadata::*;
 	private import RequirementDerivation::*;
-	private import KerML::FeatureDirectionKind;
 
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {engineeringPerspective = ArcadiaEngineeringPerspective::OperationalAnalysis;}
@@ -180,6 +179,23 @@ occurrence def <SE> OpticalMouseModel {
 					succession first 'Root Function'.'Capture Movement' then 'Root Function'.'Transform Raw Optical Data';
 					succession first 'Root Function'.'Transform Raw Optical Data' then done;
 				}
+
+				// A Scenario owned by the Capability: the Capella scenario of functional exchanges between components (SC-01).
+				// A lifeline is a reference to a component (SC-02); it inherits the functions that the component performs (SC-04).
+				action '[ES] Read movement' : Scenario {
+					ref part 'Optical Sensor Unit' :> system.'Optical Sensor Unit' {
+						perform action :>> 'Root Function'.'Capture Movement';
+					}
+					ref part 'Mouse Controller' :> system.'Mouse Controller' {
+						perform action :>> 'Root Function'.'Transform Raw Optical Data';
+					}
+					// A message that carries a functional exchange is a flow that specializes it (SC-05).
+					flow 'Optical Data' :> 'Root Function'.'Optical Data'
+						from 'Optical Sensor Unit'.'Capture Movement'.FOP1 to 'Mouse Controller'.'Transform Raw Optical Data'.FIP2;
+					// The time axis is one chain of successions (SC-09).
+					succession first 'Optical Sensor Unit'.'Capture Movement' then 'Optical Data';
+					succession first 'Optical Data' then 'Mouse Controller'.'Transform Raw Optical Data';
+				}
 			}
 
 			occurrence 'Provide Interface to User' : Mission  {
@@ -192,7 +208,13 @@ occurrence def <SE> OpticalMouseModel {
 		}
 		// A Capella Interface Package
 		package Interfaces {
+			private import Data::*;
 			package 'User Interfaces';
+			// An Interface: a set of Exchange Items that Component Ports provide or require
+			item 'Optical Data' : Interface {
+				ref item :> exchangeItems : 'Raw Optical Data X' [0..*];
+				ref item :> exchangeItems : 'Raw Optical Data Y' [0..*];
+			}
 		}
 		package Data {
    	    	// A Capella Exchange Item: an item definition that specializes ExchangeItem
@@ -230,9 +252,9 @@ occurrence def <SE> OpticalMouseModel {
 		               	// One directed feature for each Exchange Item that goes through the port
 		               	out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	:>> portDirection = FeatureDirectionKind::'out';
-		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.FOP1);
+		               	ref item :>> providedInterfaces = (Interfaces::'Optical Data');
 	                }
+	                allocation : FunctionPortAllocation allocate 'Capture Movement'.FOP1 to 'Cable Connector';
 			 	}
 
 				part 'Mouse Controller' : Component {
@@ -247,9 +269,9 @@ occurrence def <SE> OpticalMouseModel {
 	                port 'Cable Connector' : ComponentPort {
 		               	in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	:>> portDirection = FeatureDirectionKind::'in';
-		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.FIP2);
+		               	ref item :>> requiredInterfaces = (Interfaces::'Optical Data');
 	                }
+	                allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.FIP2 to 'Cable Connector';
 			 	}
 
 				// An interface between 2 components Ports
@@ -349,20 +371,27 @@ occurrence def <SE> OpticalMouseModel {
 	package <EPBS> 'EPBS Architecture' {
 		metadata ArcadiaPackage {engineeringPerspective = ArcadiaEngineeringPerspective::EPBS;}
 		doc /* Defines the configuration of the system as delivered to the customer.
-		Describes the breakdown of end products, including deliverable items, versions, and traceability to physical components and requirements.
+		Describes the breakdown of end products into configuration items, and their traceability to physical components.
 		Supports verification, acceptance, and product management. */
-		package Functions {
-			private import Data::*;
-			action 'Root Function' : Function;
-		}
 		package Capabilities;
-		package Interfaces;
-		package Data;
 		package Structure {
-			private import Data::*;
-			private import Functions::*;
-			part system : Component {
+			part system : ConfigurationItem {
+				:>> kind = ConfigurationItemKind::SystemCI;
 				allocation : Realization allocate PA::Structure::system to self;
+				part <'PCBA-01'> 'Electronic Board' : ConfigurationItem {
+					doc description /*The printed circuit board, with its sensor module, delivered as one item.*/
+					:>> kind = ConfigurationItemKind::HWCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse PCB' to self;
+					allocation : Realization allocate PA::Structure::system.'Optical Sensor Module' to self;
+				}
+				part <'FW-01'> Firmware : ConfigurationItem {
+					:>> kind = ConfigurationItemKind::CSCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse Firmware' to self;
+				}
+				part Casing : ConfigurationItem {
+					:>> kind = ConfigurationItemKind::COTSCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse Casing' to self;
+				}
 			}
 		}
 		package Requirements;

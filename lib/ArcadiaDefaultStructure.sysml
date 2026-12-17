@@ -20,7 +20,6 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 	}
 	private import Arcadia::*;
 	private import ModelingMetadata::*;
-	private import KerML::FeatureDirectionKind;
 	
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {
@@ -143,23 +142,17 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::EPBS; }
 		doc
 		/* Defines the configuration of the system as delivered to the customer.
-		 * Describes the breakdown of end products, including deliverable items, versions, and traceability to physical components and requirements.
+		 * Describes the breakdown of end products into configuration items, with their number of copies, and their
+		 * traceability to the physical components, physical links and physical ports they realize.
 		 * Supports verification, acceptance, and product management.
+		 * The EPBS has no functions, interfaces or data: only configuration items, capabilities and requirements.
 		 */
-		package Functions {
-			private import Data::*;
-			action 'Root Function' : Function;
-		} // package Functions
 		package Capabilities {
-			private import Functions::*;
 			private import Structure::*;
 		} // package Capabilities
-		package Interfaces;
-		package Data;
 		package Structure {
-			private import Data::*;
-			private import Functions::*;
-			part system : Component {
+			part system : ConfigurationItem {
+				:>> kind = ConfigurationItemKind::SystemCI;
 				allocation : Realization allocate PA::Structure::system to self;
 			}
 		} // package Structure

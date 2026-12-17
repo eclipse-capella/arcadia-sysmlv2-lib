@@ -13,7 +13,8 @@
 	     * The 'realizes' and 'is realized by' navigations are derived by tooling and are not stored.
 	     * The ends are not typed: a Realization also links elements that are not Arcadia elements of the library, such as
 	     * the modes and states of a machine (see the MS section of the mapping). Checking that the two ends are of the
-	     * same kind is left to tooling. */
+	     * same kind is left to tooling; a configuration item is the exception: it realizes physical components,
+	     * physical links and physical ports. */
         end realized;
         end realizing;
     }
@@ -23,7 +24,7 @@
 
 | ID | Capella concept | Capella metamodel | Treatment | In SysML v2 | Meaning | Rationale |
 | --- | --- | --- | --- | --- | --- | --- |
-| <a id="real-01"></a>REAL-01 | Realization of an element by an element of the next engineering perspective | the realization classes, one per kind of element: `fa::FunctionRealization`, `cs::ComponentRealization`, `fa::FunctionalExchangeRealization`, `fa::ComponentExchangeRealization`, `fa::FunctionalChainRealization`, `information::PortRealization`, `interaction::AbstractCapabilityRealization`…; owned by the realizing element | Library | `allocation def Realization :> ArcadiaElement`, used as `allocation : Realization allocate <realized element> to self;` in the realizing element | Traceability between engineering perspectives: an element realizes one or several elements of the previous perspective (SA realizes OA, LA realizes SA, PA realizes LA) | P1: allocation is the standard way to relate an abstract architecture to a more concrete one. P3: one single definition for all kinds of elements |
+| <a id="real-01"></a>REAL-01 | Realization of an element by an element of the next engineering perspective | the realization classes, one per kind of element: `fa::FunctionRealization`, `cs::ComponentRealization`, `fa::FunctionalExchangeRealization`, `fa::ComponentExchangeRealization`, `fa::FunctionalChainRealization`, `information::PortRealization`, `interaction::AbstractCapabilityRealization`, `epbs::PhysicalArtifactRealization` (see [CI-06](28-EPBS.md#ci-06))…; owned by the realizing element | Library | `allocation def Realization :> ArcadiaElement`, used as `allocation : Realization allocate <realized element> to self;` in the realizing element | Traceability between engineering perspectives: an element realizes one or several elements of the previous perspective (SA realizes OA, LA realizes SA, PA realizes LA) | P1: allocation is the standard way to relate an abstract architecture to a more concrete one. P3: one single definition for all kinds of elements |
 | <a id="real-02"></a>REAL-02 | Realized element | `modellingcore::AbstractTrace.targetElement` | Library | `end realized` (source of the allocation), not typed | The element of the previous perspective | P1 |
 | <a id="real-03"></a>REAL-03 | Realizing element | `modellingcore::AbstractTrace.sourceElement` | Library | `end realizing` (target of the allocation), not typed | The element of this perspective | P1 |
 | <a id="real-04"></a>REAL-04 | Realized and realizing elements of an element | derived references of each class (`realizedXxx`, `realizingXxx`) | Derived | computed from the `Realization` allocations | Navigation in both directions | The link is stored once, as in Capella |
@@ -64,7 +65,7 @@ From [`examples/concepts/realization.sysml`](../../examples/concepts/realization
 - **Status and property values.** A Capella realization has no name, but it has a status and property values: they are kept, as the allocation is an `ArcadiaElement`.
 - **Realization between architectures.** Capella also creates realization links between the architectures themselves (`ctx::OperationalAnalysisRealization`, `la::SystemAnalysisRealization`, `pa::LogicalArchitectureRealization`, `epbs::PhysicalArchitectureRealization`). They are not translated: a `Realization` links Arcadia elements, not packages, and the order of the engineering perspectives already gives this information.
 - **Transition traces.** A Capella transition sets a realization on the elements that have a realization class, and a generic trace (`TransfoLink`) on all the other elements it creates, to find them again when the transition is run again. These traces are not translated ([REAL-05](#real-05)): Arcadia relates the elements of two perspectives by realization links, and a transition trace is a technical element, hidden from the user by default in Capella. It is not a `Realization` either: it would relate elements that are not Arcadia elements and would appear in the realized and realizing elements. Most of these traces can be computed from the `Realization` of the elements they relate (an allocation of a function to a component, from the realizations of the function and of the component), and the others stay available in the Capella model through the identifiers kept by a migration (see [ELEM-10](01-ArcadiaElement.md#elem-10)). A migration reports them as out of its scope, with the key values they own.
-- The allocation of function ports to component ports is not a `Realization`: it stays a reference (see [CP-04](13-ComponentPort.md#cp-04)).
+- The allocation of function ports to component ports is not a `Realization`: it is a `FunctionPortAllocation` (see [CP-04](13-ComponentPort.md#cp-04)).
 - Nested allocations (the allocation of a parent function containing the allocations of its children) are accepted by the pilot implementation but are not used: their semantics has not been verified.
 
 ## Tooling requirements

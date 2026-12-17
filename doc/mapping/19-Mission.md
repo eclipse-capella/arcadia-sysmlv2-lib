@@ -6,7 +6,7 @@
 
 ```
  	occurrence def Mission :> ArcadiaElement {
-	    private doc /* A generic Arcadia Mission, used across all Arcadia engineering perspectives. */
+	    private doc /* A generic Arcadia Mission, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS). */
 		ref part involvedComponents: Component[*];
 		ref occurrence exploitedCapabilities: Capability[*];
 	}
