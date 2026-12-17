@@ -126,14 +126,14 @@ library package Arcadia {
 
 	metadata def <modes> ModeMachine {
 		private doc /* Marks a machine of modes: the states of the machine are Arcadia modes, behaviors expected and chosen by the system
-		 * (the transitions are triggered by a decision). Written '#modes exhibit state <name> { ... }'.
+		 * (the transitions are triggered by a decision). Written '#modes exhibit state <name> [1] { ... }'.
 		 * A machine holds modes only, or states only, never both. */
 		:> annotatedElement : SysML::StateUsage;
 	}
 
 	metadata def <undergoneStates> StateMachine {
 		private doc /* Marks a machine of states: the states of the machine are Arcadia states, behaviors undergone by the system
-		 * (imposed by the environment, or by a change of the system itself). Written '#undergoneStates exhibit state <name> { ... }'.
+		 * (imposed by the environment, or by a change of the system itself). Written '#undergoneStates exhibit state <name> [1] { ... }'.
 		 * A machine holds states only, or modes only, never both. */
 		:> annotatedElement : SysML::StateUsage;
 	}

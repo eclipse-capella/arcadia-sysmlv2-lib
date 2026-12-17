@@ -24,5 +24,16 @@ package ArcadiaElementConceptExample {
 		@StatusInfo {status = StatusKind::tbd;}
 		// ELEM-09: property value
 		attribute 'Mass' = 0.4 [kg];
+		// ELEM-12: a constraint written as an expression, owned by the element it constrains
+		assert constraint 'Light enough' { 'Mass' <= 0.5 [kg] }
 	}
+	part 'Sensor Board' : Component {
+		// ELEM-17: traces drawn by the modeler, a generic trace and a justification link
+		dependency from 'Sensor Board' to 'Optical Sensor Unit';
+		dependency from 'Sensor Board' to 'Optical Sensor Unit'::Mass { doc /* Justification link */ }
+	}
+	part 'Mouse Controller' : Component;
+	// ELEM-12: a constraint written as text: a comment about the constrained elements
+	comment 'Same supplier' about 'Optical Sensor Unit', 'Mouse Controller'
+		/* The sensor unit and the controller come from the same supplier. */
 }

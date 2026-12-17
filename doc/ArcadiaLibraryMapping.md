@@ -81,7 +81,7 @@ Each concept has its own file, always organized in the same way:
 | `Native` | A native SysML v2 construct is used as is; nothing is added to the library |
 | `Derived` | Not stored in the model: computed by tooling from other elements |
 | `Typing` | Expressed by the type of the element, not by a property |
-| `Not translated – <reason>` | Decided: the concept is not reproduced. The reason is one of `legacy`, `rarely used`, `replaced by <mechanism>`, `out of library scope` |
+| `Not translated – <reason>` | Decided: the concept is not reproduced. One reason for each row, among: `legacy` (kept for compatibility, obsolete or no longer used by the method), `rarely used` (very little used in real models; an expert judgement), `replaced by <mechanism>` (another construct of the mapping covers the need), `out of library scope` (outside what the library describes), `absent from the method` (possible in the tool, not described by Arcadia), `no SysML v2 counterpart` (the language has nothing to carry it), `tool data` (set or kept by a tool for its own use, not a choice of the modeler) |
 | `Deferred – <open point>` | Not decided yet. The row refers to an entry of the open points register |
 
 A concept that is `Not translated` or `Deferred` has no SysML v2 counterpart for now: the "In SysML v2" column reads "none".
@@ -101,6 +101,16 @@ Every example of this document is taken from a model file of the `examples/conce
 | Definition / usage | The SysML v2 pattern in which a definition (`part def`, `action def`…) is reused by usages (`part`, `action`…) |
 | Tooling | Any tool that edits, displays or transforms models built with the library |
 
+### Levels of conformance
+
+A model built with the library can be assessed at three levels:
+
+- **SysML v2**: the model follows the syntax and the semantics of the language, so that conforming tools can interpret its native semantics. The intent of the method is carried by the next level.
+- **Arcadia**: the model also follows the rules of the method and the conventions of the library.
+- **Execution**: the behavior is specified enough (triggers, guards, events, order of the exchanges) to be executed or analyzed without arbitrary assumptions.
+
+The library aims at the three levels. The third one is only partly reached for now: an Arcadia model is first a description, and some behaviors cannot yet be executed as they are written, for example a state machine in which a trigger or a guard of the source model has not been formally written. A transition that has no trigger on purpose (initial, completion, `dispatch`) does not make a model incomplete. A model described here as not execution-ready is not protected against execution by a tool: this remains open. The Decisions of each section say what is executable, and the open points register lists what remains to be settled (see [OP-MS-INCOMPLETE](#op-ms-incomplete)).
+
 ## Design principles
 
 These principles drive every design decision recorded in this document. They are listed in priority order: in case of conflict, the higher one wins.
@@ -119,8 +129,6 @@ All the points that are not decided or not covered yet are listed here, and only
 | ID | Subject | Section | Owner | Issue |
 | --- | --- | --- | --- | --- |
 | <a id="op-epbs"></a>[OP-EPBS](mapping/03-DefaultModelStructure.md#open-points) | EPBS perspective: only its place in the default model structure exists | [Default model structure](mapping/03-DefaultModelStructure.md#open-points) | SLA | — |
-| <a id="op-constraints"></a>[OP-CONSTRAINTS](mapping/01-ArcadiaElement.md#open-points) | Constraints attached to elements (free text, guards and time or change events of transitions, scenarios, pre and post conditions of capabilities) | [ArcadiaElement](mapping/01-ArcadiaElement.md#open-points), [Capability](mapping/18-Capability.md#open-points), [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA | — |
-| <a id="op-pv-shared"></a>[OP-PV-SHARED](mapping/04-Packages.md#open-points) | Shared property values: values defined in a Property Value Pkg and applied to elements by reference | [Packages](mapping/04-Packages.md#open-points), [Property values](mapping/20-PropertyValues.md#open-points) | SLA | — |
 | <a id="op-rec"></a>[OP-REC](mapping/05-Component.md#open-points) | Reuse of elements (REC/RPL, definitions and usages), abstract and generalized components, generalization between capabilities | [Component](mapping/05-Component.md#open-points), [Capability](mapping/18-Capability.md#open-points) | SLA | — |
 | <a id="op-phys"></a>[OP-PHYS](mapping/06-NodeAndBehaviorComponents.md#open-points) | Physical Links and Physical Ports of Node Components, Physical Paths | [Node and Behavior Components](mapping/06-NodeAndBehaviorComponents.md#open-points) | SLA | — |
 | <a id="op-scenarios"></a>[OP-SCENARIOS](mapping/08-Function.md#open-points) | Scenarios, and their relationship with Functional Chains (keep separate, merge or unify?) | [Function](mapping/08-Function.md#open-points) | SLA | — |
@@ -138,10 +146,9 @@ All the points that are not decided or not covered yet are listed here, and only
 | <a id="op-port-alloc-type"></a>[OP-PORT-ALLOC-TYPE](mapping/13-ComponentPort.md#open-points) | `allocatedFunctionPorts` of `ComponentPort` is typed by `ExchangeItem`: its name says function ports, its type says exchange items. Rename it, retype it, or keep it? | [Component Port](mapping/13-ComponentPort.md#open-points) | SLA | — |
 | <a id="op-interfaces"></a>[OP-INTERFACES](mapping/13-ComponentPort.md#open-points) | Interfaces, provided and required interfaces, and their impact on Component Ports | [Component Port](mapping/13-ComponentPort.md#open-points) | SLA | — |
 | <a id="op-data"></a>[OP-DATA](mapping/16-ExchangeItem.md#open-points) | Data modeling, the fields of Exchange Items (exchange mechanism, exchange item elements), the realization of Exchange Items and of the other data elements, and the "Predefined Types" package created by default in Data | [Exchange Item](mapping/16-ExchangeItem.md#open-points) | SLA | — |
-| <a id="op-cap"></a>[OP-CAP](mapping/18-Capability.md#open-points) | Capabilities: pre and post conditions, inheritance, extends and includes | [Capability](mapping/18-Capability.md#open-points) | SLA | [#35](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/35) |
-| <a id="op-mission"></a>[OP-MISSION](mapping/19-Mission.md#open-points) | Missions: only in System Analysis? | [Mission](mapping/19-Mission.md#open-points) | SLA | — |
 | <a id="op-ms-nature"></a>[OP-MS-NATURE](mapping/25-ModesAndStates.md#open-points) | Where the nature (mode or state) is stored: on the machine, as now, or on each state? Arcadia says that a machine holds modes only or states only, not how this is stored | [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA, with TGS | [#82](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82) |
-| <a id="op-ms-item"></a>[OP-MS-ITEM](mapping/25-ModesAndStates.md#open-points) | Trigger functional exchanges without exchange item (most of them in Capella models) and trigger functions: create an item named after the exchange or the function, or leave the trigger to the modeler? Depends on the data modeling ([OP-DATA](mapping/16-ExchangeItem.md#open-points)) | [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA, with TWE | [#82](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82) |
+| <a id="op-ms-item"></a>[OP-MS-ITEM](mapping/25-ModesAndStates.md#open-points) | (1) Trigger functional exchanges without exchange item (most of them in Capella models) and trigger functions: create an item named after the exchange or the function, or leave the trigger to the modeler? Depends on the data modeling ([OP-DATA](mapping/16-ExchangeItem.md#open-points)). (2) Two functional exchanges that carry the same exchange item to the same port give the same `accept` ([MS-08](mapping/25-ModesAndStates.md#ms-08)): how is the received event told apart (needed to execute the machine), and how is the trigger exchange kept (traceability)? | [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA, with TWE | [#82](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/82) |
+| <a id="op-ms-incomplete"></a>[OP-MS-INCOMPLETE](mapping/25-ModesAndStates.md#open-points) | Transitions whose trigger or guard in Capella is not formally written: no trigger, a trigger kept as `doc` (free text, time and change events, operations), or a guard kept as `doc`. Without a trigger they fire when their source state completes; without their guard they fire whatever the condition. Leave them without a mark, as now, mark them, or write them so that they do not fire? The transitions that have no trigger on purpose (initial, completion, `dispatch`, join) are not concerned. To be settled with the execution of the models | [Modes and States](mapping/25-ModesAndStates.md#open-points) | SLA, with TGS | [#103](https://github.com/eclipse-capella/arcadia-sysmlv2-lib/issues/103) |
 
 ## Candidates for an evolution of the method
 
