@@ -17,7 +17,7 @@
 
 | ID | Capella concept | Capella metamodel | Treatment | In SysML v2 | Meaning | Rationale |
 | --- | --- | --- | --- | --- | --- | --- |
-| <a id="fe-01"></a>FE-01 | Functional Exchange (Interaction in Operational Analysis) | `fa::FunctionalExchange` | Library | `flow def FunctionalExchange :> ArcadiaElement`, used as `flow x : FunctionalExchange from <output port> to <input port>;` | A possible interaction between a source function and a destination function, that transmits exchange items through their output and input ports | P1: a functional exchange is a flow |
+| <a id="fe-01"></a>FE-01 | Functional Exchange (Interaction in Operational Analysis) | `fa::FunctionalExchange` | Library | `flow def FunctionalExchange :> ArcadiaElement`, used as `flow x : FunctionalExchange from <output port> to <input port>;`, owned by the nearest common ancestor of its two functions | A possible interaction between a source function and a destination function, that transmits exchange items through their output and input ports | P1: a functional exchange is a flow |
 | <a id="fe-02"></a>FE-02 | Exchanged item | `fa::FunctionalExchange.exchangedItems` | Library | the payload of the flow, declared with `of`: `flow x : FunctionalExchange of <exchange item> from <output port> to <input port>;` | The exchange item carried by the exchange | P1: the standard `payload` of a flow; it is redefined in the library so that it is typed by `ExchangeItem` |
 | <a id="fe-03"></a>FE-03 | Source | derived `fa::FunctionalExchange.sourceFunctionOutputPort` | Library | `end source : Function`; the usage starts from an `out` parameter ([FPORT-02](09-FunctionPort.md#fport-02)) | The function, and its output port, from which the exchange starts | P1 |
 | <a id="fe-04"></a>FE-04 | Target | derived `fa::FunctionalExchange.targetFunctionInputPort` | Library | `end target : Function`; the usage ends on an `in` parameter ([FPORT-01](09-FunctionPort.md#fport-01)) | The function, and its input port, where the exchange ends | P1 |
@@ -34,10 +34,10 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 			// FE-01: a functional exchange between two function ports (FE-03, FE-04)
 			// FE-02: the exchange item it carries
 			flow 'Motion Data' : FunctionalExchange of 'Motion Vector'
-				from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+				from 'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
 			// FE-06: a functional exchange that carries several exchange items
 			flow 'Optical Data' : FunctionalExchange
-				from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2 {
+				from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2' {
 				ref item :> payload : 'Raw Optical Data X' [0..*];
 				ref item :> payload : 'Raw Optical Data Y' [0..*];
 			}

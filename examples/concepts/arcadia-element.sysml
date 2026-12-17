@@ -25,4 +25,9 @@ package ArcadiaElementConceptExample {
 		// ELEM-09: property value
 		attribute 'Mass' = 0.4 [kg];
 	}
+	part 'Sensor Board' : Component {
+		// ELEM-17: traces drawn by the modeler, a generic trace and a justification link
+		dependency from 'Sensor Board' to 'Optical Sensor Unit';
+		dependency from 'Sensor Board' to 'Optical Sensor Unit'::Mass { doc /* Justification link */ }
+	}
 }
