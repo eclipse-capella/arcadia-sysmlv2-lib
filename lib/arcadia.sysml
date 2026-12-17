@@ -16,7 +16,6 @@ library package Arcadia {
     private doc /* Version 0.4.0 */
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
-	private import KerML::FeatureDirectionKind;
 	private import StandardViewDefinitions::*;
 
 	abstract occurrence def ArcadiaElement {
@@ -70,10 +69,24 @@ library package Arcadia {
 	}
 
     port def ComponentPort :> ArcadiaElement {
-		private doc /* A generic Arcadia Component Port, used across all Arcadia engineering perspectives. */
-        attribute portDirection : FeatureDirectionKind;
-		ref item allocatedFunctionPorts: ExchangeItem [*];
+		private doc /* A generic Arcadia Component Port, used across all Arcadia engineering perspectives.
+		 * The direction of the port is given by its directed features. A port has one directed feature for each Exchange Item
+		 * that goes through it: 'out item <name> : <exchange item> [0..*];' or 'in item <name> : <exchange item> [0..*];'.
+		 * A direction of the port that no Exchange Item covers yet has a generic feature: 'out [0..*] : ExchangeItem;'
+		 * for an output port, 'in [0..*] : ExchangeItem;' for an input port, both for a bidirectional port. */
+		ref item providedInterfaces: Interface [*];
+		ref item requiredInterfaces: Interface [*];
     }
+
+	allocation def FunctionPortAllocation :> ArcadiaElement {
+		private doc /* A generic Arcadia allocation of a function port to a component port: what goes through the function port
+		 * of a function performed by a component goes through this port of the component.
+		 * It is owned by the component that owns the component port, as a port cannot own an allocation, and is written
+		 * 'allocation : FunctionPortAllocation allocate <performed function>.<function port> to <component port>;'.
+		 * The function ports allocated to a component port are derived by tooling from these allocations. */
+		end functionPort : ExchangeItem;
+		end componentPort : ComponentPort;
+	}
 
     interface def ComponentExchange :> ArcadiaElement {
     	private doc /* A generic Component Exchange, used across all Arcadia engineering perspectives.
@@ -142,6 +155,12 @@ library package Arcadia {
 		private doc /* A generic Arcadia ExchangeItem, used across all Arcadia engineering perspectives.
 		 * An Exchange Item of a model is an item definition that specializes ExchangeItem:
 		 * 'item def <name> :> ExchangeItem;'. */
+	}
+
+	item def Interface :> ArcadiaElement {
+		private doc /* A generic Arcadia Interface, used across all Arcadia engineering perspectives: a set of Exchange Items
+		 * that Component Ports provide or require (see providedInterfaces and requiredInterfaces of ComponentPort). */
+		ref item exchangeItems: ExchangeItem [*];
 	}
 
 	occurrence def Capability :> ArcadiaElement {
