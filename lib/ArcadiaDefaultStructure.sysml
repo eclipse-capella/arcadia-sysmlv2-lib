@@ -21,6 +21,11 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 	private import Arcadia::*;
 	private import ModelingMetadata::*;
 	private import KerML::FeatureDirectionKind;
+	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
 	
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {
@@ -33,6 +38,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Activity' : Function;
 		} // package Functions
 		package Capabilities {
@@ -59,6 +65,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate OA::Functions::'Root Activity' to self;
 			}
@@ -88,6 +95,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate SA::Functions::'Root Function' to self;
 			}
@@ -119,6 +127,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate LA::Functions::'Root Function' to self;
 			}
@@ -148,6 +157,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function;
 		} // package Functions
 		package Capabilities {
