@@ -1,6 +1,6 @@
 # Modes and States
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Views](21-Views.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Interface](22-Interface.md) | Next: [Scenario](26-Scenario.md)
 
 Arcadia distinguishes two concepts. A **mode** is a behavior expected from the system, in conditions it chooses; a **state** is a behavior undergone, imposed by the environment or by a change of the system itself. A machine holds modes only, or states only, never both; an element (system, component, actor, entity) can own several machines, active at the same time.
 
