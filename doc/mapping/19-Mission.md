@@ -41,7 +41,7 @@ From [`examples/concepts/capability.sysml`](../../examples/concepts/capability.s
 
 - A mission can contain sub-missions ([MIS-04](#mis-04)), as Arcadia allows. Capella does not offer it.
 - Missions are placed in the `Capabilities` package of the engineering perspective (see [STRUCT-05](03-DefaultModelStructure.md#struct-05)).
-- A `Mission` can be used in the Operational Analysis (operational missions), the System Analysis, the Logical Architecture and the Physical Architecture (system missions). The EPBS has no missions: it only describes Configuration Items. Capella only has missions in the System Analysis: a migration creates missions there only.
+- A `Mission` can be used in the Operational Analysis (operational missions), the System Analysis, the Logical Architecture and the Physical Architecture (system missions). The EPBS has no missions: it only describes Configuration Items. Capella only has missions in the System Analysis.
 
 ## Tooling requirements
 

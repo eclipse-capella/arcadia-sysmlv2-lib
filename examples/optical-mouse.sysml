@@ -83,9 +83,9 @@ occurrence def <SE> OpticalMouseModel {
 	   	    		//Corresponds to the description field in Capella
 	        		doc description /*Interpret raw optical data into motion vectors.*/
 	            	//Corresponds to a Capella Function Output Port that carries several Exchange Items: a generic port and one typed subset for each Exchange Item
-	            	out FOP1 [0..*] : ExchangeItem;
-	            	ref item :> FOP1 : 'Raw Optical Data X' [0..*];
-	            	ref item :> FOP1 : 'Raw Optical Data Y' [0..*];
+	            	out 'FOP 1' [0..*] : ExchangeItem;
+	            	ref item :> 'FOP 1' : 'Raw Optical Data X' [0..*];
+	            	ref item :> 'FOP 1' : 'Raw Optical Data Y' [0..*];
 	            	// Corresponds to a Capella Function Realization: this Logical Function realizes the System Function 'Move Cursor'.
 	            	// The Realization is owned by the realizing element, which is designated by 'self'.
 	            	allocation : Realization allocate SA::Functions::'Root Function'.'Move Cursor' to self;
@@ -97,29 +97,29 @@ occurrence def <SE> OpticalMouseModel {
 	        	}
 
 	   	    	action 'Transform Raw Optical Data' : Function {
-	   	    		in FIP2 [0..*] : ExchangeItem;
-	   	    		ref item :> FIP2 : 'Raw Optical Data X' [0..*];
-	   	    		ref item :> FIP2 : 'Raw Optical Data Y' [0..*];
+	   	    		in 'FIP 2' [0..*] : ExchangeItem;
+	   	    		ref item :> 'FIP 2' : 'Raw Optical Data X' [0..*];
+	   	    		ref item :> 'FIP 2' : 'Raw Optical Data Y' [0..*];
 	   	    		// This Logical Function also realizes the System Function 'Move Cursor' (a System Function can be realized by several Logical Functions).
 	   	    		allocation : Realization allocate SA::Functions::'Root Function'.'Move Cursor' to self;
 	   	    		// A Function Output Port that carries one Exchange Item is typed by it
-	   	    		out FOP3 : 'Motion Vector';
+	   	    		out 'FOP 3' : 'Motion Vector';
 	   	    	}
 
 	   	    	action 'Update Pointer Position' : Function {
-	   	    		in FIP4 : 'Motion Vector';
+	   	    		in 'FIP 4' : 'Motion Vector';
 	   	    	}
 
-	   	    	// A Functional Exchange that carries several Exchange Items: one typed subset of its payload for each Exchange Item.
+	   	    	// A Functional Exchange that carries several Exchange Items (FE-06, migrated models only): one typed subset of its payload for each Exchange Item.
 	   	    	flow 'Optical Data' : FunctionalExchange
-	   	    		from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2 {
+	   	    		from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2' {
 	   	    		ref item :> payload : 'Raw Optical Data X' [0..*];
 	   	    		ref item :> payload : 'Raw Optical Data Y' [0..*];
 	   	    	}
 
 	   	    	// A Functional Exchange that carries one Exchange Item declares it as its payload.
 	   	    	flow 'Motion Data' : FunctionalExchange of 'Motion Vector'
-	   	    		from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+	   	    		from 'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
 
 
 	   	    	// An empty Functional Chain: no involvement (a placeholder, to be refined later)
@@ -231,7 +231,7 @@ occurrence def <SE> OpticalMouseModel {
 		               	out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 		               	:>> portDirection = FeatureDirectionKind::'out';
-		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.FOP1);
+		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.'FOP 1');
 	                }
 			 	}
 
@@ -248,7 +248,7 @@ occurrence def <SE> OpticalMouseModel {
 		               	in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 		               	:>> portDirection = FeatureDirectionKind::'in';
-		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.FIP2);
+		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.'FIP 2');
 	                }
 			 	}
 
@@ -273,7 +273,7 @@ occurrence def <SE> OpticalMouseModel {
 
 		package Requirements {
 			// 'R1' and 'R1.1' are the IDs (short names) of the requirements.
-			// Nesting only organizes the requirements, it is not a trace.
+			// A nested requirement is a sub-requirement: 'Movement Capture' requires 'Optical'.
 			requirement <'R1'> 'Movement Capture' {
 				doc /* The mouse shall capture the movement of the user. */
 				requirement <'R1.1'> Optical {

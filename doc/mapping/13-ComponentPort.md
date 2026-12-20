@@ -36,7 +36,7 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 					// CP-02: direction of the port
 					:>> portDirection = FeatureDirectionKind::'out';
 					// CP-04: function ports allocated to the component port
-					ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.FOP1);
+					ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.'FOP 1');
 				}
 ```
 
