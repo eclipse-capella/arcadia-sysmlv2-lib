@@ -43,7 +43,7 @@ occurrence def <MOUSE> 'Optical Mouse' {
 				action 'read movement' : FunctionalChain {
 					perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
 					perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
-					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
+					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
 				}
 				// CAP-03: a chain owned elsewhere is referenced
 				ref action :>> involvedFunctionalChains = ('Root Function'.'diagnostic chain');

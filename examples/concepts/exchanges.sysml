@@ -87,14 +87,11 @@ package ExchangesConceptExample {
 				port 'Cable Connector' : ComponentPort {
 					in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 					in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-					:>> portDirection = FeatureDirectionKind::'in';
-					ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.'FIP 2');
 				}
 				port 'Motion Output' : ComponentPort {
                     out item motionVector : 'Motion Vector' [0..*];
-                    :>> portDirection = FeatureDirectionKind::'out';
                 }
-				allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.FIP2 to 'Cable Connector';
+				allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.'FIP 2' to 'Cable Connector';
 				// CP-02: an output port that carries no exchange item yet
 				port 'Status Output' : ComponentPort {
 					out [0..*] : ExchangeItem;
@@ -121,7 +118,6 @@ package ExchangesConceptExample {
 				perform 'Root Function'.'Update Pointer Position';
 				port 'Motion Input' : ComponentPort {
 					in item motionVector : 'Motion Vector' [0..*];
-					:>> portDirection = FeatureDirectionKind::'in';
 				}
 			}
 			// CE-01: a component exchange between two component ports (CE-02, CE-03)

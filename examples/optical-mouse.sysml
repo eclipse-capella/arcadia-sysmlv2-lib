@@ -137,7 +137,7 @@ occurrence def <SE> OpticalMouseModel {
 	   	    	action 'move pointer' : FunctionalChain {
 	   	    		perform action 'read movement' references Capabilities::'Move Cursor on Screen'.'read movement' :> referencedFunctionalChains;
 	   	    		perform action 'Update Pointer Position' references 'Root Function'.'Update Pointer Position' :> involvedFunctions;
-	   	    		flow :> 'Motion Data', involvedFunctionalExchanges of 'Motion Vector' from 'read movement'.'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+	   	    		flow :> 'Motion Data', involvedFunctionalExchanges of 'Motion Vector' from 'read movement'.'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
 	   	    	}
 
 	   	    	// A Capella Logical Data Flow Blank diagram: a view usage typed by the Arcadia view definition LDFB (short name of
@@ -172,7 +172,7 @@ occurrence def <SE> OpticalMouseModel {
 				action 'read movement' : FunctionalChain {
 					perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
 					perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
-					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
+					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
 				}
 
 				// A Scenario owned by the Capability: the Capella scenario of functional exchanges between components (SC-01).
@@ -186,7 +186,7 @@ occurrence def <SE> OpticalMouseModel {
 					}
 					// A message that carries a functional exchange is a flow that specializes it (SC-05).
 					flow 'Optical Data' :> 'Root Function'.'Optical Data'
-						from 'Optical Sensor Unit'.'Capture Movement'.FOP1 to 'Mouse Controller'.'Transform Raw Optical Data'.FIP2;
+						from 'Optical Sensor Unit'.'Capture Movement'.'FOP 1' to 'Mouse Controller'.'Transform Raw Optical Data'.'FIP 2';
 					// The time axis is one chain of successions (SC-09).
 					succession first 'Optical Sensor Unit'.'Capture Movement' then 'Optical Data';
 					succession first 'Optical Data' then 'Mouse Controller'.'Transform Raw Optical Data';
@@ -216,8 +216,7 @@ occurrence def <SE> OpticalMouseModel {
    	    	item def 'Raw Optical Data X' :> ExchangeItem;
    	    	item def 'Raw Optical Data Y' :> ExchangeItem;
    	    	item def 'Motion Vector' :> ExchangeItem;
-		}
-		package Data {
+			
 			// A Capella Data Package, here with an exchange item
 			package 'Status Data' {
 				item def 'Battery Level' :> ExchangeItem;
@@ -250,10 +249,8 @@ occurrence def <SE> OpticalMouseModel {
 		               	// One directed feature for each Exchange Item that goes through the port
 		               	out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	:>> portDirection = FeatureDirectionKind::'out';
-		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Capture Movement'.'FOP 1');
 	                }
-	                allocation : FunctionPortAllocation allocate 'Capture Movement'.FOP1 to 'Cable Connector';
+	                allocation : FunctionPortAllocation allocate 'Capture Movement'.'FOP 1' to 'Cable Connector';
 			 	}
 
 				part 'Mouse Controller' : Component {
@@ -268,10 +265,8 @@ occurrence def <SE> OpticalMouseModel {
 	                port 'Cable Connector' : ComponentPort {
 		               	in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	:>> portDirection = FeatureDirectionKind::'in';
-		               	ref item :>> allocatedFunctionPorts = ('Root Function'.'Transform Raw Optical Data'.'FIP 2');
 	                }
-	                allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.FIP2 to 'Cable Connector';
+	                allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.'FIP 2' to 'Cable Connector';
 			 	}
 
 				// An interface between 2 components Ports
