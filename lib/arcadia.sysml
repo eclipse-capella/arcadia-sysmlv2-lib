@@ -13,7 +13,7 @@
  */
 
 library package Arcadia {
-    private doc /* Version 0.4.0 */
+    private doc /* Version 1.0.0 */
     private import ScalarValues::Boolean;
     private import ScalarValues::String;
 	private import StandardViewDefinitions::*;

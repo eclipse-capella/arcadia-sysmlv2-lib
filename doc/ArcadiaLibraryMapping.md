@@ -46,7 +46,7 @@ The Arcadia SysML v2 library provides an implementation of the Arcadia method in
 
 The definitions of the Arcadia concepts are those of the [Arcadia reference documents](https://mbse-capella.org/arcadia-reference.html) published on mbse-capella.org. When Capella differs from the method, the section of the concept says so.
 
-This document is aligned with Arcadia SysML v2 library version 0.4.0.
+This document is aligned with Arcadia SysML v2 library version 1.0.0.
 
 ## Purpose and audience
 
