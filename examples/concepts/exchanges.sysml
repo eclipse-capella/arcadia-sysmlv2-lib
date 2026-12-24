@@ -39,8 +39,10 @@ package ExchangesConceptExample {
 			}
 			// FE-01: a functional exchange between two function ports (FE-03, FE-04)
 			// FE-02: the exchange item it carries
-			flow 'Motion Data' : FunctionalExchange of 'Motion Vector'
-				from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+			flow 'Motion Data' : FunctionalExchange
+				from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4 {
+				ref item :>> payload : 'Motion Vector' [*];
+			}
 			// FE-06: a functional exchange that carries several exchange items
 			flow 'Optical Data' : FunctionalExchange
 				from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2 {
@@ -112,8 +114,7 @@ package ExchangesConceptExample {
 				flow of 'Raw Optical Data Y' from cp1.rawOpticalDataY to cp2.rawOpticalDataY;
 				// EA-01: the functional exchange allocated to the component exchange
 				allocation : ExchangeAllocation allocate 'Root Function'.'Optical Data' to self;
-				// EA-01: an exchange that declares its exchange item with "of" (FE-02) is allocated in the same way; the pilot implementation
-				// reports a known warning on it (see ci/known-warnings.txt)
+				// EA-01: an exchange that carries one exchange item (FE-02) is allocated in the same way
 				allocation : ExchangeAllocation allocate 'Root Function'.'Motion Data' to self;
 			}
 		}
