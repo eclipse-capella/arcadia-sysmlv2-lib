@@ -12,8 +12,8 @@ None. A function port is a native parameter of the action.
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="fport-01"></a>FPORT-01 | Function Input Port | `fa::FunctionInputPort`, owned by the function (`activity::AbstractAction.inputs`) | Native | `in` parameter of the action, typed by the exchange item it carries ([FPORT-03](#fport-03)) | A place where the function receives something from other functions | P1: recreating port objects would be far from the SysML v2 intent; action parameters are displayed as ports |
 | <a id="fport-02"></a>FPORT-02 | Function Output Port | `fa::FunctionOutputPort`, owned by the function (`activity::AbstractAction.outputs`) | Native | `out` parameter of the action, typed by the exchange item it carries ([FPORT-03](#fport-03)) | A place where the function sends something to other functions | Same as [FPORT-01](#fport-01) |
-| <a id="fport-03"></a>FPORT-03 | Exchange item of a port | `fa::FunctionInputPort.incomingExchangeItems`, `fa::FunctionOutputPort.outgoingExchangeItems` | Native | the type of the parameter: `out FOP1 : <exchange item>;`. A port that carries no exchange item yet is `out FOP1 [0..*] : ExchangeItem;` | The exchange item that the port receives or sends | P1: a parameter is typed by what goes through it |
-| <a id="fport-04"></a>FPORT-04 | Several exchange items on a port | same as [FPORT-03](#fport-03) | Native | `out FOP1 [0..*] : ExchangeItem;` and, beside it, one typed subset for each exchange item: `ref item :> FOP1 : <exchange item> [0..*];` | The exchange items that the port may receive or send, not necessarily together | P5: a parameter has a single type; the port of Capella is kept as one parameter (see Decisions and [ME-ITEMS](../ArcadiaLibraryMapping.md#me-items)) |
+| <a id="fport-03"></a>FPORT-03 | Exchange item of a port | `fa::FunctionInputPort.incomingExchangeItems`, `fa::FunctionOutputPort.outgoingExchangeItems` | Native | the type of the parameter: `out 'FOP 1' : <exchange item>;`. A port that carries no exchange item yet is `out 'FOP 1' [0..*] : ExchangeItem;` | The exchange item that the port receives or sends | P1: a parameter is typed by what goes through it |
+| <a id="fport-04"></a>FPORT-04 | Several exchange items on a port | same as [FPORT-03](#fport-03) | Native | `out 'FOP 1' [0..*] : ExchangeItem;` and, beside it, one typed subset for each exchange item: `ref item :> 'FOP 1' : <exchange item> [0..*];` | The exchange items that the port may receive or send, not necessarily together | P5: a parameter has a single type; the port of Capella is kept as one parameter (see Decisions and [ME-ITEMS](../ArcadiaLibraryMapping.md#me-items)) |
 
 ## Example
 
@@ -21,25 +21,25 @@ From [`examples/concepts/function.sysml`](../../examples/concepts/function.sysml
 
 ```
 			action 'Capture Movement' : Function {
-				// FPORT-02: an output port named FOP1; FPORT-03: it carries the exchange item 'Raw Optical Data'
-				out FOP1 : 'Raw Optical Data';
+				// FPORT-02: an output port named 'FOP 1'; FPORT-03: it carries the exchange item 'Raw Optical Data'
+				out 'FOP 1' : 'Raw Optical Data';
 			}
 			action 'Transform Raw Optical Data' : Function {
-				// FPORT-01: an input port named FIP1
-				in FIP1 : 'Raw Optical Data';
+				// FPORT-01: an input port named 'FIP 1'
+				in 'FIP 1' : 'Raw Optical Data';
 			}
 ```
 
-`FOP1` is the name of the port in Capella. It is typed by the exchange item that it carries. An exchange item is declared once, in the data package, and it types the ports and the exchanges that carry it, as in Arcadia.
+`FOP 1` is the name of the port in Capella. It is typed by the exchange item that it carries. An exchange item is declared once, in the data package, and it types the ports and the exchanges that carry it, as in Arcadia.
 
 From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sysml), validated with the SysML v2 pilot implementation.
 
 ```
 			action 'Capture Movement' : Function {
 				// FPORT-04: a function port that carries several exchange items
-				out FOP1 [0..*] : ExchangeItem;
-				ref item :> FOP1 : 'Raw Optical Data X' [0..*];
-				ref item :> FOP1 : 'Raw Optical Data Y' [0..*];
+				out 'FOP 1' [0..*] : ExchangeItem;
+				ref item :> 'FOP 1' : 'Raw Optical Data X' [0..*];
+				ref item :> 'FOP 1' : 'Raw Optical Data Y' [0..*];
 			}
 ```
 

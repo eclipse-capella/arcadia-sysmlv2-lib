@@ -6,7 +6,7 @@
 
 ```
     port def ComponentPort :> ArcadiaElement {
-		private doc /* A generic Arcadia Component Port, used across all Arcadia engineering perspectives.
+		private doc /* A generic Arcadia Component Port, used in the Operational Analysis, the System Analysis and the Logical and Physical Architectures (not in the EPBS).
 		 * The direction of the port is given by its directed features. A port has one directed feature for each Exchange Item
 		 * that goes through it: 'out item <name> : <exchange item> [0..*];' or 'in item <name> : <exchange item> [0..*];'.
 		 * A direction of the port that no Exchange Item covers yet has a generic feature: 'out [0..*] : ExchangeItem;'
@@ -56,7 +56,7 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 						out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 					}
 					// CP-04: a function port of a performed function is allocated to the component port; the allocation is owned by the component
-					allocation : FunctionPortAllocation allocate 'Capture Movement'.FOP1 to 'Sensor Output';
+					allocation : FunctionPortAllocation allocate 'Capture Movement'.'FOP 1' to 'Sensor Output';
 				}
 				// CE-08: the port of the component is delegated to a port of its sub-component, exchange item by exchange item
 				bind 'Cable Connector'.rawOpticalDataX = 'Image Sensor'.'Sensor Output'.rawOpticalDataX;
@@ -92,8 +92,9 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 - **Allocation of a function port** ([CP-04](#cp-04)). It is an allocation typed by `FunctionPortAllocation`, written as the allocation of a functional exchange to a component exchange ([EA-01](14-ExchangeAllocation.md#ea-01)). Its two ends are feature chains to the function port and to the component port: any tool can navigate from one to the other in the model. As a connection, the allocation relates occurrences; it neither imposes a transfer nor binds the values of the two ports. A port usage cannot own an allocation (see limitations): the allocation is owned by the component that owns the port, and the port is its target. The function port is reached through the function that the component performs (`'Capture Movement'.FOP1`), not through the function of the functional breakdown: the allocation holds for this component. It cannot be derived from the allocations of functional exchanges to component exchanges, because a port can be allocated before any exchange exists.
 - Not retained for [CP-04](#cp-04): a reference of the port to its function ports, `ref item allocatedFunctionPorts: ExchangeItem [*]` set with `= (<function port>, ...)` (an earlier choice: a function port is a parameter, so the expression designates the exchange items that go through it, not the port; it binds values, as a `bind` between the parameter and an item of the port would); and a dependency between the two ports (it relates the model elements, but it only says that they are related, where Arcadia speaks of an allocation).
 - The provided and required interfaces of a port ([CP-06](#cp-06)) are described in the [IF section](22-Interface.md), with an example.
+- A component port of a hosted component is made accessible through a physical port of its hosting component: see [PHYS-02](23-PhysicalLinksAndPaths.md#phys-02).
 - In the Operational Analysis, a Capella communication mean links two entities directly, without ports. In SysML v2 an interface links two ports: the two component ports exist in the model, as in the other engineering perspectives, and tooling may hide them in the Operational Analysis. This is the choice already made for the interactions between activities (see the Decisions of the [FE section](11-FunctionalExchange.md#decisions)).
-- Node Components have physical ports, not component ports (see [OP-PHYS](../ArcadiaLibraryMapping.md#op-phys)).
+- Node Components have physical ports, not component ports (see the [PHYS section](23-PhysicalLinksAndPaths.md)).
 
 ## Tooling requirements
 
@@ -107,4 +108,4 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 
 ## Open points
 
-[OP-PHYS](../ArcadiaLibraryMapping.md#op-phys) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+None.

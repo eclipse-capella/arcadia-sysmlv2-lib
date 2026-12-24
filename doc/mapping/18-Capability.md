@@ -25,10 +25,10 @@
 | <a id="cap-05"></a>CAP-05 | Missions that exploit the capability | derived `ctx::Capability.purposeMissions` | Derived | computed from the missions that list the capability in `exploitedCapabilities` ([MIS-02](19-Mission.md#mis-02)) | The missions that the capability contributes to | The link is stored once, on the mission, as in Capella |
 | <a id="cap-06"></a>CAP-06 | Pre-condition and post-condition | `interaction::AbstractCapability.preCondition`, `postCondition` | Deferred – [OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints) | none | Conditions before and after the capability | In Capella they are references to constraints, and constraints are not covered yet |
 | <a id="cap-07"></a>CAP-07 | Included capabilities | `interaction::AbstractCapability.includes` (derived: `includedAbstractCapabilities`) | Library | `ref occurrence includedCapabilities: Capability[*]`, set with `ref occurrence :>> includedCapabilities = (...)` | The capabilities that the capability uses: they are always needed to provide it | P3: in Arcadia a capability can use other capabilities, which it references |
-| <a id="cap-08"></a>CAP-08 | Scenarios of a capability | `interaction::AbstractCapability.ownedScenarios` | Deferred – [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios) | none | The scenarios that describe the capability | Scenarios are not covered yet |
+| <a id="cap-08"></a>CAP-08 | Scenarios of a capability | `interaction::AbstractCapability.ownedScenarios` | Native | `action <name> : Scenario`, owned by the capability (see [SC-01](26-Scenario.md#sc-01)) | The scenarios that describe the capability | P1: an action usage in the capability, with the content of the scenario (see the SC section) |
 | <a id="cap-09"></a>CAP-09 | Available in modes and states | `interaction::AbstractCapability.availableInStates` | Native | `allocate <capability> to <mode or state>;`, written in the component (see [MS-14](25-ModesAndStates.md#ms-14)) | The modes and states in which the capability is available | No new concept (P1). A capability is an occurrence and cannot be performed, as functions and chains are (see the decisions of [Modes and States](25-ModesAndStates.md#decisions)) |
 | <a id="cap-10"></a>CAP-10 | Extended capabilities and extension points | `interaction::AbstractCapability.extends`, `abstractCapabilityExtensionPoints` | Not translated – legacy | none | An optional capability that complements another one, at a given extension point | P3: inherited from the UML use case; SysML v2 has no counterpart |
-| <a id="cap-11"></a>CAP-11 | Generalization between capabilities | `interaction::AbstractCapability.superGeneralizations` | Deferred – [OP-REC](../ArcadiaLibraryMapping.md#op-rec) | none | A capability that inherits from another one | A reuse mechanism: to be decided with the reuse of elements |
+| <a id="cap-11"></a>CAP-11 | Generalization between capabilities | `interaction::AbstractCapability.superGeneralizations` | Not translated – replaced by REC/RPL | none | A capability that inherits from another one | P4: absent from the method; reuse is expressed with REC/RPL (see [Replicable Elements](27-ReplicableElements.md)) |
 
 ## Example
 
@@ -43,9 +43,9 @@ From [`examples/concepts/capability.sysml`](../../examples/concepts/capability.s
 				ref part :>> involvedComponents = (system.'Optical Sensor Unit', system.'Mouse Controller');
 				// CAP-03: a chain owned by the capability is involved by construction
 				action 'read movement' : FunctionalChain {
-					ref :>> involvedFunctionalExchanges = ('Root Function'.'Optical Data');
-					perform 'Root Function'.'Capture Movement' :> involvedFunctions;
-					perform 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
+					perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
 				}
 				// CAP-03: a chain owned elsewhere is referenced
 				ref action :>> involvedFunctionalChains = ('Root Function'.'diagnostic chain');
@@ -60,6 +60,8 @@ From [`examples/concepts/capability.sysml`](../../examples/concepts/capability.s
 - **Included capabilities.** A capability references the capabilities that it includes. The included capabilities stay where they are owned, since a capability can be included by several capabilities.
 - **Functional chains owned by a capability.** In Capella a functional chain (or an operational process) is owned either by a function or by a capability. The same structure is kept: a `FunctionalChain` action usage can be owned by a `Function` or by a `Capability` occurrence usage (an occurrence usage can own action usages). Nothing is added to the library for this.
 - **Stored once.** A chain owned by the capability is involved by construction. `involvedFunctionalChains` only references the chains owned elsewhere, in a function or in another capability.
+- **Capella involvements.** A functional chain owned by a capability becomes an action usage owned by the capability. The Capella involvement from that capability to its own chain is not translated: it is implied by the ownership. An involvement to a chain owned elsewhere becomes an entry of `involvedFunctionalChains`.
+- **Involved elements are listed, not performed.** A capability lists the functions, the chains and the components it involves with the reference features of the library (`ref action :>> involvedFunctions = (...)`). It does not perform them: a `perform` would state that the capability executes the function, which Arcadia does not say. A Functional Chain, which is a behavior, uses `perform ... references` for each appearance of a function (see the [Functional Chain](10-FunctionalChain.md#decisions) section).
 - **Migration.** A functional chain owned by a capability becomes an action usage owned by the capability. The Capella involvement from that capability to its own chain is not migrated: it is implied by the ownership. An involvement to a chain owned elsewhere becomes an entry of `involvedFunctionalChains`.
 - Capabilities of the Logical and Physical Architectures are generally the same as those of the System Analysis. They are supported, because a model does not always have an Operational Analysis and a System Analysis.
 
@@ -76,4 +78,4 @@ None.
 
 ## Open points
 
-[OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints), [OP-REC](../ArcadiaLibraryMapping.md#op-rec), [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints), [OP-SCENARIOS](../ArcadiaLibraryMapping.md#op-scenarios) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).

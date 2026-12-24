@@ -14,13 +14,22 @@
 // The root functions and root components are created with the Realization allocations that Capella creates by default
 // between consecutive perspectives (see doc/ArcadiaLibraryMapping.md).
 occurrence def <My_Model_Short_Name> 'My Model Name' {
-    private doc /* Version 0.4.0 */
+    private doc /* Version 1.0.0 */
 	metadata ArcadiaPackage {
 		engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering;
 	}
 	private import Arcadia::*;
 	private import ModelingMetadata::*;
-	
+
+	// STRUCT-15: the definitions of the Replicable Elements Collections, outside the perspectives
+	package 'Replicable Elements';
+	private import KerML::FeatureDirectionKind;
+	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
+
 	package <OA> 'Operational Analysis' {
 		metadata ArcadiaPackage {
 			engineeringPerspective = ArcadiaEngineeringPerspective::OperationalAnalysis;
@@ -32,6 +41,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Activity' : Function;
 		} // package Functions
 		package Capabilities {
@@ -58,6 +68,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate OA::Functions::'Root Activity' to self;
 			}
@@ -87,6 +98,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate SA::Functions::'Root Function' to self;
 			}
@@ -118,6 +130,7 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		 */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 			action 'Root Function' : Function {
 				allocation : Realization allocate LA::Functions::'Root Function' to self;
 			}
@@ -142,23 +155,17 @@ occurrence def <My_Model_Short_Name> 'My Model Name' {
 		metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::EPBS; }
 		doc
 		/* Defines the configuration of the system as delivered to the customer.
-		 * Describes the breakdown of end products, including deliverable items, versions, and traceability to physical components and requirements.
+		 * Describes the breakdown of end products into configuration items, with their number of copies, and their
+		 * traceability to the physical components, physical links and physical ports they realize.
 		 * Supports verification, acceptance, and product management.
+		 * The EPBS has no functions, interfaces or data: only configuration items, capabilities and requirements.
 		 */
-		package Functions {
-			private import Data::*;
-			action 'Root Function' : Function;
-		} // package Functions
 		package Capabilities {
-			private import Functions::*;
 			private import Structure::*;
 		} // package Capabilities
-		package Interfaces;
-		package Data;
 		package Structure {
-			private import Data::*;
-			private import Functions::*;
-			part system : Component {
+			part system : ConfigurationItem {
+				:>> kind = ConfigurationItemKind::SystemCI;
 				allocation : Realization allocate PA::Structure::system to self;
 			}
 		} // package Structure

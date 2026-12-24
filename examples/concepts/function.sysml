@@ -13,22 +13,28 @@
 package FunctionConceptExample {
 	private import Arcadia::*;
 
-	package Data {
+	package Interfaces {
 		item def 'Raw Optical Data' :> ExchangeItem;
 	}
 
 	package Functions {
-		private import Data::*;
+		private import Interfaces::*;
 		// FUNC-01: a function
 		action 'Root Function' : Function {
 			// FUNC-02: sub-functions are nested action usages typed by Function
 			action 'Capture Movement' : Function {
-				// FPORT-02: an output port named FOP1; FPORT-03: it carries the exchange item 'Raw Optical Data'
-				out FOP1 : 'Raw Optical Data';
+				// FPORT-02: an output port named 'FOP 1'; FPORT-03: it carries the exchange item 'Raw Optical Data'
+				out 'FOP 1' : 'Raw Optical Data';
 			}
 			action 'Transform Raw Optical Data' : Function {
-				// FPORT-01: an input port named FIP1
+				// FPORT-01: an input port named 'FIP 1'
+				in 'FIP 1' : 'Raw Optical Data';
+			}
+			// FUNC-03: a routing function is a function typed by one of the five routing definitions
+			action 'Duplicate Raw Optical Data' : DuplicateFunction {
 				in FIP1 : 'Raw Optical Data';
+				out FOP1 : 'Raw Optical Data';
+				out FOP2 : 'Raw Optical Data';
 			}
 		}
 	}

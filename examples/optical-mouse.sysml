@@ -74,6 +74,7 @@ occurrence def <SE> OpticalMouseModel {
 		Serves as a bridge between system needs and physical design. */
 		package Functions {
 			private import Data::*;
+			private import Interfaces::*;
 
 			action 'Root Function' : Function {
 				allocation : Realization allocate SA::Functions::'Root Function' to self;
@@ -82,9 +83,9 @@ occurrence def <SE> OpticalMouseModel {
 	   	    		//Corresponds to the description field in Capella
 	        		doc description /*Interpret raw optical data into motion vectors.*/
 	            	//Corresponds to a Capella Function Output Port that carries several Exchange Items: a generic port and one typed subset for each Exchange Item
-	            	out FOP1 [0..*] : ExchangeItem;
-	            	ref item :> FOP1 : 'Raw Optical Data X' [0..*];
-	            	ref item :> FOP1 : 'Raw Optical Data Y' [0..*];
+	            	out 'FOP 1' [0..*] : ExchangeItem;
+	            	ref item :> 'FOP 1' : 'Raw Optical Data X' [0..*];
+	            	ref item :> 'FOP 1' : 'Raw Optical Data Y' [0..*];
 	            	// Corresponds to a Capella Function Realization: this Logical Function realizes the System Function 'Move Cursor'.
 	            	// The Realization is owned by the realizing element, which is designated by 'self'.
 	            	allocation : Realization allocate SA::Functions::'Root Function'.'Move Cursor' to self;
@@ -96,29 +97,31 @@ occurrence def <SE> OpticalMouseModel {
 	        	}
 
 	   	    	action 'Transform Raw Optical Data' : Function {
-	   	    		in FIP2 [0..*] : ExchangeItem;
-	   	    		ref item :> FIP2 : 'Raw Optical Data X' [0..*];
-	   	    		ref item :> FIP2 : 'Raw Optical Data Y' [0..*];
+	   	    		in 'FIP 2' [0..*] : ExchangeItem;
+	   	    		ref item :> 'FIP 2' : 'Raw Optical Data X' [0..*];
+	   	    		ref item :> 'FIP 2' : 'Raw Optical Data Y' [0..*];
 	   	    		// This Logical Function also realizes the System Function 'Move Cursor' (a System Function can be realized by several Logical Functions).
 	   	    		allocation : Realization allocate SA::Functions::'Root Function'.'Move Cursor' to self;
 	   	    		// A Function Output Port that carries one Exchange Item is typed by it
-	   	    		out FOP3 : 'Motion Vector';
+	   	    		out 'FOP 3' : 'Motion Vector';
 	   	    	}
 
 	   	    	action 'Update Pointer Position' : Function {
-	   	    		in FIP4 : 'Motion Vector';
+	   	    		in 'FIP 4' : 'Motion Vector';
 	   	    	}
 
-	   	    	// A Functional Exchange that carries several Exchange Items: one typed subset of its payload for each Exchange Item.
+	   	    	// A Functional Exchange that carries several Exchange Items (FE-06, migrated models only): one typed subset of its payload for each Exchange Item.
 	   	    	flow 'Optical Data' : FunctionalExchange
-	   	    		from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2 {
+	   	    		from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2' {
 	   	    		ref item :> payload : 'Raw Optical Data X' [0..*];
 	   	    		ref item :> payload : 'Raw Optical Data Y' [0..*];
 	   	    	}
 
-	   	    	// A Functional Exchange that carries one Exchange Item declares it as its payload.
-	   	    	flow 'Motion Data' : FunctionalExchange of 'Motion Vector'
-	   	    		from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+	   	    	// A Functional Exchange that carries one Exchange Item redefines its payload.
+	   	    	flow 'Motion Data' : FunctionalExchange
+	   	    		from 'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4' {
+	   	    		ref item :>> payload : 'Motion Vector' [*];
+	   	    	}
 
 
 	   	    	// An empty Functional Chain: no involvement (a placeholder, to be refined later)
@@ -129,16 +132,12 @@ occurrence def <SE> OpticalMouseModel {
 	   	    		action 'Filter Noise' : Function;
 				}
 				
-	   	    	// A composite Functional Chain: it references the chain 'read movement' owned by the Capability 'Move Cursor on Screen' as a step of its sequence, and is assembled with
+	   	    	// A composite Functional Chain: it references the chain 'read movement' owned by the Capability 'Move Cursor on Screen', and is assembled with
 	   	    	// 'Update Pointer Position' by the exchange 'Motion Data', which starts from a function inside the referenced chain
 	   	    	action 'move pointer' : FunctionalChain {
-	   	    		ref :>> involvedFunctionalExchanges = ('Motion Data');
-	   	    		perform Capabilities::'Move Cursor on Screen'.'read movement' :> referencedFunctionalChains;
-	   	    		perform 'Root Function'.'Update Pointer Position' :> involvedFunctions;
-
-	   	    		succession first start then Capabilities::'Move Cursor on Screen'.'read movement';
-	   	    		succession first Capabilities::'Move Cursor on Screen'.'read movement'.'Transform Raw Optical Data' then 'Root Function'.'Update Pointer Position';
-	   	    		succession first 'Root Function'.'Update Pointer Position' then done;
+	   	    		perform action 'read movement' references Capabilities::'Move Cursor on Screen'.'read movement' :> referencedFunctionalChains;
+	   	    		perform action 'Update Pointer Position' references 'Root Function'.'Update Pointer Position' :> involvedFunctions;
+	   	    		flow :> 'Motion Data', involvedFunctionalExchanges of 'Motion Vector' from 'read movement'.'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
 	   	    	}
 
 	   	    	// A Capella Logical Data Flow Blank diagram: a view usage typed by the Arcadia view definition LDFB (short name of
@@ -171,13 +170,26 @@ occurrence def <SE> OpticalMouseModel {
 				// by a Function or by a Capability). A chain owned by the Capability is involved by construction:
 				// involvedFunctionalChains only lists the chains owned elsewhere.
 				action 'read movement' : FunctionalChain {
-					ref :>> involvedFunctionalExchanges = ('Root Function'.'Optical Data');
-					perform 'Root Function'.'Capture Movement' :> involvedFunctions;
-					perform 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
+					perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
+				}
 
-					succession first start then 'Root Function'.'Capture Movement';
-					succession first 'Root Function'.'Capture Movement' then 'Root Function'.'Transform Raw Optical Data';
-					succession first 'Root Function'.'Transform Raw Optical Data' then done;
+				// A Scenario owned by the Capability: the Capella scenario of functional exchanges between components (SC-01).
+				// A lifeline is a reference to a component (SC-02); it inherits the functions that the component performs (SC-04).
+				action '[ES] Read movement' : Scenario {
+					ref part 'Optical Sensor Unit' :> system.'Optical Sensor Unit' {
+						perform action :>> 'Root Function'.'Capture Movement';
+					}
+					ref part 'Mouse Controller' :> system.'Mouse Controller' {
+						perform action :>> 'Root Function'.'Transform Raw Optical Data';
+					}
+					// A message that carries a functional exchange is a flow that specializes it (SC-05).
+					flow 'Optical Data' :> 'Root Function'.'Optical Data'
+						from 'Optical Sensor Unit'.'Capture Movement'.'FOP 1' to 'Mouse Controller'.'Transform Raw Optical Data'.'FIP 2';
+					// The time axis is one chain of successions (SC-09).
+					succession first 'Optical Sensor Unit'.'Capture Movement' then 'Optical Data';
+					succession first 'Optical Data' then 'Mouse Controller'.'Transform Raw Optical Data';
 				}
 			}
 
@@ -203,15 +215,17 @@ occurrence def <SE> OpticalMouseModel {
    	    	// A Capella Exchange Item: an item definition that specializes ExchangeItem
    	    	item def 'Raw Optical Data X' :> ExchangeItem;
    	    	item def 'Raw Optical Data Y' :> ExchangeItem;
-			// A Capella Data Package
+   	    	item def 'Motion Vector' :> ExchangeItem;
+			
+			// A Capella Data Package, here with an exchange item
 			package 'Status Data' {
 				item def 'Battery Level' :> ExchangeItem;
 			}
-   	    	item def 'Motion Vector' :> ExchangeItem;
 		}
 		package Structure {
 			private import Functions::*;
 			private import Data::*;
+			private import Interfaces::*;
 			// A Capella Component Package (here for actors)
 			package 'External Actors' {
 				part technician : Component {
@@ -235,9 +249,8 @@ occurrence def <SE> OpticalMouseModel {
 		               	// One directed feature for each Exchange Item that goes through the port
 		               	out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	ref item :>> providedInterfaces = (Interfaces::'Optical Data');
 	                }
-	                allocation : FunctionPortAllocation allocate 'Capture Movement'.FOP1 to 'Cable Connector';
+	                allocation : FunctionPortAllocation allocate 'Capture Movement'.'FOP 1' to 'Cable Connector';
 			 	}
 
 				part 'Mouse Controller' : Component {
@@ -252,9 +265,8 @@ occurrence def <SE> OpticalMouseModel {
 	                port 'Cable Connector' : ComponentPort {
 		               	in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
-		               	ref item :>> requiredInterfaces = (Interfaces::'Optical Data');
 	                }
-	                allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.FIP2 to 'Cable Connector';
+	                allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.'FIP 2' to 'Cable Connector';
 			 	}
 
 				// An interface between 2 components Ports
@@ -278,7 +290,7 @@ occurrence def <SE> OpticalMouseModel {
 
 		package Requirements {
 			// 'R1' and 'R1.1' are the IDs (short names) of the requirements.
-			// Nesting only organizes the requirements, it is not a trace.
+			// A nested requirement is a sub-requirement: 'Movement Capture' requires 'Optical'.
 			requirement <'R1'> 'Movement Capture' {
 				doc /* The mouse shall capture the movement of the user. */
 				requirement <'R1.1'> Optical {
@@ -339,13 +351,19 @@ occurrence def <SE> OpticalMouseModel {
 				    doc description /*Printed circuit board hosting the mouse electronics and software.*/
 				    allocation : Deployment allocate system.'Optical Sensor Module' to self;
 				    allocation : Deployment allocate system.'Mouse Firmware' to self;
+				    // A Physical Port: a point of connection of the node, not oriented
+				    port 'Board Connector' : PhysicalPort;
 				}
 
 				// Another Physical Node Component: the Node 'Mouse PCB' is deployed on it, instead of being contained in it.
 				part 'Mouse Casing' : NodeComponent {
 				    doc description /*Casing of the mouse, which hosts the printed circuit board.*/
 				    allocation : Deployment allocate system.'Mouse PCB' to self;
+				    port 'Cable Outlet' : PhysicalPort;
 				}
+
+				// A Physical Link between the Physical Ports of two Node Components
+				interface 'Internal Wiring' : PhysicalLink connect 'Mouse PCB'.'Board Connector' to 'Mouse Casing'.'Cable Outlet';
 	        }
 		}
 		package Requirements;
@@ -354,20 +372,27 @@ occurrence def <SE> OpticalMouseModel {
 	package <EPBS> 'EPBS Architecture' {
 		metadata ArcadiaPackage {engineeringPerspective = ArcadiaEngineeringPerspective::EPBS;}
 		doc /* Defines the configuration of the system as delivered to the customer.
-		Describes the breakdown of end products, including deliverable items, versions, and traceability to physical components and requirements.
+		Describes the breakdown of end products into configuration items, and their traceability to physical components.
 		Supports verification, acceptance, and product management. */
-		package Functions {
-			private import Data::*;
-			action 'Root Function' : Function;
-		}
 		package Capabilities;
-		package Interfaces;
-		package Data;
 		package Structure {
-			private import Data::*;
-			private import Functions::*;
-			part system : Component {
+			part system : ConfigurationItem {
+				:>> kind = ConfigurationItemKind::SystemCI;
 				allocation : Realization allocate PA::Structure::system to self;
+				part <'PCBA-01'> 'Electronic Board' : ConfigurationItem {
+					doc description /*The printed circuit board, with its sensor module, delivered as one item.*/
+					:>> kind = ConfigurationItemKind::HWCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse PCB' to self;
+					allocation : Realization allocate PA::Structure::system.'Optical Sensor Module' to self;
+				}
+				part <'FW-01'> Firmware : ConfigurationItem {
+					:>> kind = ConfigurationItemKind::CSCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse Firmware' to self;
+				}
+				part Casing : ConfigurationItem {
+					:>> kind = ConfigurationItemKind::COTSCI;
+					allocation : Realization allocate PA::Structure::system.'Mouse Casing' to self;
+				}
 			}
 		}
 		package Requirements;

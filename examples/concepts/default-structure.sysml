@@ -13,12 +13,22 @@
 // STRUCT-01: the top-level element of the model, with a name and a short name
 occurrence def <MOUSE> 'Optical Mouse' {
 	private import Arcadia::*;
+	private import ModelingMetadata::*;
+	// the standard types and units that the data model and the property values use
+	private import ScalarValues::*;
+	private import ISQ::*;
+	private import SI::*;
+	private import MeasurementReferences::*;
+	private import Quantities::*;
 	metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemEngineering; }
+
+	// STRUCT-15: the definitions of the Replicable Elements Collections, outside the perspectives
+	package 'Replicable Elements';
 
 	// STRUCT-02: one package per engineering perspective (here two of the five)
 	package <SA> 'System Analysis' {
 		metadata ArcadiaPackage { engineeringPerspective = ArcadiaEngineeringPerspective::SystemAnalysis; }
-		// STRUCT-03 to STRUCT-09: the same six packages in every perspective
+		// STRUCT-03 to STRUCT-09: the same six packages in every perspective but the EPBS
 		package Functions {
 			// STRUCT-11: root function
 			action 'Root Function' : Function;

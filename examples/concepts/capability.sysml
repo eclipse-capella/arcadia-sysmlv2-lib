@@ -15,9 +15,9 @@ occurrence def <MOUSE> 'Optical Mouse' {
 	package <SA> 'System Analysis' {
 		package Functions {
 			action 'Root Function' : Function {
-				action 'Capture Movement' : Function { out FOP1 [0..*] : ExchangeItem; }
-				action 'Transform Raw Optical Data' : Function { in FIP2 [0..*] : ExchangeItem; }
-				flow 'Optical Data' : FunctionalExchange from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
+				action 'Capture Movement' : Function { out 'FOP 1' [0..*] : ExchangeItem; }
+				action 'Transform Raw Optical Data' : Function { in 'FIP 2' [0..*] : ExchangeItem; }
+				flow 'Optical Data' : FunctionalExchange from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
 				// a chain owned by a function
 				action 'diagnostic chain' : FunctionalChain;
 			}
@@ -41,9 +41,9 @@ occurrence def <MOUSE> 'Optical Mouse' {
 				ref part :>> involvedComponents = (system.'Optical Sensor Unit', system.'Mouse Controller');
 				// CAP-03: a chain owned by the capability is involved by construction
 				action 'read movement' : FunctionalChain {
-					ref :>> involvedFunctionalExchanges = ('Root Function'.'Optical Data');
-					perform 'Root Function'.'Capture Movement' :> involvedFunctions;
-					perform 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
+					perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
+					flow :> 'Root Function'.'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
 				}
 				// CAP-03: a chain owned elsewhere is referenced
 				ref action :>> involvedFunctionalChains = ('Root Function'.'diagnostic chain');
