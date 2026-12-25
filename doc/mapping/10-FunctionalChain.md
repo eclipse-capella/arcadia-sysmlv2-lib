@@ -29,7 +29,7 @@
 | <a id="fc-10"></a>FC-10 | Available in modes and states | `fa::FunctionalChain.availableInStates` | Native | `perform <chain> [0..*];`, written in the mode or state (see [MS-14](25-ModesAndStates.md#ms-14)) | The modes and states in which the chain is available | No new concept (P1) |
 | <a id="fc-11"></a>FC-11 | Link between two involvements of the same function | `fa::FunctionalChainInvolvementLink` whose `involved` element is a function | Native | `bind <reference>.<function reference> = <reference>.<function reference>;` | Two referenced chains are joined by a function that belongs to both | P1: a binding states that the two references designate the same thing |
 | <a id="fc-12"></a>FC-12 | Control nodes | `fa::ControlNode` (kinds OR, AND, ITERATE) | Native | control nodes between successions. The form follows the links of the node: one incoming link and several outgoing links give a `decide` (OR) or a `fork` (AND); several incoming links and one outgoing link give a `merge` (OR) or a `join` (AND). ITERATE gives a pair of nodes, an entry `merge` and an exit `decide` whose first branch leads back to the entry (`merge <name>;` and `decide <name>;`) | Parallelism, alternative or iteration between sequences of functions | P1: SysML v2 control flow |
-| <a id="fc-13"></a>FC-13 | Exchanged items of an involvement link | `fa::FunctionalChainInvolvementLink.exchangedItems` | Native | one typed subset of the payload for each exchange item, owned by the link: `ref item :> payload : <exchange item> [0..*];`. A link of an exchange that declares its exchange item with `of` repeats it: `flow :> <exchange>, involvedFunctionalExchanges of <exchange item> from ... to ...;` | Among the exchange items of the exchange, those that the chain is concerned with | P1: same writing as for the exchange items of a functional exchange ([FE-06](11-FunctionalExchange.md#fe-06)). The subsets are a convention read by tooling: the link also inherits the exchange items that the exchange declares, and the language does not remove them |
+| <a id="fc-13"></a>FC-13 | Exchanged items of an involvement link | `fa::FunctionalChainInvolvementLink.exchangedItems` | Native | one typed subset of the payload for each exchange item, owned by the link: `ref item :> payload : <exchange item> [0..*];`. | Among the exchange items of the exchange, those that the chain is concerned with | P1: same writing as for the exchange items of a functional exchange ([FE-06](11-FunctionalExchange.md#fe-06)). The subsets are a convention read by tooling: the link also inherits the exchange items that the exchange declares, and the language does not remove them |
 | <a id="fc-14"></a>FC-14 | Condition of a sequence link | `fa::SequenceLink.condition` | Native | the guard of the succession that leaves a `decide`: `if <expression> then <step>;`. A condition on a link that leaves an AND node is not translated: the method does not say what it means | The condition for the sequence to be realized | P1: SysML v2 guard |
 | <a id="fc-15"></a>FC-15 | Involvement links associated with a sequence link | `fa::SequenceLink.links` | Not translated – rarely used | none | The involvement links that a sequence link refers to | P4 |
 
@@ -44,7 +44,7 @@ From [`examples/concepts/functional-chain.sysml`](../../examples/concepts/functi
 				perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
 				perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
 				// FC-03: an involved functional exchange, between two references
-				flow :> 'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
+				flow :> 'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
 			}
 
 			// FC-02: a function referenced twice (the chain starts from it and comes back to it)
@@ -53,9 +53,9 @@ From [`examples/concepts/functional-chain.sysml`](../../examples/concepts/functi
 				perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
 				perform action 'Update Pointer Position' references 'Root Function'.'Update Pointer Position' :> involvedFunctions;
 				perform action 'Capture Movement 2' references 'Root Function'.'Capture Movement' :> involvedFunctions;
-				flow :> 'Optical Data', involvedFunctionalExchanges from 'Capture Movement 1'.FOP1 to 'Transform Raw Optical Data'.FIP2;
-				flow :> 'Motion Data', involvedFunctionalExchanges from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
-				flow :> 'Sensitivity Setting', involvedFunctionalExchanges from 'Update Pointer Position'.FOP5 to 'Capture Movement 2'.FIP6;
+				flow :> 'Optical Data', involvedFunctionalExchanges from 'Capture Movement 1'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
+				flow :> 'Motion Data', involvedFunctionalExchanges from 'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
+				flow :> 'Sensitivity Setting', involvedFunctionalExchanges from 'Update Pointer Position'.'FOP 5' to 'Capture Movement 2'.'FIP 6';
 			}
 
 			// FC-04: a composite chain references another chain
@@ -63,7 +63,7 @@ From [`examples/concepts/functional-chain.sysml`](../../examples/concepts/functi
 				perform action 'read movement' references 'Root Function'.'read movement' :> referencedFunctionalChains;
 				perform action 'Update Pointer Position' references 'Root Function'.'Update Pointer Position' :> involvedFunctions;
 				// a link that starts from a function inside the referenced chain
-				flow :> 'Motion Data', involvedFunctionalExchanges from 'read movement'.'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4;
+				flow :> 'Motion Data', involvedFunctionalExchanges from 'read movement'.'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
 			}
 
 			// FC-11: two referenced chains joined by a function that belongs to both
@@ -125,7 +125,7 @@ From [`examples/concepts/functional-chain.sysml`](../../examples/concepts/functi
 				attribute isMoving : Boolean;
 				perform action 'Capture Movement' references 'Root Function'.'Capture Movement' :> involvedFunctions;
 				perform action 'Transform Raw Optical Data' references 'Root Function'.'Transform Raw Optical Data' :> involvedFunctions;
-				flow :> 'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2 {
+				flow :> 'Optical Data', involvedFunctionalExchanges from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2' {
 					// FC-13: among the exchange items of the exchange, the link only carries this one
 					ref item :> payload : 'Raw Optical Data X' [0..*];
 					// FC-08: exchange context
@@ -173,7 +173,7 @@ From [`examples/concepts/functional-chain.sysml`](../../examples/concepts/functi
 - A guarded succession has to be named, or written as `if condition then step;` right after the `decide`: `succession first a if condition then b;` without a name is rejected by the pilot implementation.
 - The feature `involvedFunctionalExchanges` of the library is a plain `ref` typed by the flow definition, not a `ref flow`: a flow usage must have exactly two ends, and `ref flow` without `from ... to ...` is rejected by the pilot implementation ("Cannot have more than two ends").
 - The exchanged items of a link are typed subsets of the payload, owned by the link ([FC-13](#fc-13)). The link also inherits the subsets of the functional exchange it specializes: the exchanged items of the link are the subsets that it owns. A link that owns none says nothing about the exchange items. This only matters for a functional exchange that carries several exchange items, which comes from a migration (see the Decisions of the [FE section](11-FunctionalExchange.md#decisions)).
-- When the functional exchange declares its exchange item as its payload (`of <exchange item>`, [FE-02](11-FunctionalExchange.md#fe-02)), the link repeats it. Without it, the link inherits the payload twice, from the exchange and from `involvedFunctionalExchanges`, and the pilot implementation reports a duplicate member name.
+- A link of an exchange that carries one exchange item ([FE-02](11-FunctionalExchange.md#fe-02)) inherits the payload of the exchange: it does not repeat the exchange item.
 
 ## Open points
 

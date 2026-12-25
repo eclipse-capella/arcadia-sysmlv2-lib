@@ -114,11 +114,11 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 ```
 			// EI-02: the exchange mechanism, stated by the functional exchange
 			flow 'Position Report' : FunctionalExchange, EventMechanism
-				from 'Track Position'.FOP1 to 'Display Position'.FIP3 {
+				from 'Track Position'.'FOP 1' to 'Display Position'.'FIP 3' {
 				ref item :>> payload : 'Status Report' [*];
 			}
 			flow 'Position Query' : FunctionalExchange, OperationMechanism
-				from 'Display Position'.FOP4 to 'Track Position'.FIP2 {
+				from 'Display Position'.'FOP 4' to 'Track Position'.'FIP 2' {
 				ref item :>> payload : 'Position Request' [*];
 			}
 ```

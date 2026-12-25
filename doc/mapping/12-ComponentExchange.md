@@ -64,7 +64,7 @@ From [`examples/concepts/exchanges.sysml`](../../examples/concepts/exchanges.sys
 						out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 					}
 					// CP-04: a function port of a performed function is allocated to the component port; the allocation is owned by the component
-					allocation : FunctionPortAllocation allocate 'Capture Movement'.FOP1 to 'Sensor Output';
+					allocation : FunctionPortAllocation allocate 'Capture Movement'.'FOP 1' to 'Sensor Output';
 				}
 				// CE-08: the port of the component is delegated to a port of its sub-component, exchange item by exchange item
 				bind 'Cable Connector'.rawOpticalDataX = 'Image Sensor'.'Sensor Output'.rawOpticalDataX;
@@ -108,8 +108,8 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 
 - [CE-04](#ce-04): tooling can propose the exchange items of the allocated functional exchanges, and report the differences.
 - [CE-05](#ce-05): the allocated functional exchanges of a component exchange are computed from the allocations.
-- [CE-07](#ce-07): category links between components follow the rules given for functions ([FE-05](11-FunctionalExchange.md#fe-05)).
 - [CE-08](#ce-08): the bindings between a port of a component and a port of one of its sub-components are displayed as one delegation link. Tooling replaces a binding between two ports by bindings between their features when exchange items are added to them. It reports a delegation between two features that do not have the same direction, a port that carries no exchange item and is delegated to several ports, and an exchange item of a port that is delegated to several ports.
+- [CE-07](#ce-07): category links between components follow the rules given for functions ([FE-05](11-FunctionalExchange.md#fe-05)).
 
 ## SysML v2 limitations
 
@@ -118,4 +118,4 @@ From [`examples/concepts/exchange-item.sysml`](../../examples/concepts/exchange-
 
 ## Open points
 
-[OP-CATEGORIES](../ArcadiaLibraryMapping.md#op-categories) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-MECHANISM](../ArcadiaLibraryMapping.md#op-mechanism) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).

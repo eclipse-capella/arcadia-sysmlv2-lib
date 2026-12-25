@@ -34,10 +34,7 @@ package FunctionalChainConceptExample {
 				ref item :> 'FIP 2' : 'Raw Optical Data Y' [0..*];
 				out 'FOP 3' [0..*] : ExchangeItem;
 			}
-			action 'Update Pointer Position' : Function { 
-				in 'FIP 4' [0..*] : ExchangeItem;
-				out 'FOP 5' [0..*] : ExchangeItem;
-			}
+			action 'Update Pointer Position' : Function { in 'FIP 4' [0..*] : ExchangeItem; out 'FOP 5' [0..*] : ExchangeItem; }
 			action 'Log Movement' : Function;
 			action 'Check Surface' : Function;
 

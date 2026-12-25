@@ -1,6 +1,6 @@
 # Replicable Elements (REC/RPL)
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Modes and States](25-ModesAndStates.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Scenario](26-Scenario.md) | Next: [EPBS](28-EPBS.md)
 
 ## Library definition
 

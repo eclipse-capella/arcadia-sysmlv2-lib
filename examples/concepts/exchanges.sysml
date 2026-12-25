@@ -88,9 +88,6 @@ package ExchangesConceptExample {
 					in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 					in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
 				}
-				port 'Motion Output' : ComponentPort {
-                    out item motionVector : 'Motion Vector' [0..*];
-                }
 				allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.'FIP 2' to 'Cable Connector';
 				// CP-02: an output port that carries no exchange item yet
 				port 'Status Output' : ComponentPort {
@@ -113,6 +110,9 @@ package ExchangesConceptExample {
 				}
 				// CE-08: a delegation between two ports that carry no exchange item yet
 				bind 'Status Output' = 'Status Monitor'.'Status Output';
+				port 'Motion Output' : ComponentPort {
+					out item motionVector : 'Motion Vector' [0..*];
+				}
 			}
 			part 'Pointer Driver' : Component {
 				perform 'Root Function'.'Update Pointer Position';
@@ -133,8 +133,7 @@ package ExchangesConceptExample {
 			interface usb : ComponentExchange
 				connect 'Mouse Controller'.'Motion Output' to 'Pointer Driver'.'Motion Input' {
 				flow of 'Motion Vector' from cp1.motionVector to cp2.motionVector;
-				// EA-01: an exchange that declares its exchange item with "of" (FE-02) is allocated in the same way; the pilot implementation
-				// reports a known warning on it (see ci/known-warnings.txt)
+				// EA-01: an exchange that carries one exchange item (FE-02) is allocated in the same way
 				allocation : ExchangeAllocation allocate 'Root Function'.'Motion Data' to self;
 			}
 		}

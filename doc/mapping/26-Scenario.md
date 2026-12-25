@@ -1,6 +1,6 @@
 # Scenario
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Modes and States](25-ModesAndStates.md) | Next: [EPBS](28-EPBS.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Modes and States](25-ModesAndStates.md) | Next: [Replicable Elements](27-ReplicableElements.md)
 
 ## Library definition
 
@@ -81,15 +81,15 @@ From [`examples/concepts/scenario.sysml`](../../examples/concepts/scenario.sysml
 				// between the function ports reached through the lifelines
 				// SC-15: the message follows the mode on the time axis, so it happens during the mode
 				flow 'Optical Data' :> 'Root Function'.'Optical Data', 'Mouse Controller'.tracking.timeEnclosedOccurrences
-					from 'Optical Sensor Unit'.'Capture Movement'.FOP1 to 'Mouse Controller'.'Transform Raw Optical Data'.FIP2 {
+					from 'Optical Sensor Unit'.'Capture Movement'.'FOP 1' to 'Mouse Controller'.'Transform Raw Optical Data'.'FIP 2' {
 					// SC-19: exchange context
 					assert constraint 'exchange context' { isMoving }
 				}
 				// SC-05: the same exchange a second time
 				flow 'Optical Data 2' :> 'Root Function'.'Optical Data'
-					from 'Optical Sensor Unit'.'Capture Movement'.FOP1 to 'Mouse Controller'.'Transform Raw Optical Data 2'.FIP2;
+					from 'Optical Sensor Unit'.'Capture Movement'.'FOP 1' to 'Mouse Controller'.'Transform Raw Optical Data 2'.'FIP 2';
 				flow 'Motion Data' :> 'Root Function'.'Motion Data'
-					from 'Mouse Controller'.'Transform Raw Optical Data'.FOP3 to 'Mouse Controller'.'Update Pointer Position'.FIP4;
+					from 'Mouse Controller'.'Transform Raw Optical Data'.'FOP 3' to 'Mouse Controller'.'Update Pointer Position'.'FIP 4';
 
 				// SC-09: one total order: a succession from each element of the time axis to the next one
 				succession first 'Optical Data' then 'Mouse Controller'.'Transform Raw Optical Data';

@@ -1,6 +1,6 @@
 # Physical Ports, Links and Paths
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Interface](22-Interface.md) | Next: [Modes and States](25-ModesAndStates.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Interface](22-Interface.md) | Next: [Data model](24-DataModel.md)
 
 ## Library definition
 
@@ -62,7 +62,7 @@
 | <a id="phys-07"></a>PHYS-07 | Components crossed by a physical path | `cs::PhysicalPathInvolvement` designating a part (derived: `involvedComponent`) | Derived | none | The components that the path goes through | Computed from the ends of the physical links of the path: storing them would repeat it |
 | <a id="phys-08"></a>PHYS-08 | Physical Path Reference | `cs::PhysicalPathReference` (derived: `referencedPhysicalPath`) | Library | an entry of `involvedLinksAndPaths` ([PHYS-06](#phys-06)), at its place in the order of the path | A physical path reuses another physical path | P3. Same possibility as for functional chains ([FC-04](10-FunctionalChain.md#fc-04)). One single list keeps the place of a reused path among the physical links |
 | <a id="phys-09"></a>PHYS-09 | Physical Link End | `cs::PhysicalLinkEnd` | Deferred – [OP-REC](../ArcadiaLibraryMapping.md#op-rec) | none | End of a physical link that designates a port through a part, for reused components | Linked to the reuse of components |
-| <a id="phys-10"></a>PHYS-10 | Physical Link Category | `cs::PhysicalLinkCategory` | Deferred – [OP-CATEGORIES](../ArcadiaLibraryMapping.md#op-categories) | none | Group of physical links | Treated with the other categories |
+| <a id="phys-10"></a>PHYS-10 | Physical Link Category | `cs::PhysicalLinkCategory` | Library | `ExchangeCategory`, the definition used for functional and component exchanges ([FE-05](11-FunctionalExchange.md#fe-05), [CE-07](12-ComponentExchange.md#ce-07)): `metadata x : ExchangeCategory about <physical link>, <physical link>;`, owned by the `Structure` package of the engineering perspective | Group of physical links | P3: one definition for all the categories |
 | <a id="phys-11"></a>PHYS-11 | Realization of a physical link or of a physical path | `cs::PhysicalLinkRealization`, `cs::PhysicalPathRealization` | Library | `Realization`, owned by the realizing physical link or physical path (see [REAL-01](15-Realization.md#real-01)) | A physical link or path realizes a physical link or path of the previous engineering perspective | A physical link and a physical path are `ArcadiaElement` usages: they are realized like any other element |
 | <a id="phys-12"></a>PHYS-12 | Realization of a physical port | `cs::PhysicalPortRealization` | Deferred – [OP-PORT-REAL](../ArcadiaLibraryMapping.md#op-port-real) | none | A physical port realizes a physical port of the previous engineering perspective | A port usage cannot own an allocation (see SysML v2 limitations) |
 | <a id="phys-13"></a>PHYS-13 | Function ports allocated to a physical port | `information::PortAllocation`, owned by the physical port | Not translated – legacy | none | Function ports allocated directly to a physical port | Capella advises against it: function ports are allocated to component ports ([CP-04](13-ComponentPort.md#cp-04)) |
@@ -164,4 +164,4 @@ From [`examples/concepts/physical.sysml`](../../examples/concepts/physical.sysml
 
 ## Open points
 
-[OP-HW-INTERFACE](../ArcadiaLibraryMapping.md#op-hw-interface), [OP-PORT-REAL](../ArcadiaLibraryMapping.md#op-port-real), [OP-CATEGORIES](../ArcadiaLibraryMapping.md#op-categories), [OP-REC](../ArcadiaLibraryMapping.md#op-rec) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+[OP-HW-INTERFACE](../ArcadiaLibraryMapping.md#op-hw-interface), [OP-PORT-REAL](../ArcadiaLibraryMapping.md#op-port-real), [OP-REC](../ArcadiaLibraryMapping.md#op-rec) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
