@@ -32,9 +32,9 @@ package FunctionConceptExample {
 			}
 			// FUNC-03: a routing function is a function typed by one of the five routing definitions
 			action 'Duplicate Raw Optical Data' : DuplicateFunction {
-				in FIP1 : 'Raw Optical Data';
-				out FOP1 : 'Raw Optical Data';
-				out FOP2 : 'Raw Optical Data';
+				in 'FIP 1' : 'Raw Optical Data';
+				out 'FOP 1' : 'Raw Optical Data';
+				out 'FOP 2' : 'Raw Optical Data';
 			}
 		}
 	}

@@ -25,7 +25,7 @@
 | <a id="elem-09"></a>ELEM-09 | Property Values and Property Value Groups | `capellacore::CapellaElement.ownedPropertyValues`, `appliedPropertyValues`, `ownedPropertyValueGroups`, `appliedPropertyValueGroups` | Native | attribute usages (see the PV section) | User-defined values attached to an element | P1 |
 | <a id="elem-10"></a>ELEM-10 | Identifier | `modellingcore::ModelElement.id` | Native | `Element::aliasIds` of the SysML v2 element | Technical identifier of the element, set on every element | P1: the attribute that SysML v2 provides for identifiers given by other tools. P3: nothing is added to the library |
 | <a id="elem-11"></a>ELEM-11 | System identifier | `modellingcore::ModelElement.sid` | Not translated – out of library scope | none | Identifier of the element of another model from which the element was created, written by the system to subsystem transition | A technical trace of a transition tool, between two models |
-| <a id="elem-12"></a>ELEM-12 | Constraints | `modellingcore::ModelElement.ownedConstraints` | Deferred – [OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints) | none | Constraints attached to an element, often as free text | Not decided yet |
+| <a id="elem-12"></a>ELEM-12 | Constraints | `modellingcore::ModelElement.ownedConstraints` (`capellacore::Constraint`, `constrainedElements`) | Native | a constraint written as an expression: `assert constraint <name> { <expression> }`, owned by the element it constrains; a constraint written as text: `comment <name> about <constrained elements> /* <text> */` | An expectation to be fulfilled by one or several model elements | P1: a SysML v2 constraint is a Boolean expression. A text cannot be evaluated: it is a comment, and `about` designates the constrained elements, which can be several |
 | <a id="elem-13"></a>ELEM-13 | Features | `capellacore::CapellaElement.features` | Not translated – rarely used | none | Enumeration literals attached to an element | P4 |
 | <a id="elem-14"></a>ELEM-14 | Progress status enumeration | `capellacore::EnumerationPropertyType` `ProgressStatus` of the project | Not translated – replaced by [ELEM-07](#elem-07) | none | The list of status values that Capella offers | The values are given by `StatusKind` |
 | <a id="elem-15"></a>ELEM-15 | Model information | `capellacore::ModelInformation` (model version, references to libraries) | Not translated – tool data | none | Version of the model and references to the libraries it uses | Technical data of the Capella project. The libraries and the references between models are handled with the reuse of models ([OP-REC](../ArcadiaLibraryMapping.md#op-rec)) |
@@ -46,12 +46,18 @@ From [`examples/concepts/arcadia-element.sysml`](../../examples/concepts/arcadia
 		@StatusInfo {status = StatusKind::tbd;}
 		// ELEM-09: property value
 		attribute 'Mass' = 0.4 [kg];
+		// ELEM-12: a constraint written as an expression, owned by the element it constrains
+		assert constraint 'Light enough' { 'Mass' <= 0.5 [kg] }
 	}
 	part 'Sensor Board' : Component {
 		// ELEM-17: traces drawn by the modeler, a generic trace and a justification link
 		dependency from 'Sensor Board' to 'Optical Sensor Unit';
 		dependency from 'Sensor Board' to 'Optical Sensor Unit'::Mass { doc /* Justification link */ }
 	}
+	part 'Mouse Controller' : Component;
+	// ELEM-12: a constraint written as text: a comment about the constrained elements
+	comment 'Same supplier' about 'Optical Sensor Unit', 'Mouse Controller'
+		/* The sensor unit and the controller come from the same supplier. */
 ```
 
 ## Decisions
@@ -62,6 +68,7 @@ From [`examples/concepts/arcadia-element.sysml`](../../examples/concepts/arcadia
 - Default mapping of the Capella progress status to `StatusKind`: DRAFT = `tbd`, TO BE REVIEWED = `tbr`, TO BE DISCUSSED = `tbc`, REWORK NECESSARY = `open`, UNDER REWORK = `open`, REVIEWED OK = `done` (the literal is named REVIEWED in some models).
 - The elements realized by an element, and those that realize it, are not properties of the element: they are `Realization` allocations (see the REAL section).
 - **Identifier.** The Capella identifier is not an Arcadia concept, so the library has no property for it. It is kept in `aliasIds`, the attribute of every SysML v2 element that holds the identifiers given by other tools: the element can then be related to its Capella element, and the information that is not kept (for example the transition traces, see [REAL-05](15-Realization.md#real-05)) can still be found in the Capella model. `aliasIds` accepts several values: a component usage comes from a Capella component and from its part, and keeps both identifiers. The identifier is not used as the `elementId` of the SysML v2 element (one value only, and some old Capella identifiers are not UUIDs), nor as its short name (visible and editable by the user, and usable as a name). A model created directly in SysML v2 has no such identifier.
+- **Constraints** ([ELEM-12](#elem-12)). Arcadia defines a constraint as an expectation to be fulfilled by one or several model elements. A constraint that can be evaluated is a SysML v2 constraint, with its expression. A constraint written as text is a comment about the elements it constrains: a constraint without expression would be read as true by an analysis tool. Not retained: a requirement owned by the element (a `satisfy` would state that the element fulfils it), a constraint whose only content is a `doc`.
 - **System identifier.** `sid` is not translated: it designates an element of another model, not the element itself, so it is not added to `aliasIds`.
 - **Traces drawn by the modeler** ([ELEM-17](#elem-17)). A generic trace and a justification link of Capella only say that the modeler relates two elements. They are written as a native dependency, owned by the source element as in Capella, so that a tool can show it from the source. The dependency names its source element: `self` is not used, because a dependency relates model elements and `self` would designate the feature `self` of the standard library, the same for every trace. The justification link is kept apart with a `doc` on the dependency rather than with a definition of the library: the method does not give it a meaning that a tool could use (P3).
 
@@ -90,4 +97,4 @@ From [`examples/concepts/arcadia-element.sysml`](../../examples/concepts/arcadia
 
 ## Open points
 
-[OP-CONSTRAINTS](../ArcadiaLibraryMapping.md#op-constraints) (see the [open points register](../ArcadiaLibraryMapping.md#open-points-register)).
+None.

@@ -1,6 +1,6 @@
 # Data model
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Views](21-Views.md) | Next: [Modes and States](25-ModesAndStates.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Physical Ports, Links and Paths](23-PhysicalLinksAndPaths.md) | Next: [Modes and States](25-ModesAndStates.md)
 
 ## Library definition
 

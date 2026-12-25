@@ -137,7 +137,7 @@ occurrence def <SE> OpticalMouseModel {
 	   	    	action 'move pointer' : FunctionalChain {
 	   	    		perform action 'read movement' references Capabilities::'Move Cursor on Screen'.'read movement' :> referencedFunctionalChains;
 	   	    		perform action 'Update Pointer Position' references 'Root Function'.'Update Pointer Position' :> involvedFunctions;
-	   	    		flow :> 'Motion Data', involvedFunctionalExchanges of 'Motion Vector' from 'read movement'.'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
+	   	    		flow :> 'Motion Data', involvedFunctionalExchanges from 'read movement'.'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4';
 	   	    	}
 
 	   	    	// A Capella Logical Data Flow Blank diagram: a view usage typed by the Arcadia view definition LDFB (short name of
@@ -203,8 +203,11 @@ occurrence def <SE> OpticalMouseModel {
 		}
 		// A Capella Interface Package
 		package Interfaces {
-			private import Data::*;
 			package 'User Interfaces';
+   	    	// A Capella Exchange Item: an item definition that specializes ExchangeItem
+   	    	item def 'Raw Optical Data X' :> ExchangeItem;
+   	    	item def 'Raw Optical Data Y' :> ExchangeItem;
+   	    	item def 'Motion Vector' :> ExchangeItem;
 			// An Interface: a set of Exchange Items that Component Ports provide or require
 			item 'Optical Data' : Interface {
 				ref item :> exchangeItems : 'Raw Optical Data X' [0..*];
@@ -212,11 +215,6 @@ occurrence def <SE> OpticalMouseModel {
 			}
 		}
 		package Data {
-   	    	// A Capella Exchange Item: an item definition that specializes ExchangeItem
-   	    	item def 'Raw Optical Data X' :> ExchangeItem;
-   	    	item def 'Raw Optical Data Y' :> ExchangeItem;
-   	    	item def 'Motion Vector' :> ExchangeItem;
-			
 			// A Capella Data Package, here with an exchange item
 			package 'Status Data' {
 				item def 'Battery Level' :> ExchangeItem;
@@ -249,6 +247,7 @@ occurrence def <SE> OpticalMouseModel {
 		               	// One directed feature for each Exchange Item that goes through the port
 		               	out item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	out item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
+		               	ref item :>> providedInterfaces = (Interfaces::'Optical Data');
 	                }
 	                allocation : FunctionPortAllocation allocate 'Capture Movement'.'FOP 1' to 'Cable Connector';
 			 	}
@@ -265,6 +264,7 @@ occurrence def <SE> OpticalMouseModel {
 	                port 'Cable Connector' : ComponentPort {
 		               	in item rawOpticalDataX : 'Raw Optical Data X' [0..*];
 		               	in item rawOpticalDataY : 'Raw Optical Data Y' [0..*];
+		               	ref item :>> requiredInterfaces = (Interfaces::'Optical Data');
 	                }
 	                allocation : FunctionPortAllocation allocate 'Transform Raw Optical Data'.'FIP 2' to 'Cable Connector';
 			 	}

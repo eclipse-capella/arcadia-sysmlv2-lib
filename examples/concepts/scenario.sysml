@@ -31,21 +31,21 @@ package ScenarioConceptExample {
 		private import Data::*;
 		action 'Root Function' : Function {
 			action 'Capture Movement' : Function {
-				out FOP1 : 'Raw Optical Data';
+				out 'FOP 1' : 'Raw Optical Data';
 			}
 			action 'Transform Raw Optical Data' : Function {
-				in FIP2 : 'Raw Optical Data';
-				out FOP3 : 'Motion Vector';
+				in 'FIP 2' : 'Raw Optical Data';
+				out 'FOP 3' : 'Motion Vector';
 			}
 			action 'Update Pointer Position' : Function {
-				in FIP4 : 'Motion Vector';
+				in 'FIP 4' : 'Motion Vector';
 			}
 			flow 'Optical Data' : FunctionalExchange
-				from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2 {
+				from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2' {
 				ref item :>> payload : 'Raw Optical Data' [*];
 			}
 			flow 'Motion Data' : FunctionalExchange
-				from 'Transform Raw Optical Data'.FOP3 to 'Update Pointer Position'.FIP4 {
+				from 'Transform Raw Optical Data'.'FOP 3' to 'Update Pointer Position'.'FIP 4' {
 				ref item :>> payload : 'Motion Vector' [*];
 			}
 		}
@@ -119,15 +119,15 @@ package ScenarioConceptExample {
 				// between the function ports reached through the lifelines
 				// SC-15: the message follows the mode on the time axis, so it happens during the mode
 				flow 'Optical Data' :> 'Root Function'.'Optical Data', 'Mouse Controller'.tracking.timeEnclosedOccurrences
-					from 'Optical Sensor Unit'.'Capture Movement'.FOP1 to 'Mouse Controller'.'Transform Raw Optical Data'.FIP2 {
+					from 'Optical Sensor Unit'.'Capture Movement'.'FOP 1' to 'Mouse Controller'.'Transform Raw Optical Data'.'FIP 2' {
 					// SC-19: exchange context
 					assert constraint 'exchange context' { isMoving }
 				}
 				// SC-05: the same exchange a second time
 				flow 'Optical Data 2' :> 'Root Function'.'Optical Data'
-					from 'Optical Sensor Unit'.'Capture Movement'.FOP1 to 'Mouse Controller'.'Transform Raw Optical Data 2'.FIP2;
+					from 'Optical Sensor Unit'.'Capture Movement'.'FOP 1' to 'Mouse Controller'.'Transform Raw Optical Data 2'.'FIP 2';
 				flow 'Motion Data' :> 'Root Function'.'Motion Data'
-					from 'Mouse Controller'.'Transform Raw Optical Data'.FOP3 to 'Mouse Controller'.'Update Pointer Position'.FIP4;
+					from 'Mouse Controller'.'Transform Raw Optical Data'.'FOP 3' to 'Mouse Controller'.'Update Pointer Position'.'FIP 4';
 
 				// SC-09: one total order: a succession from each element of the time axis to the next one
 				succession first 'Optical Data' then 'Mouse Controller'.'Transform Raw Optical Data';
@@ -162,7 +162,7 @@ package ScenarioConceptExample {
 				}
 				// the message follows the mode on the time axis, so it happens during the mode
 				flow 'Optical Data' :> 'Root Function'.'Optical Data', 'Mouse Controller'.tracking.timeEnclosedOccurrences
-					from 'Capture Movement'.FOP1 to 'Transform Raw Optical Data'.FIP2;
+					from 'Capture Movement'.'FOP 1' to 'Transform Raw Optical Data'.'FIP 2';
 				// SC-11: a PAR fragment
 				succession first 'Optical Data' then 'PAR 1';
 				fork 'PAR 1';

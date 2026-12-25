@@ -1,6 +1,6 @@
 # EPBS
 
-[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Scenario](26-Scenario.md)
+[Contents](../ArcadiaLibraryMapping.md#contents) | Previous: [Replicable Elements](27-ReplicableElements.md)
 
 The End-Product Breakdown Structure (EPBS) describes the system as it is acquired and produced: a tree of configuration items, each one to acquire, or to design and produce, in as many copies as the Physical Architecture requires. A configuration item groups physical elements that are managed together (a board and its software, a set of cables), or stands for several identical physical elements (two switches of the same reference). The Arcadia method gives the EPBS no functional content and no data or interface model.
 
